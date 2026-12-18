@@ -1,0 +1,184 @@
+import 'dart:ui' show ImageFilter;
+
+import 'package:material_ui/material_ui.dart';
+
+/// Fitcheq "Graphite & Gold" tokens plus a glass layer, matching the web apps.
+/// Glass is >= 64% opaque so text keeps contrast. When the OS asks for higher
+/// contrast, every glass surface becomes solid.
+class FQ {
+  static const gold = Color(0xFFE0B43F);
+  static const onGold = Color(0xFF171717);
+  static const graphite = Color(0xFF171717);
+  static const surfaceDark = Color(0xFF242428);
+  static const surfaceLight = Color(0xFFFFFFFF);
+  static const bgLight = Color(0xFFF7F7FA);
+}
+
+ThemeData fitcheqTheme(Brightness b) {
+  final dark = b == Brightness.dark;
+  final scheme = ColorScheme.fromSeed(seedColor: FQ.gold, brightness: b).copyWith(
+    primary: FQ.gold,
+    onPrimary: FQ.onGold,
+    surface: dark ? FQ.surfaceDark : FQ.surfaceLight,
+  );
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: Colors.transparent,
+    fontFamily: 'Inter',
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: (dark ? FQ.surfaceDark : FQ.surfaceLight).withValues(alpha: 0.55),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: dark ? const Color(0x26FFFFFF) : const Color(0x29171717)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: FQ.gold, width: 2),
+      ),
+    ),
+  );
+}
+
+/// Soft gold and blue glow behind the glass, the colour the blur picks up.
+class GlassBackground extends StatelessWidget {
+  const GlassBackground({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    // A gradient replaces a box's colour, so the base colour is its own layer.
+    return ColoredBox(
+      color: dark ? FQ.graphite : FQ.bgLight,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: const Alignment(-0.9, -1.0),
+            radius: 1.3,
+            colors: [FQ.gold.withValues(alpha: dark ? 0.22 : 0.30), Colors.transparent],
+          ),
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: RadialGradient(
+              center: const Alignment(1.0, 0.7),
+              radius: 1.2,
+              colors: [const Color(0xFF6E8CFF).withValues(alpha: dark ? 0.14 : 0.16), Colors.transparent],
+            ),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+/// A frosted, glossy card. Blur only here, on top-level surfaces.
+class GlassCard extends StatelessWidget {
+  const GlassCard({super.key, required this.child, this.padding = const EdgeInsets.all(18), this.radius = 18});
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final solid = MediaQuery.highContrastOf(context);
+    final shape = BorderRadius.circular(radius);
+    final fill = (dark ? FQ.surfaceDark : FQ.surfaceLight).withValues(alpha: solid ? 1 : (dark ? 0.64 : 0.72));
+    // Fill, sheen and padding are separate layers: a gradient on a box replaces that box's colour.
+    final box = Container(
+      decoration: BoxDecoration(
+        borderRadius: shape,
+        color: fill,
+        border: Border.all(color: dark ? const Color(0x26FFFFFF) : const Color(0xB3FFFFFF)),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: dark ? 0.4 : 0.10), blurRadius: 30, offset: const Offset(0, 10))],
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: shape,
+          gradient: solid
+              ? null
+              : LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: const Alignment(0.2, 0.1),
+                  colors: [Colors.white.withValues(alpha: dark ? 0.09 : 0.45), Colors.transparent],
+                ),
+        ),
+        child: Padding(padding: padding, child: child),
+      ),
+    );
+    if (solid) return box;
+    return ClipRRect(borderRadius: shape, child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18), child: box));
+  }
+}
+
+/// Gold glass button: gloss highlight on top, dark text for contrast.
+class GoldButton extends StatelessWidget {
+  const GoldButton({super.key, required this.label, required this.onPressed, this.busy = false});
+  final String label;
+  final VoidCallback? onPressed;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null && !busy;
+    return Opacity(
+      opacity: enabled ? 1 : 0.55,
+      child: Material(
+        color: Colors.transparent,
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            // The gradient replaces the colour, so the gold is blended into each stop.
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color.alphaBlend(Colors.white.withValues(alpha: 0.45), FQ.gold),
+                Color.alphaBlend(Colors.white.withValues(alpha: 0.06), FQ.gold),
+                Color.alphaBlend(Colors.black.withValues(alpha: 0.06), FQ.gold),
+              ],
+              stops: const [0, 0.52, 1],
+            ),
+            boxShadow: [BoxShadow(color: FQ.gold.withValues(alpha: 0.35), blurRadius: 14, offset: const Offset(0, 4))],
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: enabled ? onPressed : null,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+              child: Center(
+                child: busy
+                    ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: FQ.onGold))
+                    : Text(label, style: const TextStyle(color: FQ.onGold, fontWeight: FontWeight.w700, fontSize: 16)),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Frosted bottom bar for the tab navigation.
+class GlassBar extends StatelessWidget {
+  const GlassBar({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final solid = MediaQuery.highContrastOf(context);
+    final bar = DecoratedBox(
+      decoration: BoxDecoration(
+        color: (dark ? FQ.surfaceDark : FQ.surfaceLight).withValues(alpha: solid ? 1 : 0.72),
+        border: Border(top: BorderSide(color: dark ? const Color(0x26FFFFFF) : const Color(0xB3FFFFFF))),
+      ),
+      child: child,
+    );
+    return solid ? bar : ClipRect(child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18), child: bar));
+  }
+}
