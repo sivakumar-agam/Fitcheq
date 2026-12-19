@@ -40,6 +40,11 @@ export class GymAuthRepository {
     return user ?? null;
   }
 
+  /** Everyone with this email (case-insensitive) who has a password. The caller checks the password against each. */
+  findCredentialsByEmail(email: string) {
+    return this.db.select().from(users).where(and(sql`lower(${users.email}) = ${email.toLowerCase()}`, isNotNull(users.passwordHash)));
+  }
+
   /**
    * acceptInvites: the person just proved they own this phone with a one-time code, so a pending member or
    * trainer invite counts as accepted.

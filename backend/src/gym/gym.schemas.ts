@@ -8,7 +8,15 @@ export { day, uuid };
 export const otpRequestSchema = z.object({ phone });
 export const otpVerifySchema = z.object({ phone, code: z.string().regex(/^\d{6}$/, 'Enter the 6-digit code'), tenantId: uuid.optional() });
 
-export const gymSignInSchema = z.object({ phone, password: z.string().min(1).max(200), tenantId: uuid.optional() });
+/** Owners and staff sign in with their email; a mobile number still works for older accounts. One of the two is required. */
+export const gymSignInSchema = z
+  .object({
+    email: z.email().max(200).transform((v) => v.trim().toLowerCase()).optional(),
+    phone: phone.optional(),
+    password: z.string().min(1).max(200),
+    tenantId: uuid.optional(),
+  })
+  .refine((v) => v.email || v.phone, { message: 'Enter your email address', path: ['email'] });
 
 const personFields = {
   name: text(120),

@@ -1,0 +1,1 @@
+import{a as e,i as t,j as n}from"./index-CsaFCwky.js";function r(){return n(e)}function i(e){return n(t)}export{r as n,i as t};

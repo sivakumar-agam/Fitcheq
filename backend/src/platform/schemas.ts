@@ -37,7 +37,7 @@ const gymFields = {
 
 export const onboardGymSchema = z.object({
   gym: z.object(gymFields),
-  owner: z.object({ name: text(120), phone, email: z.email().max(200).optional() }),
+  owner: z.object({ name: text(120), phone, email: z.email().max(200).transform((v) => v.trim().toLowerCase()) }),
   planId: uuid,
   cycle: cycle.default('monthly'),
   /** Overrides the plan's trial length for this gym. */
@@ -125,7 +125,7 @@ export const signupSchema = z.object({
   city: text(80),
   ownerName: text(120),
   phone,
-  email: z.email().max(200).optional(),
+  email: z.email().max(200).transform((v) => v.trim().toLowerCase()),
   planCode: z.string().trim().max(40).optional(),
 });
 export const acceptInviteSchema = z.object({ token: z.string().min(20).max(200), password });

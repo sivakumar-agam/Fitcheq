@@ -8,7 +8,7 @@ import { label } from '../lib/format'
 
 const route = useRoute()
 const router = useRouter()
-const phone = ref('')
+const email = ref('')
 const password = ref('')
 const showPassword = ref(false)
 const choices = ref<GymChoice[]>([])
@@ -22,7 +22,7 @@ async function submit(tenantId?: string) {
   busy.value = true
   error.value = ''
   try {
-    const pick = await signIn(phone.value.trim(), password.value, tenantId)
+    const pick = await signIn(email.value.trim(), password.value, tenantId)
     if (pick) {
       choices.value = pick
       return
@@ -52,10 +52,10 @@ async function submit(tenantId?: string) {
     </div>
     <form v-if="!choices.length" :aria-busy="busy" class="space-y-4" @submit.prevent="submit()">
       <div>
-        <label for="login-mobile" class="mb-2 block text-sm font-semibold">Mobile number</label>
+        <label for="login-email" class="mb-2 block text-sm font-semibold">Email</label>
         <div class="relative">
-          <span class="pointer-events-none absolute inset-y-0 left-4 grid place-items-center text-muted"><LoginIcon name="phone" /></span>
-          <input id="login-mobile" v-model="phone" :class="input" name="mobile" type="tel" inputmode="tel" autocomplete="username" placeholder="+91 98765 43210" required maxlength="40" autofocus />
+          <span class="pointer-events-none absolute inset-y-0 left-4 grid place-items-center text-muted"><LoginIcon name="mail" /></span>
+          <input id="login-email" v-model="email" :class="input" name="email" type="email" inputmode="email" autocomplete="username" placeholder="you@yourgym.com" required maxlength="200" autofocus />
         </div>
       </div>
       <div>

@@ -143,7 +143,11 @@ export class GymInfoService {
     const changes: Partial<typeof users.$inferInsert> = {};
     if (input.displayName !== undefined) changes.name = input.displayName;
     if (input.jobTitle !== undefined) changes.jobTitle = input.jobTitle || null;
-    if (input.contactEmail !== undefined) changes.email = input.contactEmail || null;
+    if (input.contactEmail !== undefined) {
+      // The owner signs in with this email, so it cannot be left empty.
+      if (!input.contactEmail && user.role === 'owner') throw new BadRequestException('The owner email is used to sign in, so it cannot be empty');
+      changes.email = input.contactEmail ? input.contactEmail.trim().toLowerCase() : null;
+    }
     if (Object.keys(changes).length) {
       await this.db.update(users).set({ ...changes, updatedAt: new Date() }).where(eq(users.id, user.id));
       // A trainer's or admin's name is kept per gym as well.

@@ -39,7 +39,7 @@ async function submit() {
       <div class="mb-6 text-center">
         <span class="mx-auto mb-4 grid size-14 place-items-center rounded-2xl border border-[#67542c] bg-[#3a301c] text-gold"><LoginIcon name="check" /></span>
         <h1 id="login-heading" class="text-3xl leading-tight font-extrabold tracking-tight">You're in</h1>
-        <p v-if="done.passwordSet" class="mt-2 text-sm leading-6 text-muted">Your account at <strong class="text-ink">{{ done.gymName }}</strong> is ready. Sign in with your mobile number and the password you just chose.</p>
+        <p v-if="done.passwordSet" class="mt-2 text-sm leading-6 text-muted">Your account at <strong class="text-ink">{{ done.gymName }}</strong> is ready. Sign in with your email address and the password you just chose.</p>
         <p v-else class="mt-2 text-sm leading-6 text-muted">You now have access to <strong class="text-ink">{{ done.gymName }}</strong>. You already had a Fitcheq account, so keep using your existing password.</p>
       </div>
       <RouterLink to="/login" class="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gold px-4 text-sm font-extrabold text-[#171104] shadow-[0_5px_18px_#e9c44726] hover:bg-[#f5d568]">Go to sign in <LoginIcon name="arrow" /></RouterLink>

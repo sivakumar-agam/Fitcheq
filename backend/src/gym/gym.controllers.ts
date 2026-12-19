@@ -29,10 +29,16 @@ export class GymAuthController {
   @Post('sign-in')
   @HttpCode(200)
   async signIn(@Body({ schema: s.gymSignInSchema }) body: z.infer<typeof s.gymSignInSchema>) {
-    const found = await this.repository.findCredentials(body.phone);
+    let found: Awaited<ReturnType<GymAuthRepository['findCredentials']>> | null = null;
+    if (body.email) {
+      // The same email on two accounts is possible (a family sharing one): the password decides which one.
+      for (const candidate of await this.repository.findCredentialsByEmail(body.email)) {
+        if (await this.passwordHasher.verify(body.password, candidate.passwordHash ?? undefined)) { found = candidate; break; }
+      }
+    } else if (body.phone) found = await this.repository.findCredentials(body.phone);
     // verify() checks a dummy hash when there is no such person or no password yet: same time, same answer.
-    const valid = await this.passwordHasher.verify(body.password, found?.passwordHash ?? undefined);
-    if (!valid || !found?.active) throw new UnauthorizedException('Invalid mobile number or password');
+    const valid = body.email ? !!found : await this.passwordHasher.verify(body.password, found?.passwordHash ?? undefined);
+    if (!valid || !found?.active) throw new UnauthorizedException('Invalid email or password');
 
     const reachable = [];
     for (const choice of await this.repository.choicesFor(found.id)) {
@@ -40,7 +46,7 @@ export class GymAuthController {
     }
     if (!reachable.length) throw new UnauthorizedException('Your access to Fitcheq has ended. Ask your gym.');
     const chosen = body.tenantId ? reachable.find((c) => c.tenantId === body.tenantId) : reachable.length === 1 ? reachable[0] : undefined;
-    if (body.tenantId && !chosen) throw new UnauthorizedException('Invalid mobile number or password');
+    if (body.tenantId && !chosen) throw new UnauthorizedException('Invalid email or password');
     // Belongs to several gyms: the app asks which one, then signs in again with tenantId.
     if (!chosen) return { choices: reachable };
 

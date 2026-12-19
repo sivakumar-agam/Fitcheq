@@ -42,7 +42,7 @@ async function createGym() {
         name: form.name, legalName: blank(form.legalName), gstin: blank(form.gstin), phone: blank(form.phone),
         email: blank(form.email), address: blank(form.address), city: blank(form.city), state: blank(form.state), notes: blank(form.notes),
       },
-      owner: { name: form.ownerName, phone: form.ownerPhone, email: blank(form.ownerEmail) },
+      owner: { name: form.ownerName, phone: form.ownerPhone, email: form.ownerEmail.trim() },
       planId: form.planId,
       cycle: form.cycle,
       trialDays: form.customTrial ? form.trialDays : undefined,
@@ -82,7 +82,7 @@ async function createGym() {
       <div class="grid gap-4 sm:grid-cols-2">
         <label class="block"><span :class="labelCls">Owner name</span><input v-model="form.ownerName" :class="`${input} mt-1.5`" required maxlength="120" /></label>
         <label class="block"><span :class="labelCls">Owner mobile</span><input v-model="form.ownerPhone" :class="`${input} mt-1.5`" required inputmode="tel" placeholder="10-digit mobile" /><small :class="hint">The owner signs in with this number.</small></label>
-        <label class="block"><span :class="labelCls">Owner email</span><input v-model="form.ownerEmail" :class="`${input} mt-1.5`" type="email" /></label>
+        <label class="block"><span :class="labelCls">Owner email (used to sign in)</span><input v-model="form.ownerEmail" :class="`${input} mt-1.5`" type="email" required /></label>
       </div>
     </section></Panel>
 

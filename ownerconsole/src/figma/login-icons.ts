@@ -1,6 +1,7 @@
 /** Icon paths used by the sign-in card (copied from the prototype's LoginForm). */
 export const loginIcons = {
   phone: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm4 17h2',
+  mail: 'M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm-1 1.5 9 6.5 9-6.5',
   lock: 'M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm2 0V6a4 4 0 1 1 8 0v4m-4 4v3',
   eye: 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   hide: 'm3 3 18 18M10 6c7-1 12 6 12 6a17 17 0 0 1-4 4m-3 2C7 20 2 12 2 12a15 15 0 0 1 4-4',

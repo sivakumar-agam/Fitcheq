@@ -55,8 +55,8 @@ export async function api<T = any>(path: string, options: { method?: string; bod
 export interface GymChoice { tenantId: string; gymName: string; role: Role }
 
 /** Returns the gyms to choose from when the person belongs to several, or null once signed in. */
-export async function signIn(phone: string, password: string, tenantId?: string): Promise<GymChoice[] | null> {
-  const result = await api('/auth/sign-in', { body: { phone, password, tenantId } })
+export async function signIn(email: string, password: string, tenantId?: string): Promise<GymChoice[] | null> {
+  const result = await api('/auth/sign-in', { body: { email, password, tenantId } })
   if (result.choices) return result.choices
   clearLoadCache()
   sessionStorage.setItem(TOKEN_KEY, result.accessToken)

@@ -96,7 +96,7 @@ export class GymsService {
         const [owner] = await tx
           .insert(users)
           .values({ phone: input.owner.phone, name: input.owner.name, email: input.owner.email })
-          .onConflictDoUpdate({ target: users.phone, set: { updatedAt: new Date() } })
+          .onConflictDoUpdate({ target: users.phone, set: { updatedAt: new Date(), email: sql`coalesce(${users.email}, excluded.email)` } })
           .returning();
         const invite = waits ? null : this.newInvite(config.inviteExpiryDays);
         await tx.insert(userAssignments).values({

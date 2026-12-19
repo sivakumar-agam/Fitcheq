@@ -20,9 +20,12 @@ const plans = (await call('GET', '/platform/plans', admin)).data;
 const planId = plans.find((p) => p.status === 'live').id;
 
 async function onboard(label, ownerPhone) {
-  const r = await call('POST', '/platform/gyms', admin, { gym: { name: `E2E ${label} ${stamp}` }, owner: { name: `Owner ${label}`, phone: ownerPhone }, planId, cycle: 'monthly' });
+  const r = await call('POST', '/platform/gyms', admin, { gym: { name: `E2E ${label} ${stamp}` }, owner: { name: `Owner ${label}`, phone: ownerPhone, email: `owner${ownerPhone.slice(-6)}.${stamp}@e2e.example` }, planId, cycle: 'monthly' });
   const acc = await call('POST', '/public/invites/accept', null, { token: r.data.inviteToken, password: PASS });
-  const login = await call('POST', '/auth/sign-in', null, { phone: ownerPhone, password: PASS });
+  const ownerEmail = `owner${ownerPhone.slice(-6)}.${stamp}@e2e.example`;
+  const login = await call('POST', '/auth/sign-in', null, { email: ownerEmail.toUpperCase(), password: PASS });
+  ok('owner signs in with email (any case)', login.status === 200);
+  ok('owner email sign-in with wrong password is 401', (await call('POST', '/auth/sign-in', null, { email: ownerEmail, password: 'nope-nope-nope' })).status === 401);
   return { tenantId: r.data.tenant.id, accepted: acc.status, login };
 }
 const A = await onboard('A', phone(1));
@@ -273,13 +276,13 @@ const nextDow = (dow) => { for (let i = 0; i < 7; i++) if (new Date(`${date(i)}T
 const meta = await call('GET', '/meta', ownerB);
 ok('meta lists meal slots, focuses, categories, states and score weights', meta.status === 200 && meta.data.mealSlots.length === 5 && meta.data.mealSlots[3].label === 'Evening snack' && meta.data.workoutFocuses.length === 4 && meta.data.facilityCategories.length === 5 && meta.data.facilityStates.some((x) => x.label === 'New') && meta.data.scoreWeights.length === 4, JSON.stringify(meta.data).slice(0, 200));
 const prof0 = await call('GET', '/account/profile', ownerB);
-ok('workspace profile: name, mobile, empty job title and email', prof0.status === 200 && prof0.data.displayName === 'Owner B' && prof0.data.mobile === `+91${phone(2)}` && prof0.data.jobTitle === '' && prof0.data.contactEmail === '', JSON.stringify(prof0.data));
+ok('workspace profile: name, mobile, empty job title and email', prof0.status === 200 && prof0.data.displayName === 'Owner B' && prof0.data.mobile === `+91${phone(2)}` && prof0.data.jobTitle === '' && /@e2e\.example$/.test(prof0.data.contactEmail), JSON.stringify(prof0.data));
 const prof1 = await call('PATCH', '/account/profile', ownerB, { displayName: 'Owner Beta', jobTitle: 'Gym manager', contactEmail: 'beta@example.com' });
 ok('owner saves name, job title and email', prof1.status === 200 && prof1.data.displayName === 'Owner Beta' && prof1.data.jobTitle === 'Gym manager' && prof1.data.contactEmail === 'beta@example.com', JSON.stringify(prof1.data));
 ok('the saved profile is read back', (await call('GET', '/account/profile', ownerB)).data.jobTitle === 'Gym manager' && (await call('GET', '/auth/me', ownerB)).data.name === 'Owner Beta');
 ok('an invalid email is refused', (await call('PATCH', '/account/profile', ownerB, { contactEmail: 'nope' })).status === 400);
 ok('an empty name is refused', (await call('PATCH', '/account/profile', ownerB, { displayName: '  ' })).status === 400);
-ok('an empty email clears it', (await call('PATCH', '/account/profile', ownerB, { contactEmail: '' })).data.contactEmail === '');
+ok('the owner email cannot be emptied (it is the sign-in)', (await call('PATCH', '/account/profile', ownerB, { contactEmail: '' })).status === 400);
 ok('the profile page is for staff only (no token is 401)', (await call('GET', '/account/profile', null)).status === 401);
 
 const sched = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((_, i) => ({ closed: false, opens: '05:30', closes: i === 6 ? '12:00' : '12:30', eveningOpens: i === 6 ? '' : '16:00', eveningCloses: i === 6 ? '' : '23:00' }));

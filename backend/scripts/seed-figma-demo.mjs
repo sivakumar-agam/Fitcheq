@@ -15,13 +15,13 @@ const date = (offset) => new Date(Date.now() + 5.5 * 3600e3 + offset * 86400e3).
 
 let owner;
 try {
-  owner = (await call('POST', '/auth/sign-in', null, { phone: '9000000001', password: PASS })).accessToken;
+  owner = (await call('POST', '/auth/sign-in', null, { email: 'owner@prozone.example', password: PASS })).accessToken;
 } catch {
   const admin = (await call('POST', '/platform/auth/sign-in', null, { email: env.SEED_ADMIN_EMAIL, password: env.SEED_ADMIN_PASSWORD })).accessToken;
   const planId = (await call('GET', '/platform/plans', admin)).find((p) => p.status === 'live').id;
-  const gym = await call('POST', '/platform/gyms', admin, { gym: { name: 'Prozone', city: 'Dindigul' }, owner: { name: 'Prozone Owner', phone: '9000000001' }, planId, cycle: 'monthly' });
+  const gym = await call('POST', '/platform/gyms', admin, { gym: { name: 'Prozone', city: 'Dindigul' }, owner: { name: 'Prozone Owner', phone: '9000000001', email: 'owner@prozone.example' }, planId, cycle: 'monthly' });
   await call('POST', '/public/invites/accept', null, { token: gym.inviteToken, password: PASS });
-  owner = (await call('POST', '/auth/sign-in', null, { phone: '9000000001', password: PASS })).accessToken;
+  owner = (await call('POST', '/auth/sign-in', null, { email: 'owner@prozone.example', password: PASS })).accessToken;
   await call('PUT', '/gym', owner, { phone: '+91 90000 00001', address: 'Dindigul, Tamil Nadu' });
 }
 if ((await call('GET', '/members', owner)).length) {

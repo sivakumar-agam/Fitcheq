@@ -42,9 +42,8 @@ function validate(): boolean {
   else if (!/^[6-9]\d{9}$/.test(phone)) errors.phone = 'Enter a valid 10-digit Indian mobile number.'
 
   const email = form.email.trim()
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = 'Enter a valid email address, or leave this blank.'
-  }
+  if (!email) errors.email = 'Enter your email address. You will sign in with it.'
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter a valid email address.'
 
   if (!form.agree) errors.agree = 'Please agree to the Terms and the Privacy Policy to continue.'
 
@@ -71,8 +70,7 @@ async function submit(): Promise<void> {
     phone: normalizePhone(form.phone.trim()),
   }
 
-  const email = form.email.trim()
-  if (email) payload.email = email
+  payload.email = form.email.trim()
   if (selectedPlanCode.value) payload.planCode = selectedPlanCode.value
 
   sending.value = true
@@ -198,7 +196,7 @@ async function submit(): Promise<void> {
           </div>
 
           <div class="field wide">
-            <label for="email">Email (optional)</label>
+            <label for="email">Email</label>
             <input
               id="email"
               v-model="form.email"
@@ -211,7 +209,7 @@ async function submit(): Promise<void> {
               :aria-describedby="fieldErrors.email ? 'email-error' : 'email-hint'"
             />
             <p v-if="fieldErrors.email" id="email-error" class="hint error">{{ fieldErrors.email }}</p>
-            <p v-else id="email-hint" class="hint">We will send the invite link to your phone number. Add an email if you want a copy.</p>
+            <p v-else id="email-hint" class="hint">You will sign in to the owner console with this email.</p>
           </div>
         </div>
 
