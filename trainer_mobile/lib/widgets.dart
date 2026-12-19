@@ -241,6 +241,7 @@ class CardHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(children: [
+        ExcludeSemantics(child: Container(width: 3, height: 18, margin: const EdgeInsetsDirectional.only(end: 10), decoration: BoxDecoration(color: FQ.gold, borderRadius: BorderRadius.circular(2)))),
         if (icon != null) ...[ExcludeSemantics(child: Icon(icon, size: 22, color: FQ.goldInk(context))), const SizedBox(width: 10)],
         Expanded(child: Semantics(header: true, child: Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)))),
         if (count != null && count! > 0) ...[const SizedBox(width: 8), CountBadge(count!)],

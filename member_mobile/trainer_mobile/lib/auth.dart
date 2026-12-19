@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
-import 'art.dart';
 import 'glass.dart';
 import 'legal.dart';
 import 'motion.dart';
@@ -177,54 +176,120 @@ class _SignInScreenState extends State<SignInScreen> {
       ];
     }
 
+    // The card always uses the dark theme: it sits on the gym photo.
+    final dark = fitcheqTheme(Brightness.dark);
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.xl),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                const FadeSlideIn(child: HeroArt(size: 148, pulse: true)),
-                const SizedBox(height: 18),
-                FadeSlideIn(
-                  index: 2,
-                  child: GlassCard(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      Semantics(header: true, child: const Text('Fitcheq', style: FQText.display)),
-                      const SizedBox(height: 4),
-                      // Phone, code and gym steps slide over one another; the card resizes with them.
-                      AnimatedSize(
-                        duration: duration,
-                        curve: Curves.easeOutCubic,
-                        alignment: Alignment.topCenter,
-                        child: AnimatedSwitcher(
-                          duration: duration,
-                          switchInCurve: Curves.easeOutCubic,
-                          switchOutCurve: Curves.easeIn,
-                          layoutBuilder: (current, previous) => Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
-                          transitionBuilder: (child, animation) => FadeTransition(
-                            opacity: animation,
-                            child: SlideTransition(position: Tween<Offset>(begin: const Offset(0.06, 0), end: Offset.zero).animate(animation), child: child),
-                          ),
-                          child: Column(
-                            key: ValueKey(stepKey),
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: step,
-                          ),
-                        ),
+      body: Stack(fit: StackFit.expand, children: [
+        const PhotoBackdrop(),
+        SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.xl),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: Theme(
+                  data: dark,
+                  child: FadeSlideIn(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(26),
+                        border: Border.all(color: const Color(0xFF736243)),
+                        color: const Color(0xF2151414),
+                        boxShadow: const [BoxShadow(color: Color(0xCC000000), blurRadius: 90, offset: Offset(0, 30))],
                       ),
-                    ]),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(26),
+                        child: Stack(children: [
+                          Positioned(
+                            top: 0,
+                            left: 40,
+                            right: 40,
+                            height: 1,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(gradient: LinearGradient(colors: [FQ.gold.withValues(alpha: 0), FQ.gold, FQ.gold.withValues(alpha: 0)])),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                              const _BrandRow(),
+                              const SizedBox(height: Gap.l),
+                              Semantics(header: true, child: Text('MEMBER ACCESS', style: FQText.caption.copyWith(color: FQ.gold, fontWeight: FontWeight.w700, letterSpacing: 1.6))),
+                              const SizedBox(height: 2),
+                              Text('Welcome back', style: FQText.display.copyWith(color: FQ.ink, letterSpacing: -0.5)),
+                              const SizedBox(height: Gap.m),
+                              // Phone, code and gym steps slide over one another; the card resizes with them.
+                              AnimatedSize(
+                                duration: duration,
+                                curve: Curves.easeOutCubic,
+                                alignment: Alignment.topCenter,
+                                child: AnimatedSwitcher(
+                                  duration: duration,
+                                  switchInCurve: Curves.easeOutCubic,
+                                  switchOutCurve: Curves.easeIn,
+                                  layoutBuilder: (current, previous) => Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
+                                  transitionBuilder: (child, animation) => FadeTransition(
+                                    opacity: animation,
+                                    child: SlideTransition(position: Tween<Offset>(begin: const Offset(0.06, 0), end: Offset.zero).animate(animation), child: child),
+                                  ),
+                                  child: Column(
+                                    key: ValueKey(stepKey),
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    children: step,
+                                  ),
+                                ),
+                              ),
+                            ]),
+                          ),
+                        ]),
+                      ),
+                    ),
                   ),
                 ),
-              ]),
+              ),
             ),
           ),
         ),
-      ),
+      ]),
     );
   }
 }
 
+/// The gold logo tile with the wordmark, as on the console login.
+class _BrandRow extends StatelessWidget {
+  const _BrandRow();
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.only(bottom: Gap.l),
+        decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: FQ.edge))),
+        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          ExcludeSemantics(
+            child: Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFF8D966), Color(0xFFCC9B1F)]),
+                boxShadow: [BoxShadow(color: FQ.gold.withValues(alpha: 0.15), blurRadius: 20, offset: const Offset(0, 5))],
+              ),
+              child: const Icon(Icons.fitness_center_rounded, size: 24, color: Color(0xFF171104)),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Flexible(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+              Semantics(
+                header: true,
+                child: Text.rich(
+                  TextSpan(children: [const TextSpan(text: 'fitcheq'), TextSpan(text: '.', style: TextStyle(color: FQ.gold))]),
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.15, color: FQ.ink, letterSpacing: -0.4),
+                ),
+              ),
+              Text('Member app', style: FQText.label.copyWith(color: FQ.muted, fontWeight: FontWeight.w500)),
+            ]),
+          ),
+        ]),
+      );
+}

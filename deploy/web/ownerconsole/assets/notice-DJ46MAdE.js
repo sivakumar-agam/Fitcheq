@@ -1,0 +1,1 @@
+import{K as e}from"./index-DwoLqfLk.js";var t=e(``),n;function r(e){t.value=e,clearTimeout(n),e&&(n=setTimeout(()=>t.value=``,6e3))}export{r as n,t};

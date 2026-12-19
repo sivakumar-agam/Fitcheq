@@ -149,26 +149,14 @@ class _TodayBodyState extends State<_TodayBody> {
       child: PageList(
         top: Gap.m,
         children: [
-          GlassCard(
+          PhotoHero(
+            padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Semantics(header: true, child: Text(name.isEmpty ? 'Today' : 'Hi $name', style: FQText.display)),
-                          Text(prettyDay(widget.data['date'] as String), style: FQText.body.copyWith(color: hint)),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: Gap.s),
-                    const HeroArt(size: 64, shape: ArtShape.kettlebell),
-                  ],
-                ),
+                Text(prettyDay(widget.data['date'] as String).toUpperCase(), style: FQText.caption.copyWith(color: FQ.gold, fontWeight: FontWeight.w700, letterSpacing: 1.4)),
+                const SizedBox(height: 2),
+                Semantics(header: true, child: Text(name.isEmpty ? 'Today' : 'Hi $name', style: FQText.display.copyWith(color: FQ.ink, letterSpacing: -0.5))),
                 if (total > 0) ...[
                   const SizedBox(height: Gap.m),
                   MergeSemantics(
@@ -179,7 +167,7 @@ class _TodayBodyState extends State<_TodayBody> {
                           size: 58,
                           color: allDone ? FQ.good(context) : null,
                           child: ExcludeSemantics(
-                            child: allDone ? Icon(Icons.check_rounded, size: 28, color: FQ.good(context)) : Text('$done/$total', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                            child: allDone ? Icon(Icons.check_rounded, size: 28, color: FQ.good(context)) : Text('$done/$total', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: FQ.ink)),
                           ),
                         ),
                         const SizedBox(width: Gap.m),
@@ -187,11 +175,11 @@ class _TodayBodyState extends State<_TodayBody> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(summary, style: FQText.body.copyWith(fontWeight: FontWeight.w700)),
+                              Text(summary, style: FQText.body.copyWith(fontWeight: FontWeight.w700, color: FQ.ink)),
                               if (detail.isNotEmpty)
                                 Text(
                                   detail,
-                                  style: FQText.label.copyWith(color: hint, fontWeight: FontWeight.w400),
+                                  style: FQText.label.copyWith(color: FQ.muted, fontWeight: FontWeight.w400),
                                 ),
                             ],
                           ),

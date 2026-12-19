@@ -14,7 +14,7 @@ build() {
 }
 unit() { systemd-run --user --unit="$1" --collect -E PATH="$PATH" --working-directory="$2" sh -c "exec $3 > $LOGS/$1.log 2>&1" >/dev/null; }
 start() {
-  unit fq-api "$ROOT/backend" "env PORT=5010 OTP_DEV_ECHO=1 ADMIN_ORIGINS=$CONSOLE,$ADMIN,http://localhost:5174 node --env-file=.env dist/main"
+  unit fq-api "$ROOT/backend" "env PORT=5010 OTP_DEV_ECHO=1 ADMIN_ORIGINS=$CONSOLE,$ADMIN,http://localhost:5174,http://localhost:5191,http://localhost:5192,http://localhost:5193,http://localhost:5194 node --env-file=.env dist/main"
   unit fq-console "$ROOT/ownerconsole" "npx vite preview --host 0.0.0.0 --port 5011 --strictPort"
   unit fq-admin "$ROOT/Adminpanel" "npx vite preview --host 0.0.0.0 --port 5012 --strictPort"
 }

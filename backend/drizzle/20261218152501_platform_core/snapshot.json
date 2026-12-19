@@ -1,0 +1,3055 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e8a1fde2-4162-44fa-8d60-b5f9bd8e401e",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "fitcheq"
+      ],
+      "writes": [
+        "s|sch|fitcheq",
+        "n|sch|fitcheq",
+        "e|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "app_configs"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.app_configs",
+        "n|tbl|fitcheq.app_configs",
+        "e|tbl|fitcheq.app_configs",
+        "n|rel|fitcheq.app_configs",
+        "n|type|fitcheq.app_configs",
+        "n|rel|fitcheq.app_configs_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "audit_log"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.audit_log",
+        "n|tbl|fitcheq.audit_log",
+        "e|tbl|fitcheq.audit_log",
+        "n|rel|fitcheq.audit_log",
+        "n|type|fitcheq.audit_log",
+        "n|rel|fitcheq.audit_log_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "branches"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.branches",
+        "n|tbl|fitcheq.branches",
+        "e|tbl|fitcheq.branches",
+        "n|rel|fitcheq.branches",
+        "n|type|fitcheq.branches",
+        "n|rel|fitcheq.branches_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "invoice_counters"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.invoice_counters",
+        "n|tbl|fitcheq.invoice_counters",
+        "e|tbl|fitcheq.invoice_counters",
+        "n|rel|fitcheq.invoice_counters",
+        "n|type|fitcheq.invoice_counters",
+        "n|rel|fitcheq.invoice_counters_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "platform_admins"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.platform_admins",
+        "n|tbl|fitcheq.platform_admins",
+        "e|tbl|fitcheq.platform_admins",
+        "n|rel|fitcheq.platform_admins",
+        "n|type|fitcheq.platform_admins",
+        "n|rel|fitcheq.platform_admins_pkey",
+        "n|rel|fitcheq.platform_admins_email_key"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "platform_settings"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.platform_settings",
+        "n|tbl|fitcheq.platform_settings",
+        "e|tbl|fitcheq.platform_settings",
+        "n|rel|fitcheq.platform_settings",
+        "n|type|fitcheq.platform_settings",
+        "n|rel|fitcheq.platform_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "saas_invoices"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.saas_invoices",
+        "n|tbl|fitcheq.saas_invoices",
+        "e|tbl|fitcheq.saas_invoices",
+        "n|rel|fitcheq.saas_invoices",
+        "n|type|fitcheq.saas_invoices",
+        "n|rel|fitcheq.saas_invoices_pkey",
+        "n|rel|fitcheq.saas_invoices_number_key"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "saas_plans"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.saas_plans",
+        "n|tbl|fitcheq.saas_plans",
+        "e|tbl|fitcheq.saas_plans",
+        "n|rel|fitcheq.saas_plans",
+        "n|type|fitcheq.saas_plans",
+        "n|rel|fitcheq.saas_plans_pkey",
+        "n|rel|fitcheq.saas_plans_code_key"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "subscription_events"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.subscription_events",
+        "n|tbl|fitcheq.subscription_events",
+        "e|tbl|fitcheq.subscription_events",
+        "n|rel|fitcheq.subscription_events",
+        "n|type|fitcheq.subscription_events",
+        "n|rel|fitcheq.subscription_events_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "subscriptions"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.subscriptions",
+        "n|tbl|fitcheq.subscriptions",
+        "e|tbl|fitcheq.subscriptions",
+        "n|rel|fitcheq.subscriptions",
+        "n|type|fitcheq.subscriptions",
+        "n|rel|fitcheq.subscriptions_pkey",
+        "n|rel|fitcheq.subscriptions_tenant_id_key"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "tenants"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.tenants",
+        "n|tbl|fitcheq.tenants",
+        "e|tbl|fitcheq.tenants",
+        "n|rel|fitcheq.tenants",
+        "n|type|fitcheq.tenants",
+        "n|rel|fitcheq.tenants_pkey",
+        "n|rel|fitcheq.tenants_slug_key"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "user_assignments"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.user_assignments",
+        "n|tbl|fitcheq.user_assignments",
+        "e|tbl|fitcheq.user_assignments",
+        "n|rel|fitcheq.user_assignments",
+        "n|type|fitcheq.user_assignments",
+        "n|rel|fitcheq.user_assignments_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.users",
+        "n|tbl|fitcheq.users",
+        "e|tbl|fitcheq.users",
+        "n|rel|fitcheq.users",
+        "n|type|fitcheq.users",
+        "n|rel|fitcheq.users_pkey",
+        "n|rel|fitcheq.users_phone_key"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "audit_log",
+        "audit_log_created_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.audit_log_created_idx",
+        "n|idx|fitcheq.audit_log_created_idx",
+        "e|idx|fitcheq.audit_log_created_idx",
+        "n|rel|fitcheq.audit_log_created_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.audit_log",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.audit_log.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "audit_log",
+        "audit_log_tenant_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.audit_log_tenant_idx",
+        "n|idx|fitcheq.audit_log_tenant_idx",
+        "e|idx|fitcheq.audit_log_tenant_idx",
+        "n|rel|fitcheq.audit_log_tenant_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.audit_log",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.audit_log.tenant_id",
+        "n|col|fitcheq.audit_log.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "branches",
+        "branches_tenant_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.branches_tenant_idx",
+        "n|idx|fitcheq.branches_tenant_idx",
+        "e|idx|fitcheq.branches_tenant_idx",
+        "n|rel|fitcheq.branches_tenant_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.branches",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.branches.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "saas_invoices",
+        "saas_invoices_tenant_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.saas_invoices_tenant_idx",
+        "n|idx|fitcheq.saas_invoices_tenant_idx",
+        "e|idx|fitcheq.saas_invoices_tenant_idx",
+        "n|rel|fitcheq.saas_invoices_tenant_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.saas_invoices",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.saas_invoices.tenant_id",
+        "n|col|fitcheq.saas_invoices.issued_on"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "saas_invoices",
+        "saas_invoices_period_uq"
+      ],
+      "writes": [
+        "s|idx|fitcheq.saas_invoices_period_uq",
+        "n|idx|fitcheq.saas_invoices_period_uq",
+        "e|idx|fitcheq.saas_invoices_period_uq",
+        "n|rel|fitcheq.saas_invoices_period_uq"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.saas_invoices",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.saas_invoices.tenant_id",
+        "n|col|fitcheq.saas_invoices.period_start"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "subscription_events",
+        "subscription_events_tenant_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.subscription_events_tenant_idx",
+        "n|idx|fitcheq.subscription_events_tenant_idx",
+        "e|idx|fitcheq.subscription_events_tenant_idx",
+        "n|rel|fitcheq.subscription_events_tenant_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.subscription_events",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.subscription_events.tenant_id",
+        "n|col|fitcheq.subscription_events.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "subscriptions",
+        "subscriptions_state_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.subscriptions_state_idx",
+        "n|idx|fitcheq.subscriptions_state_idx",
+        "e|idx|fitcheq.subscriptions_state_idx",
+        "n|rel|fitcheq.subscriptions_state_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.subscriptions",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.subscriptions.state",
+        "n|col|fitcheq.subscriptions.current_period_end"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "tenants",
+        "tenants_status_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.tenants_status_idx",
+        "n|idx|fitcheq.tenants_status_idx",
+        "e|idx|fitcheq.tenants_status_idx",
+        "n|rel|fitcheq.tenants_status_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.tenants.status",
+        "n|col|fitcheq.tenants.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "user_assignments",
+        "assignments_tenant_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.assignments_tenant_idx",
+        "n|idx|fitcheq.assignments_tenant_idx",
+        "e|idx|fitcheq.assignments_tenant_idx",
+        "n|rel|fitcheq.assignments_tenant_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.user_assignments",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.user_assignments.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "branches"
+      ],
+      "writes": [
+        "s|fk|fitcheq.branches.branches_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.branches.branches_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.branches.branches_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.branches.branches_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.branches",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.branches.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "saas_invoices"
+      ],
+      "writes": [
+        "s|fk|fitcheq.saas_invoices.saas_invoices_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.saas_invoices.saas_invoices_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.saas_invoices.saas_invoices_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.saas_invoices.saas_invoices_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.saas_invoices",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.saas_invoices.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "saas_invoices"
+      ],
+      "writes": [
+        "s|fk|fitcheq.saas_invoices.saas_invoices_recorded_by_platform_admins_id_fkey",
+        "n|fk|fitcheq.saas_invoices.saas_invoices_recorded_by_platform_admins_id_fkey",
+        "e|fk|fitcheq.saas_invoices.saas_invoices_recorded_by_platform_admins_id_fkey",
+        "n|con|fitcheq.saas_invoices.saas_invoices_recorded_by_platform_admins_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.saas_invoices",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.platform_admins",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.saas_invoices.recorded_by",
+        "n|col|fitcheq.platform_admins.id",
+        "e|uniqueness|fitcheq.platform_admins.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "subscription_events"
+      ],
+      "writes": [
+        "s|fk|fitcheq.subscription_events.subscription_events_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.subscription_events.subscription_events_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.subscription_events.subscription_events_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.subscription_events.subscription_events_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.subscription_events",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.subscription_events.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "subscriptions"
+      ],
+      "writes": [
+        "s|fk|fitcheq.subscriptions.subscriptions_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.subscriptions.subscriptions_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.subscriptions.subscriptions_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.subscriptions.subscriptions_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.subscriptions",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.subscriptions.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "subscriptions"
+      ],
+      "writes": [
+        "s|fk|fitcheq.subscriptions.subscriptions_plan_id_saas_plans_id_fkey",
+        "n|fk|fitcheq.subscriptions.subscriptions_plan_id_saas_plans_id_fkey",
+        "e|fk|fitcheq.subscriptions.subscriptions_plan_id_saas_plans_id_fkey",
+        "n|con|fitcheq.subscriptions.subscriptions_plan_id_saas_plans_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.subscriptions",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.saas_plans",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.subscriptions.plan_id",
+        "n|col|fitcheq.saas_plans.id",
+        "e|uniqueness|fitcheq.saas_plans.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "user_assignments"
+      ],
+      "writes": [
+        "s|fk|fitcheq.user_assignments.user_assignments_user_id_users_id_fkey",
+        "n|fk|fitcheq.user_assignments.user_assignments_user_id_users_id_fkey",
+        "e|fk|fitcheq.user_assignments.user_assignments_user_id_users_id_fkey",
+        "n|con|fitcheq.user_assignments.user_assignments_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.user_assignments",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.users",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.user_assignments.user_id",
+        "n|col|fitcheq.users.id",
+        "e|uniqueness|fitcheq.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "user_assignments"
+      ],
+      "writes": [
+        "s|fk|fitcheq.user_assignments.user_assignments_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.user_assignments.user_assignments_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.user_assignments.user_assignments_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.user_assignments.user_assignments_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.user_assignments",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.user_assignments.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "name": "fitcheq",
+      "entityType": "schemas"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "app_configs",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "audit_log",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "branches",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "invoice_counters",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "platform_admins",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "platform_settings",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "saas_invoices",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "saas_plans",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "subscription_events",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "subscriptions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "tenants",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "user_assignments",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "app",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "platform",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "latest_version",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'1.0.0'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "recommended_version",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'1.0.0'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "min_supported_version",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'1.0.0'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "store_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "update_message",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'A new version is available.'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "release_notes",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "maintenance_enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "maintenance_message",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "actor_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "actor_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "action",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "target_type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "target_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "tenant_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "summary",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "data",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "tenant_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "address",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "city",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "phone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "is_primary",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "invoice_counters",
+      "name": "financial_year",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "invoice_counters",
+      "name": "last_number",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "password_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "role",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'support'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "last_login_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_settings",
+      "name": "key",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_settings",
+      "name": "value",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_settings",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "number",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "tenant_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "plan_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "cycle",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "period_start",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "period_end",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "subtotal_paise",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "tax_percent",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "tax_paise",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "total_paise",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'open'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "issued_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "due_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "paid_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "payment_method",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "payment_reference",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "recorded_by",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "code",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'draft'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "is_public",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "sort_order",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "monthly_price_paise",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "setup_fee_paise",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "cycle_discounts",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'{}'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "trial_days",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "14",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "max_members",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "max_branches",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "max_staff",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "features",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'[]'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscription_events",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscription_events",
+      "name": "tenant_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscription_events",
+      "name": "from_state",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscription_events",
+      "name": "to_state",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscription_events",
+      "name": "reason",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscription_events",
+      "name": "actor",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscription_events",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "tenant_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "plan_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "state",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "cycle",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'monthly'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "cycle_price_paise",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "trial_ends_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "current_period_start",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "current_period_end",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "past_due_since",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "grace_ends_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "cancelled_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'pending_approval'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "legal_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "gstin",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "phone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "address",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "city",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "state",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "timezone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'Asia/Kolkata'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "source",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'admin'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "notes",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "status_reason",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "approved_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "suspended_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "tenant_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "role",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "invite_token_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "invite_expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "accepted_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "users",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "users",
+      "name": "phone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "users",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "users",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "users",
+      "name": "password_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "users",
+      "name": "active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "audit_log_created_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "audit_log_tenant_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tenant_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "branches_tenant_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tenant_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "saas_invoices_tenant_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tenant_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "issued_on",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "saas_invoices_period_uq",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tenant_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "period_start",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "status <> 'void'",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscription_events",
+      "name": "subscription_events_tenant_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tenant_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "subscriptions_state_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "state",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "current_period_end",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "tenants_status_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "assignments_tenant_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tenant_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "branches_tenant_id_tenants_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "tenant_id"
+      ],
+      "schemaTo": "fitcheq",
+      "tableTo": "tenants",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "saas_invoices_tenant_id_tenants_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "tenant_id"
+      ],
+      "schemaTo": "fitcheq",
+      "tableTo": "tenants",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "saas_invoices_recorded_by_platform_admins_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "recorded_by"
+      ],
+      "schemaTo": "fitcheq",
+      "tableTo": "platform_admins",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscription_events",
+      "name": "subscription_events_tenant_id_tenants_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "tenant_id"
+      ],
+      "schemaTo": "fitcheq",
+      "tableTo": "tenants",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "subscriptions_tenant_id_tenants_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "tenant_id"
+      ],
+      "schemaTo": "fitcheq",
+      "tableTo": "tenants",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "subscriptions_plan_id_saas_plans_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "plan_id"
+      ],
+      "schemaTo": "fitcheq",
+      "tableTo": "saas_plans",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "user_assignments_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "fitcheq",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "user_assignments_tenant_id_tenants_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "tenant_id"
+      ],
+      "schemaTo": "fitcheq",
+      "tableTo": "tenants",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "app_configs",
+      "name": "app_configs_pkey",
+      "columns": [
+        "app",
+        "platform"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "user_assignments",
+      "name": "user_assignments_pkey",
+      "columns": [
+        "user_id",
+        "tenant_id",
+        "role"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "audit_log",
+      "name": "audit_log_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "branches",
+      "name": "branches_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "invoice_counters",
+      "name": "invoice_counters_pkey",
+      "columns": [
+        "financial_year"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "platform_admins_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_settings",
+      "name": "platform_settings_pkey",
+      "columns": [
+        "key"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "saas_invoices_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "saas_plans_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscription_events",
+      "name": "subscription_events_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "subscriptions_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "tenants_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "platform_admins",
+      "name": "platform_admins_email_key",
+      "nameExplicit": false,
+      "columns": [
+        "email"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_invoices",
+      "name": "saas_invoices_number_key",
+      "nameExplicit": false,
+      "columns": [
+        "number"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "saas_plans",
+      "name": "saas_plans_code_key",
+      "nameExplicit": false,
+      "columns": [
+        "code"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "subscriptions",
+      "name": "subscriptions_tenant_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "tenant_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "tenants",
+      "name": "tenants_slug_key",
+      "nameExplicit": false,
+      "columns": [
+        "slug"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "fitcheq",
+      "table": "users",
+      "name": "users_phone_key",
+      "nameExplicit": false,
+      "columns": [
+        "phone"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    }
+  ]
+}

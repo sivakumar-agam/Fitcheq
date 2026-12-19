@@ -1,0 +1,1162 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "de4907c2-14d3-4153-a693-3e8c69ad7048",
+  "prevIds": [
+    "60eb2d3f-701b-40e5-89c2-125538995567"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "deletion_requests"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.deletion_requests",
+        "n|tbl|fitcheq.deletion_requests",
+        "e|tbl|fitcheq.deletion_requests",
+        "n|rel|fitcheq.deletion_requests",
+        "n|type|fitcheq.deletion_requests",
+        "n|rel|fitcheq.deletion_requests_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "facilities"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.facilities",
+        "n|tbl|fitcheq.facilities",
+        "e|tbl|fitcheq.facilities",
+        "n|rel|fitcheq.facilities",
+        "n|type|fitcheq.facilities",
+        "n|rel|fitcheq.facilities_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "gym_posts"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.gym_posts",
+        "n|tbl|fitcheq.gym_posts",
+        "e|tbl|fitcheq.gym_posts",
+        "n|rel|fitcheq.gym_posts",
+        "n|type|fitcheq.gym_posts",
+        "n|rel|fitcheq.gym_posts_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "gym_profile"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.gym_profile",
+        "n|tbl|fitcheq.gym_profile",
+        "e|tbl|fitcheq.gym_profile",
+        "n|rel|fitcheq.gym_profile",
+        "n|type|fitcheq.gym_profile",
+        "n|rel|fitcheq.gym_profile_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "members",
+        "target_weight_kg"
+      ],
+      "writes": [
+        "s|col|fitcheq.members.target_weight_kg",
+        "n|col|fitcheq.members.target_weight_kg",
+        "e|col|fitcheq.members.target_weight_kg"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "members",
+        "consent_at"
+      ],
+      "writes": [
+        "s|col|fitcheq.members.consent_at",
+        "n|col|fitcheq.members.consent_at",
+        "e|col|fitcheq.members.consent_at"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "members",
+        "consent_version"
+      ],
+      "writes": [
+        "s|col|fitcheq.members.consent_version",
+        "n|col|fitcheq.members.consent_version",
+        "e|col|fitcheq.members.consent_version"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "deletion_requests",
+        "deletion_requests_tenant_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.deletion_requests_tenant_idx",
+        "n|idx|fitcheq.deletion_requests_tenant_idx",
+        "e|idx|fitcheq.deletion_requests_tenant_idx",
+        "n|rel|fitcheq.deletion_requests_tenant_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.deletion_requests",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.deletion_requests.tenant_id",
+        "n|col|fitcheq.deletion_requests.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "facilities",
+        "facilities_tenant_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.facilities_tenant_idx",
+        "n|idx|fitcheq.facilities_tenant_idx",
+        "e|idx|fitcheq.facilities_tenant_idx",
+        "n|rel|fitcheq.facilities_tenant_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.facilities",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.facilities.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "gym_posts",
+        "gym_posts_tenant_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.gym_posts_tenant_idx",
+        "n|idx|fitcheq.gym_posts_tenant_idx",
+        "e|idx|fitcheq.gym_posts_tenant_idx",
+        "n|rel|fitcheq.gym_posts_tenant_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.gym_posts",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.gym_posts.tenant_id",
+        "n|col|fitcheq.gym_posts.created_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "deletion_requests"
+      ],
+      "writes": [
+        "s|fk|fitcheq.deletion_requests.deletion_requests_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.deletion_requests.deletion_requests_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.deletion_requests.deletion_requests_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.deletion_requests.deletion_requests_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.deletion_requests",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.deletion_requests.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "deletion_requests"
+      ],
+      "writes": [
+        "s|fk|fitcheq.deletion_requests.deletion_requests_user_id_users_id_fkey",
+        "n|fk|fitcheq.deletion_requests.deletion_requests_user_id_users_id_fkey",
+        "e|fk|fitcheq.deletion_requests.deletion_requests_user_id_users_id_fkey",
+        "n|con|fitcheq.deletion_requests.deletion_requests_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.deletion_requests",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.users",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.deletion_requests.user_id",
+        "n|col|fitcheq.users.id",
+        "e|uniqueness|fitcheq.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "facilities"
+      ],
+      "writes": [
+        "s|fk|fitcheq.facilities.facilities_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.facilities.facilities_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.facilities.facilities_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.facilities.facilities_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.facilities",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.facilities.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "gym_posts"
+      ],
+      "writes": [
+        "s|fk|fitcheq.gym_posts.gym_posts_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.gym_posts.gym_posts_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.gym_posts.gym_posts_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.gym_posts.gym_posts_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.gym_posts",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.gym_posts.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "gym_posts"
+      ],
+      "writes": [
+        "s|fk|fitcheq.gym_posts.gym_posts_created_by_users_id_fkey",
+        "n|fk|fitcheq.gym_posts.gym_posts_created_by_users_id_fkey",
+        "e|fk|fitcheq.gym_posts.gym_posts_created_by_users_id_fkey",
+        "n|con|fitcheq.gym_posts.gym_posts_created_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.gym_posts",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.users",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.gym_posts.created_by",
+        "n|col|fitcheq.users.id",
+        "e|uniqueness|fitcheq.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "gym_profile"
+      ],
+      "writes": [
+        "s|fk|fitcheq.gym_profile.gym_profile_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.gym_profile.gym_profile_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.gym_profile.gym_profile_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.gym_profile.gym_profile_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.gym_profile",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.gym_profile.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "deletion_requests",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "facilities",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "gym_posts",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "gym_profile",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "role",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "profile_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "person_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'open'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "resolved_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'working'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "notes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "body",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "''",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "event_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "created_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_profile",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_profile",
+        "name": "phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_profile",
+        "name": "address",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_profile",
+        "name": "about",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_profile",
+        "name": "hours",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_profile",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "target_weight_kg",
+        "type": "real",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "consent_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "consent_version",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "deletion_requests_tenant_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "facilities_tenant_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "gym_posts_tenant_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "deletion_requests_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "deletion_requests_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "facilities_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "gym_posts_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "gym_posts_created_by_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "created_by"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_profile",
+        "name": "gym_profile_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "deletion_requests",
+        "name": "deletion_requests_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "facilities_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_posts",
+        "name": "gym_posts_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "gym_profile",
+        "name": "gym_profile_pkey",
+        "columns": [
+          "tenant_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

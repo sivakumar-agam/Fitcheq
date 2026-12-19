@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import AuthLegal from '../components/AuthLegal.vue'
-import GymArt from '../components/GymArt.vue'
-import Icon from '../components/Icon.vue'
-import PasswordField from '../components/PasswordField.vue'
+import LoginIcon from '../figma/LoginIcon.vue'
+import LoginScreen from '../figma/LoginScreen.vue'
 import { errorText, session, signIn, signOut, type GymChoice } from '../lib/api'
 import { label } from '../lib/format'
 
@@ -12,11 +10,15 @@ const route = useRoute()
 const router = useRouter()
 const phone = ref('')
 const password = ref('')
+const showPassword = ref(false)
 const choices = ref<GymChoice[]>([])
 const busy = ref(false)
 const error = ref('')
+const recovery = ref<HTMLDialogElement>()
+const input = 'block min-h-[52px] w-full rounded-xl border border-[#4d4943] bg-[#100f0f] px-11 text-base text-ink placeholder:text-muted'
 
 async function submit(tenantId?: string) {
+  if (busy.value) return
   busy.value = true
   error.value = ''
   try {
@@ -42,40 +44,48 @@ async function submit(tenantId?: string) {
 </script>
 
 <template>
-  <div class="auth split">
-    <aside class="auth-art">
-      <GymArt variant="full" />
-      <h2>Run your gym. Coach every member.</h2>
-      <p>Plans, follow-ups, fees and your team, in one calm place.</p>
-      <div class="points"><span><Icon name="utensils" :size="14" />Daily meal and workout plans</span><span><Icon name="star" :size="14" />Follow-up scores</span><span><Icon name="receipt" :size="14" />Fees and renewals</span></div>
-    </aside>
-    <div class="auth-form">
-      <form class="card stack" @submit.prevent="submit()">
-        <div class="auth-brand">
-          <span class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4" /></svg></span>
-          <div>
-            <h1>Fitcheq</h1>
-            <p class="muted small">Sign in to your gym</p>
-          </div>
-        </div>
-        <p v-if="route.query.expired && !error" class="notice warning">Your session ended. Sign in again.</p>
-        <p v-if="error" class="notice danger" role="alert">{{ error }}</p>
-        <template v-if="!choices.length">
-          <label class="field">
-            <span>Mobile number</span>
-            <input v-model="phone" class="input" type="tel" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile" required autofocus />
-          </label>
-          <PasswordField v-model="password" label="Password" autocomplete="current-password" required />
-          <button class="btn primary lg" :disabled="busy">{{ busy ? 'Signing in…' : 'Sign in' }}</button>
-        </template>
-        <template v-else>
-          <p><b>Which gym?</b> <span class="muted small">You work at more than one.</span></p>
-          <button v-for="c in choices" :key="c.tenantId" type="button" class="btn" style="height: 52px; justify-content: flex-start" :disabled="busy" @click="submit(c.tenantId)">
-            <Icon name="building" /><span class="grow" style="text-align: left">{{ c.gymName }}</span><span class="muted small">{{ label(c.role) }}</span><Icon name="chevron-right" :size="16" />
-          </button>
-        </template>
-      </form>
-      <AuthLegal />
+  <LoginScreen>
+    <div class="mb-6 text-center">
+      <p class="mb-2 text-sm font-semibold tracking-[.14em] text-gold uppercase">Staff workspace</p>
+      <h1 id="login-heading" class="text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">Welcome back</h1>
+      <p class="mt-2 text-sm leading-6 text-muted">Sign in to manage your gym.</p>
     </div>
-  </div>
+    <form v-if="!choices.length" :aria-busy="busy" class="space-y-4" @submit.prevent="submit()">
+      <div>
+        <label for="login-mobile" class="mb-2 block text-sm font-semibold">Mobile number</label>
+        <div class="relative">
+          <span class="pointer-events-none absolute inset-y-0 left-4 grid place-items-center text-muted"><LoginIcon name="phone" /></span>
+          <input id="login-mobile" v-model="phone" :class="input" name="mobile" type="tel" inputmode="tel" autocomplete="username" placeholder="+91 98765 43210" required maxlength="40" autofocus />
+        </div>
+      </div>
+      <div>
+        <label for="login-password" class="mb-2 block text-sm font-semibold">Password</label>
+        <div class="relative">
+          <span class="pointer-events-none absolute inset-y-0 left-4 grid place-items-center text-muted"><LoginIcon name="lock" /></span>
+          <input id="login-password" v-model="password" :class="`${input} pr-14`" name="password" :type="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Enter your password" required maxlength="512" />
+          <button class="absolute inset-y-1 right-1 grid min-w-11 place-items-center rounded-lg text-muted hover:text-gold" type="button" :aria-label="showPassword ? 'Hide password' : 'Show password'" @click="showPassword = !showPassword"><LoginIcon :name="showPassword ? 'hide' : 'eye'" /></button>
+        </div>
+      </div>
+      <p v-if="route.query.expired && !error" role="status" class="rounded-xl border border-gold/45 bg-gold/10 px-3 py-2.5 text-sm leading-5 text-ink">Your session ended. Sign in again.</p>
+      <p v-if="error" role="alert" class="rounded-xl border border-gold/45 bg-gold/10 px-3 py-2.5 text-sm leading-5 text-ink">{{ error }}</p>
+      <button type="submit" :disabled="busy" class="mt-1 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gold px-4 text-sm font-extrabold text-[#171104] shadow-[0_5px_18px_#e9c44726] hover:bg-[#f5d568] disabled:cursor-wait disabled:bg-[#c8aa45]"><template v-if="busy">Signing in…</template><template v-else>Log in <LoginIcon name="arrow" /></template></button>
+    </form>
+    <div v-else class="space-y-3">
+      <p class="text-sm"><strong class="font-semibold">Which gym?</strong> <span class="text-muted">You work at more than one.</span></p>
+      <p v-if="error" role="alert" class="rounded-xl border border-gold/45 bg-gold/10 px-3 py-2.5 text-sm leading-5 text-ink">{{ error }}</p>
+      <button v-for="c in choices" :key="c.tenantId" type="button" :disabled="busy" class="flex min-h-[52px] w-full items-center gap-3 rounded-xl border border-[#4d4943] bg-[#100f0f] px-4 text-left text-sm font-semibold text-ink hover:border-gold disabled:cursor-wait" @click="submit(c.tenantId)">
+        <span class="text-gold"><LoginIcon name="building" /></span><span class="min-w-0 flex-1 truncate">{{ c.gymName }}</span><span class="text-sm font-normal text-muted">{{ label(c.role) }}</span><span class="text-muted"><LoginIcon name="right" /></span>
+      </button>
+    </div>
+    <div class="mt-5 border-t border-edge pt-2 text-center">
+      <button type="button" aria-haspopup="dialog" class="min-h-11 rounded-md px-2 text-sm font-semibold text-gold hover:underline" @click="recovery?.showModal()">Forgot Password?</button>
+    </div>
+    <dialog ref="recovery" aria-labelledby="recovery-title" aria-describedby="recovery-description" class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl border border-edge bg-panel p-6 text-ink shadow-2xl backdrop:bg-black/70">
+      <h2 id="recovery-title" class="text-xl font-bold tracking-tight">Password help</h2>
+      <p id="recovery-description" class="mt-3 text-sm leading-6 text-muted">Contact your gym administrator for help resetting your staff password. This page does not send reset messages.</p>
+      <form method="dialog" class="mt-5">
+        <button autofocus class="min-h-11 rounded-xl bg-gold px-4 text-sm font-bold text-[#171104] hover:bg-[#f5d568]">Back to login</button>
+      </form>
+    </dialog>
+  </LoginScreen>
 </template>

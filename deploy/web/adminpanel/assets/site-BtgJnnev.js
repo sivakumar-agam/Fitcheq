@@ -1,0 +1,1 @@
+var e=`http://localhost:5173`.replace(/\/+$/,``),t=`https://5tldtcg4-5011.inc1.devtunnels.ms`.replace(/\/+$/,``);export{e as n,t};

@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
-import 'art.dart';
 import 'glass.dart';
 import 'legal.dart';
 import 'motion.dart';
@@ -91,7 +90,7 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     final choices = _choices;
-    final hint = Theme.of(context).hintColor;
+    const hint = FQ.muted;
     final Widget step;
     if (choices != null) {
       step = Column(key: const ValueKey('gym'), mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -169,32 +168,68 @@ class _SignInScreenState extends State<SignInScreen> {
         ]),
       ]);
     }
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                const FadeSlideIn(child: HeroArt(size: 148, shape: ArtShape.stopwatch)),
-                const SizedBox(height: 12),
-                FadeSlideIn(
-                  index: 2,
-                  child: GlassCard(
-                    padding: const EdgeInsets.all(26),
-                    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      const Text('Fitcheq', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
-                      const SizedBox(height: 2),
-                      Text('TRAINER', style: TextStyle(fontSize: 11, letterSpacing: 3, fontWeight: FontWeight.w700, color: FQ.goldInk(context))),
-                      const SizedBox(height: 8),
-                      Text(choices != null ? 'Which gym?' : _codeSent ? 'Enter the code we texted to ${_phone.text.trim()}' : 'Sign in with your mobile number', style: TextStyle(color: hint)),
-                      const SizedBox(height: 22),
-                      SwapSwitcher(child: step),
-                    ]),
+    // The sign-in card sits on the gym photo, so it is always dark.
+    return Theme(
+      data: fitcheqTheme(Brightness.dark),
+      child: Scaffold(
+        backgroundColor: FQ.canvas,
+        body: PhotoBackdrop(
+          child: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(20),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 440),
+                  child: FadeSlideIn(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xF2151414),
+                        borderRadius: BorderRadius.circular(26),
+                        border: Border.all(color: const Color(0xFF736243)),
+                        boxShadow: const [BoxShadow(color: Color(0xCC000000), blurRadius: 90, offset: Offset(0, 30))],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(26),
+                        child: Stack(children: [
+                          Positioned(top: 0, left: 48, right: 48, height: 1, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [Colors.transparent, FQ.gold, Colors.transparent])))),
+                          Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                Container(
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(12),
+                                    gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFF8D966), Color(0xFFCC9B1F)]),
+                                    boxShadow: [BoxShadow(color: FQ.gold.withValues(alpha: 0.15), blurRadius: 20, offset: const Offset(0, 5))],
+                                  ),
+                                  child: const ExcludeSemantics(child: Icon(Icons.fitness_center, color: Color(0xFF171104), size: 24)),
+                                ),
+                                const SizedBox(width: 12),
+                                Flexible(
+                                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                    const Text('Fitcheq', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1.15)),
+                                    Text('TRAINER', style: TextStyle(fontSize: 11, letterSpacing: 3, fontWeight: FontWeight.w700, color: FQ.goldInk(context))),
+                                  ]),
+                                ),
+                              ]),
+                              const SizedBox(height: 18),
+                              const Divider(height: 1),
+                              const SizedBox(height: 20),
+                              Text('Welcome back', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: FQ.ink, height: 1.2), textAlign: TextAlign.center),
+                              const SizedBox(height: 6),
+                              Text(choices != null ? 'Which gym?' : _codeSent ? 'Enter the code we texted to ${_phone.text.trim()}' : 'Sign in with your mobile number', style: const TextStyle(color: FQ.muted), textAlign: TextAlign.center),
+                              const SizedBox(height: 22),
+                              SwapSwitcher(child: step),
+                            ]),
+                          ),
+                        ]),
+                      ),
+                    ),
                   ),
                 ),
-              ]),
+              ),
             ),
           ),
         ),

@@ -29,7 +29,7 @@ class TodayScreen extends StatelessWidget {
         final missing = list('missingPlans');
         final came = list('came');
         final name = (api.me?['name'] as String? ?? '').split(' ').first;
-        final hint = Theme.of(context).hintColor;
+        const photoHint = FQ.muted;
         final total = n('on_track') + n('needs_attention') + n('at_risk') + n('away') + n('getting_started');
         final todo = away.length + missing.length;
         final summary = total == 0
@@ -44,13 +44,13 @@ class TodayScreen extends StatelessWidget {
         ].join(' · ');
         return ListView(padding: pagePadding(context), children: [
           FadeSlideIn(
-            child: GlassCard(
-              padding: const EdgeInsets.fromLTRB(18, 16, 10, 16),
+            child: PhotoCard(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Semantics(header: true, child: Text(name.isEmpty ? 'Today' : 'Hi $name', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, height: 1.15))),
-                    Text(prettyDay(isoToday()), style: TextStyle(color: hint)),
+                    Text(prettyDay(isoToday()), style: TextStyle(color: photoHint)),
                     const SizedBox(height: 16),
                     MergeSemantics(
                       child: Row(children: [
@@ -66,15 +66,13 @@ class TodayScreen extends StatelessWidget {
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(summary, style: const TextStyle(fontWeight: FontWeight.w700)),
-                            Text(detail.isEmpty ? 'Clients on track' : detail, style: TextStyle(color: hint, fontSize: 13)),
+                            Text(detail.isEmpty ? 'Clients on track' : detail, style: TextStyle(color: photoHint, fontSize: 13)),
                           ]),
                         ),
                       ]),
                     ),
                   ]),
                 ),
-                const SizedBox(width: 4),
-                const HeroArt(size: 72),
               ]),
             ),
           ),

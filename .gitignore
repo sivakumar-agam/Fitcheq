@@ -1,0 +1,21 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+.dart_tool/
+.gradle/
+*.tsbuildinfo
+*.log
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# large binaries: share through GitHub Releases instead
+docs/demo/*.mp4
+docs/demo/*.webm
+
+# OS / editor
+.DS_Store
+.idea/

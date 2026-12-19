@@ -69,5 +69,5 @@ withDefaults(defineProps<{ name: IconName; size?: number }>(), { size: 18 })
 </script>
 
 <template>
-  <svg class="icon" viewBox="0 0 24 24" :width="size" :height="size" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path :d="ICONS[name]" /></svg>
+  <svg class="shrink-0" viewBox="0 0 24 24" :width="size" :height="size" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path :d="ICONS[name]" /></svg>
 </template>

@@ -3,9 +3,11 @@ import { computed, reactive, ref } from 'vue'
 import Icon from '../components/Icon.vue'
 import InviteLink from '../components/InviteLink.vue'
 import PageHeader from '../components/PageHeader.vue'
+import Panel from '../components/Panel.vue'
 import { api } from '../lib/api'
 import { CYCLES, cyclePrice, money } from '../lib/format'
 import { toast } from '../lib/toast'
+import { button, check, errorNotice, hint, infoNotice, input, labelCls, okNotice, primary, textarea, warnNotice } from '../lib/ui'
 import { useAction, useLoad } from '../lib/useLoad'
 
 const { data: plans, error: plansError } = useLoad(async () => {
@@ -50,84 +52,76 @@ async function createGym() {
 </script>
 
 <template>
-  <div v-if="created" class="stack" style="max-width: 640px">
-    <PageHeader :title="`${created.tenant.name} is on board`" icon="check" style="margin-bottom: 0" />
-    <p class="notice success with-icon"><Icon name="check" :size="16" /><span>The gym is active and its trial has started.</span></p>
-    <div v-if="created.inviteToken" class="card stack">
-      <h2 class="card-title"><Icon name="link" />Owner invite link</h2>
-      <InviteLink :token="created.inviteToken" />
-    </div>
-    <div class="row">
-      <RouterLink class="btn primary" :to="`/gyms/${created.tenant.id}`">Open the gym<Icon name="chevron-right" :size="16" /></RouterLink>
-      <RouterLink class="btn" to="/gyms">Back to gyms</RouterLink>
+  <div v-if="created" class="max-w-[640px] space-y-4">
+    <PageHeader :title="`${created.tenant.name} is on board`" icon="check" />
+    <p :class="`${okNotice} flex items-center gap-2`"><Icon name="check" :size="16" /><span>The gym is active and its trial has started.</span></p>
+    <Panel v-if="created.inviteToken" title="Owner invite link"><div class="p-4 sm:p-5"><InviteLink :token="created.inviteToken" /></div></Panel>
+    <div class="flex flex-wrap gap-2">
+      <RouterLink :class="primary" :to="`/gyms/${created.tenant.id}`">Open the gym<Icon name="chevron-right" :size="16" /></RouterLink>
+      <RouterLink :class="button" to="/gyms">Back to gyms</RouterLink>
     </div>
   </div>
 
-  <form v-else class="stack" style="max-width: 860px" @submit.prevent="submit">
-    <PageHeader title="Onboard a gym" icon="building" :back="{ to: '/gyms', label: 'Gyms' }" description="Creates the gym, its first branch, the owner's account and a trial subscription in one step." style="margin-bottom: 0" />
+  <form v-else class="max-w-[860px] space-y-4" @submit.prevent="submit">
+    <PageHeader title="Onboard a gym" icon="building" :back="{ to: '/gyms', label: 'Gyms' }" description="Creates the gym, its first branch, the owner's account and a trial subscription in one step." />
 
-    <section class="card stack">
-      <h2 class="card-title"><span class="step-no">1</span>Gym</h2>
-      <div class="form-grid">
-        <label class="field"><span>Gym name</span><input v-model="form.name" class="input" required maxlength="120" autofocus /></label>
-        <label class="field"><span>City</span><input v-model="form.city" class="input" maxlength="80" /></label>
-        <label class="field"><span>State</span><input v-model="form.state" class="input" maxlength="80" /></label>
-        <label class="field"><span>Gym phone</span><input v-model="form.phone" class="input" inputmode="tel" placeholder="10-digit mobile" /></label>
-        <label class="field"><span>Gym email</span><input v-model="form.email" class="input" type="email" /></label>
-        <label class="field"><span>Legal name</span><input v-model="form.legalName" class="input" maxlength="200" /><small>As it should appear on invoices.</small></label>
-        <label class="field"><span>GSTIN</span><input v-model="form.gstin" class="input" maxlength="15" style="text-transform: uppercase" /><small>Optional. 15 characters.</small></label>
-        <label class="field wide"><span>Address</span><textarea v-model="form.address" class="input" maxlength="500"></textarea></label>
+    <Panel title="1. Gym"><section class="space-y-4 p-4 sm:p-5">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block"><span :class="labelCls">Gym name</span><input v-model="form.name" :class="`${input} mt-1.5`" required maxlength="120" autofocus /></label>
+        <label class="block"><span :class="labelCls">City</span><input v-model="form.city" :class="`${input} mt-1.5`" maxlength="80" /></label>
+        <label class="block"><span :class="labelCls">State</span><input v-model="form.state" :class="`${input} mt-1.5`" maxlength="80" /></label>
+        <label class="block"><span :class="labelCls">Gym phone</span><input v-model="form.phone" :class="`${input} mt-1.5`" inputmode="tel" placeholder="10-digit mobile" /></label>
+        <label class="block"><span :class="labelCls">Gym email</span><input v-model="form.email" :class="`${input} mt-1.5`" type="email" /></label>
+        <label class="block"><span :class="labelCls">Legal name</span><input v-model="form.legalName" :class="`${input} mt-1.5`" maxlength="200" /><small :class="hint">As it should appear on invoices.</small></label>
+        <label class="block"><span :class="labelCls">GSTIN</span><input v-model="form.gstin" :class="`${input} mt-1.5`" maxlength="15" class="uppercase" /><small :class="hint">Optional. 15 characters.</small></label>
+        <label class="block sm:col-span-2"><span :class="labelCls">Address</span><textarea v-model="form.address" :class="`${textarea} mt-1.5`" maxlength="500"></textarea></label>
       </div>
-    </section>
+    </section></Panel>
 
-    <section class="card stack">
-      <h2 class="card-title"><span class="step-no">2</span>Owner</h2>
-      <div class="form-grid">
-        <label class="field"><span>Owner name</span><input v-model="form.ownerName" class="input" required maxlength="120" /></label>
-        <label class="field"><span>Owner mobile</span><input v-model="form.ownerPhone" class="input" required inputmode="tel" placeholder="10-digit mobile" /><small>The owner signs in with this number.</small></label>
-        <label class="field"><span>Owner email</span><input v-model="form.ownerEmail" class="input" type="email" /></label>
+    <Panel title="2. Owner"><section class="space-y-4 p-4 sm:p-5">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block"><span :class="labelCls">Owner name</span><input v-model="form.ownerName" :class="`${input} mt-1.5`" required maxlength="120" /></label>
+        <label class="block"><span :class="labelCls">Owner mobile</span><input v-model="form.ownerPhone" :class="`${input} mt-1.5`" required inputmode="tel" placeholder="10-digit mobile" /><small :class="hint">The owner signs in with this number.</small></label>
+        <label class="block"><span :class="labelCls">Owner email</span><input v-model="form.ownerEmail" :class="`${input} mt-1.5`" type="email" /></label>
       </div>
-    </section>
+    </section></Panel>
 
-    <section class="card stack">
-      <h2 class="card-title"><span class="step-no">3</span>Plan</h2>
-      <p v-if="plansError" class="notice danger" role="alert">{{ plansError }}</p>
-      <p v-else-if="plans && !plans.length" class="notice warning">There are no live plans. <RouterLink to="/plans">Create or publish a plan</RouterLink> first.</p>
-      <div class="form-grid">
-        <label class="field">
-          <span>Plan</span>
-          <select v-model="form.planId" class="input" required>
+    <Panel title="3. Plan"><section class="space-y-4 p-4 sm:p-5">
+      <p v-if="plansError" :class="errorNotice" role="alert">{{ plansError }}</p>
+      <p v-else-if="plans && !plans.length" :class="warnNotice">There are no live plans. <RouterLink to="/plans">Create or publish a plan</RouterLink> first.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block"><span :class="labelCls">Plan</span>
+          <select v-model="form.planId" :class="`${input} mt-1.5`" required>
             <option v-for="p in plans ?? []" :key="p.id" :value="p.id">{{ p.name }} · {{ money(p.monthlyPricePaise) }}/month</option>
           </select>
         </label>
-        <label class="field">
-          <span>Billing cycle</span>
-          <select v-model="form.cycle" class="input">
+        <label class="block"><span :class="labelCls">Billing cycle</span>
+          <select v-model="form.cycle" :class="`${input} mt-1.5`">
             <option v-for="c in CYCLES" :key="c.value" :value="c.value">
               {{ c.label }}{{ plan?.cycleDiscounts[c.value] ? ` (${plan.cycleDiscounts[c.value]}% off)` : '' }}
             </option>
           </select>
         </label>
-        <div class="field">
-          <span>Trial</span>
-          <label class="check"><input v-model="form.customTrial" type="checkbox" /> <span>Set a different trial length for this gym</span></label>
-          <input v-if="form.customTrial" v-model.number="form.trialDays" class="input" type="number" min="0" max="365" aria-label="Trial days" />
+        <div class="block">
+          <span :class="labelCls">Trial</span>
+          <label :class="check"><input v-model="form.customTrial" type="checkbox" class="mt-1 shrink-0" /> <span>Set a different trial length for this gym</span></label>
+          <input v-if="form.customTrial" v-model.number="form.trialDays" :class="`${input} mt-1.5`" type="number" min="0" max="365" aria-label="Trial days" />
         </div>
       </div>
-      <div v-if="plan" class="notice with-icon">
+      <div v-if="plan" :class="infoNotice">
         <Icon name="rupee" :size="16" />
         <span>
           {{ trialDays ? `${trialDays}-day free trial, then` : 'No trial:' }}
           <b>{{ money(price) }}</b> + {{ gst }}% GST = <b>{{ money(Math.round(price * (100 + gst) / 100)) }}</b> per {{ form.cycle.replace('_', ' ') }} cycle<span v-if="plan.setupFeePaise">, plus a one-time setup fee of {{ money(plan.setupFeePaise) }} on the first invoice</span>.
         </span>
       </div>
-      <label class="field"><span>Internal notes</span><textarea v-model="form.notes" class="input" maxlength="2000"></textarea><small>Seen only by platform staff.</small></label>
-    </section>
+      <label class="block"><span :class="labelCls">Internal notes</span><textarea v-model="form.notes" :class="`${textarea} mt-1.5`" maxlength="2000"></textarea><small :class="hint">Seen only by platform staff.</small></label>
+    </section></Panel>
 
-    <p v-if="error" class="notice danger" role="alert">{{ error }}</p>
-    <div class="savebar">
-      <button class="btn primary" :disabled="busy || !form.planId"><Icon name="check" :size="16" />{{ busy ? 'Creating…' : 'Onboard gym' }}</button>
-      <RouterLink class="btn" to="/gyms">Cancel</RouterLink>
+    <p v-if="error" :class="errorNotice" role="alert">{{ error }}</p>
+    <div class="flex flex-wrap gap-2">
+      <button :class="primary" :disabled="busy || !form.planId"><Icon name="check" :size="16" />{{ busy ? 'Creating…' : 'Onboard gym' }}</button>
+      <RouterLink :class="button" to="/gyms">Cancel</RouterLink>
     </div>
   </form>
 </template>

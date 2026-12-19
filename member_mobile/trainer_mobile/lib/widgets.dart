@@ -302,8 +302,10 @@ class CardHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(children: [
-        if (icon != null) ...[ExcludeSemantics(child: Icon(icon, size: 22, color: FQ.goldInk(context))), const SizedBox(width: 10)],
-        Expanded(child: Semantics(header: true, child: Text(title, style: FQText.heading))),
+        ExcludeSemantics(child: Container(width: 3, height: 18, decoration: BoxDecoration(color: FQ.goldInk(context), borderRadius: BorderRadius.circular(2)))),
+        const SizedBox(width: 10),
+        if (icon != null) ...[ExcludeSemantics(child: Icon(icon, size: 20, color: FQ.goldInk(context))), const SizedBox(width: 8)],
+        Expanded(child: Semantics(header: true, child: Text(title, style: FQText.heading.copyWith(letterSpacing: 0.2)))),
         if (trailing != null) ...[const SizedBox(width: Gap.s), trailing!],
       ]);
 }
@@ -404,7 +406,7 @@ class ScreenTitle extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(4, Gap.s, 4, Gap.m),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Semantics(header: true, child: Text(title, style: FQText.display)),
+          Semantics(header: true, child: Text(title, style: FQText.display.copyWith(letterSpacing: -0.5))),
           if (subtitle != null && subtitle!.isNotEmpty) Text(subtitle!, style: FQText.body.copyWith(color: Theme.of(context).hintColor)),
         ]),
       );

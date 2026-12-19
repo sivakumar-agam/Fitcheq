@@ -21,7 +21,7 @@ class FitcheqApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: fitcheqTheme(Brightness.light),
       darkTheme: fitcheqTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.dark,
       builder: (context, child) => GlassBackground(child: child ?? const SizedBox.shrink()),
       home: ListenableBuilder(
         listenable: api,

@@ -43,7 +43,7 @@ class LegalScreen extends StatelessWidget {
           },
           load: () async => _docs(await api.get('/public/legal')),
           builder: (context, docs, reload) => PageList(children: [
-            const ScreenTitle('Terms and policies', subtitle: 'How Fitcheq works and how your information is handled'),
+            const _LegalHero('Terms and policies', 'How Fitcheq works and how your information is handled'),
             GlassCard(
               padding: const EdgeInsets.symmetric(horizontal: Gap.m, vertical: Gap.s),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -96,7 +96,7 @@ class LegalDocScreen extends StatelessWidget {
             ];
             final note = d['note'] as String? ?? '';
             return PageList(children: [
-              ScreenTitle(d['title'] as String? ?? title, subtitle: _versionLine(d)),
+              _LegalHero(d['title'] as String? ?? title, _versionLine(d)),
               if (note.isNotEmpty) ...[
                 GlassCard(
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -142,5 +142,26 @@ class LegalLine extends StatelessWidget {
         ),
         onPressed: () => openLegal(context),
         child: Text(text, textAlign: TextAlign.center),
+      );
+}
+
+/// Photo header strip for the legal screens.
+class _LegalHero extends StatelessWidget {
+  const _LegalHero(this.title, this.subtitle);
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: Gap.m),
+        child: PhotoHero(
+          padding: const EdgeInsets.all(18),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('FITCHEQ', style: FQText.caption.copyWith(color: FQ.gold, fontWeight: FontWeight.w700, letterSpacing: 1.6)),
+            const SizedBox(height: 2),
+            Semantics(header: true, child: Text(title, style: FQText.title.copyWith(color: FQ.ink, letterSpacing: -0.3))),
+            if (subtitle.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 2), child: Text(subtitle, style: FQText.body.copyWith(color: FQ.muted))),
+          ]),
+        ),
       );
 }

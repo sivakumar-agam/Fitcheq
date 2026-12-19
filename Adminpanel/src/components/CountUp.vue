@@ -19,4 +19,4 @@ onMounted(() => run(props.value))
 watch(() => props.value, run)
 </script>
 
-<template><span class="num">{{ format ? format(shown) : shown }}</span></template>
+<template><span class="tabular-nums">{{ format ? format(shown) : shown }}</span></template>

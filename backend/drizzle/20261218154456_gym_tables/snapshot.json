@@ -1,0 +1,4238 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "60b13d5b-645a-4be8-acdd-f19e3d2b7586",
+  "prevIds": [
+    "e8a1fde2-4162-44fa-8d60-b5f9bd8e401e"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "diet_templates"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.diet_templates",
+        "n|tbl|fitcheq.diet_templates",
+        "e|tbl|fitcheq.diet_templates",
+        "n|rel|fitcheq.diet_templates",
+        "n|type|fitcheq.diet_templates",
+        "n|rel|fitcheq.diet_templates_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "fee_plans"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.fee_plans",
+        "n|tbl|fitcheq.fee_plans",
+        "e|tbl|fitcheq.fee_plans",
+        "n|rel|fitcheq.fee_plans",
+        "n|type|fitcheq.fee_plans",
+        "n|rel|fitcheq.fee_plans_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "meal_logs"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.meal_logs",
+        "n|tbl|fitcheq.meal_logs",
+        "e|tbl|fitcheq.meal_logs",
+        "n|rel|fitcheq.meal_logs",
+        "n|type|fitcheq.meal_logs",
+        "n|rel|fitcheq.meal_logs_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "meal_plan_items"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.meal_plan_items",
+        "n|tbl|fitcheq.meal_plan_items",
+        "e|tbl|fitcheq.meal_plan_items",
+        "n|rel|fitcheq.meal_plan_items",
+        "n|type|fitcheq.meal_plan_items",
+        "n|rel|fitcheq.meal_plan_items_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "member_counters"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.member_counters",
+        "n|tbl|fitcheq.member_counters",
+        "e|tbl|fitcheq.member_counters",
+        "n|rel|fitcheq.member_counters",
+        "n|type|fitcheq.member_counters",
+        "n|rel|fitcheq.member_counters_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "member_payments"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.member_payments",
+        "n|tbl|fitcheq.member_payments",
+        "e|tbl|fitcheq.member_payments",
+        "n|rel|fitcheq.member_payments",
+        "n|type|fitcheq.member_payments",
+        "n|rel|fitcheq.member_payments_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "members"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.members",
+        "n|tbl|fitcheq.members",
+        "e|tbl|fitcheq.members",
+        "n|rel|fitcheq.members",
+        "n|type|fitcheq.members",
+        "n|rel|fitcheq.members_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "reminders"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.reminders",
+        "n|tbl|fitcheq.reminders",
+        "e|tbl|fitcheq.reminders",
+        "n|rel|fitcheq.reminders",
+        "n|type|fitcheq.reminders",
+        "n|rel|fitcheq.reminders_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "staff"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.staff",
+        "n|tbl|fitcheq.staff",
+        "e|tbl|fitcheq.staff",
+        "n|rel|fitcheq.staff",
+        "n|type|fitcheq.staff",
+        "n|rel|fitcheq.staff_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "weight_entries"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.weight_entries",
+        "n|tbl|fitcheq.weight_entries",
+        "e|tbl|fitcheq.weight_entries",
+        "n|rel|fitcheq.weight_entries",
+        "n|type|fitcheq.weight_entries",
+        "n|rel|fitcheq.weight_entries_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_library"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.workout_library",
+        "n|tbl|fitcheq.workout_library",
+        "e|tbl|fitcheq.workout_library",
+        "n|rel|fitcheq.workout_library",
+        "n|type|fitcheq.workout_library",
+        "n|rel|fitcheq.workout_library_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_logs"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.workout_logs",
+        "n|tbl|fitcheq.workout_logs",
+        "e|tbl|fitcheq.workout_logs",
+        "n|rel|fitcheq.workout_logs",
+        "n|type|fitcheq.workout_logs",
+        "n|rel|fitcheq.workout_logs_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_plans"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.workout_plans",
+        "n|tbl|fitcheq.workout_plans",
+        "e|tbl|fitcheq.workout_plans",
+        "n|rel|fitcheq.workout_plans",
+        "n|type|fitcheq.workout_plans",
+        "n|rel|fitcheq.workout_plans_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "diet_templates",
+        "diet_templates_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.diet_templates_idx",
+        "n|idx|fitcheq.diet_templates_idx",
+        "e|idx|fitcheq.diet_templates_idx",
+        "n|rel|fitcheq.diet_templates_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.diet_templates",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.diet_templates.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "fee_plans",
+        "fee_plans_tenant_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.fee_plans_tenant_idx",
+        "n|idx|fitcheq.fee_plans_tenant_idx",
+        "e|idx|fitcheq.fee_plans_tenant_idx",
+        "n|rel|fitcheq.fee_plans_tenant_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.fee_plans",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.fee_plans.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "meal_logs",
+        "meal_log_uq"
+      ],
+      "writes": [
+        "s|idx|fitcheq.meal_log_uq",
+        "n|idx|fitcheq.meal_log_uq",
+        "e|idx|fitcheq.meal_log_uq",
+        "n|rel|fitcheq.meal_log_uq"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.meal_logs",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.meal_logs.member_id",
+        "n|col|fitcheq.meal_logs.on_date",
+        "n|col|fitcheq.meal_logs.slot"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "meal_plan_items",
+        "meal_plan_uq"
+      ],
+      "writes": [
+        "s|idx|fitcheq.meal_plan_uq",
+        "n|idx|fitcheq.meal_plan_uq",
+        "e|idx|fitcheq.meal_plan_uq",
+        "n|rel|fitcheq.meal_plan_uq"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.meal_plan_items",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.meal_plan_items.member_id",
+        "n|col|fitcheq.meal_plan_items.on_date",
+        "n|col|fitcheq.meal_plan_items.slot"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "member_payments",
+        "member_payments_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.member_payments_idx",
+        "n|idx|fitcheq.member_payments_idx",
+        "e|idx|fitcheq.member_payments_idx",
+        "n|rel|fitcheq.member_payments_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.member_payments",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.member_payments.tenant_id",
+        "n|col|fitcheq.member_payments.paid_on"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "members",
+        "members_tenant_no_uq"
+      ],
+      "writes": [
+        "s|idx|fitcheq.members_tenant_no_uq",
+        "n|idx|fitcheq.members_tenant_no_uq",
+        "e|idx|fitcheq.members_tenant_no_uq",
+        "n|rel|fitcheq.members_tenant_no_uq"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.members.tenant_id",
+        "n|col|fitcheq.members.member_no"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "members",
+        "members_tenant_user_uq"
+      ],
+      "writes": [
+        "s|idx|fitcheq.members_tenant_user_uq",
+        "n|idx|fitcheq.members_tenant_user_uq",
+        "e|idx|fitcheq.members_tenant_user_uq",
+        "n|rel|fitcheq.members_tenant_user_uq"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.members.tenant_id",
+        "n|col|fitcheq.members.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "members",
+        "members_trainer_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.members_trainer_idx",
+        "n|idx|fitcheq.members_trainer_idx",
+        "e|idx|fitcheq.members_trainer_idx",
+        "n|rel|fitcheq.members_trainer_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.members.tenant_id",
+        "n|col|fitcheq.members.trainer_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "reminders",
+        "reminders_member_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.reminders_member_idx",
+        "n|idx|fitcheq.reminders_member_idx",
+        "e|idx|fitcheq.reminders_member_idx",
+        "n|rel|fitcheq.reminders_member_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.reminders",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.reminders.member_id",
+        "n|col|fitcheq.reminders.sent_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "staff",
+        "staff_tenant_user_uq"
+      ],
+      "writes": [
+        "s|idx|fitcheq.staff_tenant_user_uq",
+        "n|idx|fitcheq.staff_tenant_user_uq",
+        "e|idx|fitcheq.staff_tenant_user_uq",
+        "n|rel|fitcheq.staff_tenant_user_uq"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.staff",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.staff.tenant_id",
+        "n|col|fitcheq.staff.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "weight_entries",
+        "weight_member_date_uq"
+      ],
+      "writes": [
+        "s|idx|fitcheq.weight_member_date_uq",
+        "n|idx|fitcheq.weight_member_date_uq",
+        "e|idx|fitcheq.weight_member_date_uq",
+        "n|rel|fitcheq.weight_member_date_uq"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.weight_entries",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.weight_entries.member_id",
+        "n|col|fitcheq.weight_entries.on_date"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "workout_library",
+        "workout_library_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.workout_library_idx",
+        "n|idx|fitcheq.workout_library_idx",
+        "e|idx|fitcheq.workout_library_idx",
+        "n|rel|fitcheq.workout_library_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_library",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_library.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "workout_logs",
+        "workout_log_uq"
+      ],
+      "writes": [
+        "s|idx|fitcheq.workout_log_uq",
+        "n|idx|fitcheq.workout_log_uq",
+        "e|idx|fitcheq.workout_log_uq",
+        "n|rel|fitcheq.workout_log_uq"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_logs",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_logs.member_id",
+        "n|col|fitcheq.workout_logs.on_date"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "workout_plans",
+        "workout_plan_uq"
+      ],
+      "writes": [
+        "s|idx|fitcheq.workout_plan_uq",
+        "n|idx|fitcheq.workout_plan_uq",
+        "e|idx|fitcheq.workout_plan_uq",
+        "n|rel|fitcheq.workout_plan_uq"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_plans",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_plans.member_id",
+        "n|col|fitcheq.workout_plans.on_date"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "diet_templates"
+      ],
+      "writes": [
+        "s|fk|fitcheq.diet_templates.diet_templates_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.diet_templates.diet_templates_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.diet_templates.diet_templates_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.diet_templates.diet_templates_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.diet_templates",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.diet_templates.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "fee_plans"
+      ],
+      "writes": [
+        "s|fk|fitcheq.fee_plans.fee_plans_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.fee_plans.fee_plans_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.fee_plans.fee_plans_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.fee_plans.fee_plans_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.fee_plans",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.fee_plans.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "meal_logs"
+      ],
+      "writes": [
+        "s|fk|fitcheq.meal_logs.meal_logs_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.meal_logs.meal_logs_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.meal_logs.meal_logs_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.meal_logs.meal_logs_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.meal_logs",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.meal_logs.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "meal_logs"
+      ],
+      "writes": [
+        "s|fk|fitcheq.meal_logs.meal_logs_member_id_members_id_fkey",
+        "n|fk|fitcheq.meal_logs.meal_logs_member_id_members_id_fkey",
+        "e|fk|fitcheq.meal_logs.meal_logs_member_id_members_id_fkey",
+        "n|con|fitcheq.meal_logs.meal_logs_member_id_members_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.meal_logs",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.meal_logs.member_id",
+        "n|col|fitcheq.members.id",
+        "e|uniqueness|fitcheq.members.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "meal_logs"
+      ],
+      "writes": [
+        "s|fk|fitcheq.meal_logs.meal_logs_marked_by_users_id_fkey",
+        "n|fk|fitcheq.meal_logs.meal_logs_marked_by_users_id_fkey",
+        "e|fk|fitcheq.meal_logs.meal_logs_marked_by_users_id_fkey",
+        "n|con|fitcheq.meal_logs.meal_logs_marked_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.meal_logs",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.users",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.meal_logs.marked_by",
+        "n|col|fitcheq.users.id",
+        "e|uniqueness|fitcheq.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "meal_plan_items"
+      ],
+      "writes": [
+        "s|fk|fitcheq.meal_plan_items.meal_plan_items_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.meal_plan_items.meal_plan_items_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.meal_plan_items.meal_plan_items_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.meal_plan_items.meal_plan_items_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.meal_plan_items",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.meal_plan_items.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "meal_plan_items"
+      ],
+      "writes": [
+        "s|fk|fitcheq.meal_plan_items.meal_plan_items_member_id_members_id_fkey",
+        "n|fk|fitcheq.meal_plan_items.meal_plan_items_member_id_members_id_fkey",
+        "e|fk|fitcheq.meal_plan_items.meal_plan_items_member_id_members_id_fkey",
+        "n|con|fitcheq.meal_plan_items.meal_plan_items_member_id_members_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.meal_plan_items",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.meal_plan_items.member_id",
+        "n|col|fitcheq.members.id",
+        "e|uniqueness|fitcheq.members.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "member_counters"
+      ],
+      "writes": [
+        "s|fk|fitcheq.member_counters.member_counters_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.member_counters.member_counters_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.member_counters.member_counters_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.member_counters.member_counters_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.member_counters",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.member_counters.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "member_payments"
+      ],
+      "writes": [
+        "s|fk|fitcheq.member_payments.member_payments_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.member_payments.member_payments_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.member_payments.member_payments_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.member_payments.member_payments_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.member_payments",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.member_payments.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "member_payments"
+      ],
+      "writes": [
+        "s|fk|fitcheq.member_payments.member_payments_member_id_members_id_fkey",
+        "n|fk|fitcheq.member_payments.member_payments_member_id_members_id_fkey",
+        "e|fk|fitcheq.member_payments.member_payments_member_id_members_id_fkey",
+        "n|con|fitcheq.member_payments.member_payments_member_id_members_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.member_payments",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.member_payments.member_id",
+        "n|col|fitcheq.members.id",
+        "e|uniqueness|fitcheq.members.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "member_payments"
+      ],
+      "writes": [
+        "s|fk|fitcheq.member_payments.member_payments_fee_plan_id_fee_plans_id_fkey",
+        "n|fk|fitcheq.member_payments.member_payments_fee_plan_id_fee_plans_id_fkey",
+        "e|fk|fitcheq.member_payments.member_payments_fee_plan_id_fee_plans_id_fkey",
+        "n|con|fitcheq.member_payments.member_payments_fee_plan_id_fee_plans_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.member_payments",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.fee_plans",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.member_payments.fee_plan_id",
+        "n|col|fitcheq.fee_plans.id",
+        "e|uniqueness|fitcheq.fee_plans.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "member_payments"
+      ],
+      "writes": [
+        "s|fk|fitcheq.member_payments.member_payments_recorded_by_users_id_fkey",
+        "n|fk|fitcheq.member_payments.member_payments_recorded_by_users_id_fkey",
+        "e|fk|fitcheq.member_payments.member_payments_recorded_by_users_id_fkey",
+        "n|con|fitcheq.member_payments.member_payments_recorded_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.member_payments",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.users",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.member_payments.recorded_by",
+        "n|col|fitcheq.users.id",
+        "e|uniqueness|fitcheq.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "members"
+      ],
+      "writes": [
+        "s|fk|fitcheq.members.members_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.members.members_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.members.members_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.members.members_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.members.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "members"
+      ],
+      "writes": [
+        "s|fk|fitcheq.members.members_user_id_users_id_fkey",
+        "n|fk|fitcheq.members.members_user_id_users_id_fkey",
+        "e|fk|fitcheq.members.members_user_id_users_id_fkey",
+        "n|con|fitcheq.members.members_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.users",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.members.user_id",
+        "n|col|fitcheq.users.id",
+        "e|uniqueness|fitcheq.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "members"
+      ],
+      "writes": [
+        "s|fk|fitcheq.members.members_branch_id_branches_id_fkey",
+        "n|fk|fitcheq.members.members_branch_id_branches_id_fkey",
+        "e|fk|fitcheq.members.members_branch_id_branches_id_fkey",
+        "n|con|fitcheq.members.members_branch_id_branches_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.branches",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.members.branch_id",
+        "n|col|fitcheq.branches.id",
+        "e|uniqueness|fitcheq.branches.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "members"
+      ],
+      "writes": [
+        "s|fk|fitcheq.members.members_trainer_id_staff_id_fkey",
+        "n|fk|fitcheq.members.members_trainer_id_staff_id_fkey",
+        "e|fk|fitcheq.members.members_trainer_id_staff_id_fkey",
+        "n|con|fitcheq.members.members_trainer_id_staff_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.staff",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.members.trainer_id",
+        "n|col|fitcheq.staff.id",
+        "e|uniqueness|fitcheq.staff.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "members"
+      ],
+      "writes": [
+        "s|fk|fitcheq.members.members_fee_plan_id_fee_plans_id_fkey",
+        "n|fk|fitcheq.members.members_fee_plan_id_fee_plans_id_fkey",
+        "e|fk|fitcheq.members.members_fee_plan_id_fee_plans_id_fkey",
+        "n|con|fitcheq.members.members_fee_plan_id_fee_plans_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.fee_plans",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.members.fee_plan_id",
+        "n|col|fitcheq.fee_plans.id",
+        "e|uniqueness|fitcheq.fee_plans.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "reminders"
+      ],
+      "writes": [
+        "s|fk|fitcheq.reminders.reminders_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.reminders.reminders_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.reminders.reminders_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.reminders.reminders_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.reminders",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.reminders.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "reminders"
+      ],
+      "writes": [
+        "s|fk|fitcheq.reminders.reminders_member_id_members_id_fkey",
+        "n|fk|fitcheq.reminders.reminders_member_id_members_id_fkey",
+        "e|fk|fitcheq.reminders.reminders_member_id_members_id_fkey",
+        "n|con|fitcheq.reminders.reminders_member_id_members_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.reminders",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.reminders.member_id",
+        "n|col|fitcheq.members.id",
+        "e|uniqueness|fitcheq.members.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "reminders"
+      ],
+      "writes": [
+        "s|fk|fitcheq.reminders.reminders_sent_by_users_id_fkey",
+        "n|fk|fitcheq.reminders.reminders_sent_by_users_id_fkey",
+        "e|fk|fitcheq.reminders.reminders_sent_by_users_id_fkey",
+        "n|con|fitcheq.reminders.reminders_sent_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.reminders",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.users",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.reminders.sent_by",
+        "n|col|fitcheq.users.id",
+        "e|uniqueness|fitcheq.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "staff"
+      ],
+      "writes": [
+        "s|fk|fitcheq.staff.staff_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.staff.staff_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.staff.staff_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.staff.staff_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.staff",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.staff.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "staff"
+      ],
+      "writes": [
+        "s|fk|fitcheq.staff.staff_user_id_users_id_fkey",
+        "n|fk|fitcheq.staff.staff_user_id_users_id_fkey",
+        "e|fk|fitcheq.staff.staff_user_id_users_id_fkey",
+        "n|con|fitcheq.staff.staff_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.staff",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.users",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.staff.user_id",
+        "n|col|fitcheq.users.id",
+        "e|uniqueness|fitcheq.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "weight_entries"
+      ],
+      "writes": [
+        "s|fk|fitcheq.weight_entries.weight_entries_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.weight_entries.weight_entries_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.weight_entries.weight_entries_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.weight_entries.weight_entries_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.weight_entries",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.weight_entries.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "weight_entries"
+      ],
+      "writes": [
+        "s|fk|fitcheq.weight_entries.weight_entries_member_id_members_id_fkey",
+        "n|fk|fitcheq.weight_entries.weight_entries_member_id_members_id_fkey",
+        "e|fk|fitcheq.weight_entries.weight_entries_member_id_members_id_fkey",
+        "n|con|fitcheq.weight_entries.weight_entries_member_id_members_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.weight_entries",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.weight_entries.member_id",
+        "n|col|fitcheq.members.id",
+        "e|uniqueness|fitcheq.members.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_library"
+      ],
+      "writes": [
+        "s|fk|fitcheq.workout_library.workout_library_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.workout_library.workout_library_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.workout_library.workout_library_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.workout_library.workout_library_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_library",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_library.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_logs"
+      ],
+      "writes": [
+        "s|fk|fitcheq.workout_logs.workout_logs_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.workout_logs.workout_logs_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.workout_logs.workout_logs_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.workout_logs.workout_logs_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_logs",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_logs.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_logs"
+      ],
+      "writes": [
+        "s|fk|fitcheq.workout_logs.workout_logs_member_id_members_id_fkey",
+        "n|fk|fitcheq.workout_logs.workout_logs_member_id_members_id_fkey",
+        "e|fk|fitcheq.workout_logs.workout_logs_member_id_members_id_fkey",
+        "n|con|fitcheq.workout_logs.workout_logs_member_id_members_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_logs",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_logs.member_id",
+        "n|col|fitcheq.members.id",
+        "e|uniqueness|fitcheq.members.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_logs"
+      ],
+      "writes": [
+        "s|fk|fitcheq.workout_logs.workout_logs_marked_by_users_id_fkey",
+        "n|fk|fitcheq.workout_logs.workout_logs_marked_by_users_id_fkey",
+        "e|fk|fitcheq.workout_logs.workout_logs_marked_by_users_id_fkey",
+        "n|con|fitcheq.workout_logs.workout_logs_marked_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_logs",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.users",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_logs.marked_by",
+        "n|col|fitcheq.users.id",
+        "e|uniqueness|fitcheq.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_plans"
+      ],
+      "writes": [
+        "s|fk|fitcheq.workout_plans.workout_plans_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.workout_plans.workout_plans_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.workout_plans.workout_plans_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.workout_plans.workout_plans_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_plans",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_plans.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_plans"
+      ],
+      "writes": [
+        "s|fk|fitcheq.workout_plans.workout_plans_member_id_members_id_fkey",
+        "n|fk|fitcheq.workout_plans.workout_plans_member_id_members_id_fkey",
+        "e|fk|fitcheq.workout_plans.workout_plans_member_id_members_id_fkey",
+        "n|con|fitcheq.workout_plans.workout_plans_member_id_members_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_plans",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_plans.member_id",
+        "n|col|fitcheq.members.id",
+        "e|uniqueness|fitcheq.members.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "diet_templates",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "fee_plans",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "meal_logs",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "meal_plan_items",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "member_counters",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "member_payments",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "members",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "reminders",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "staff",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "weight_entries",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "workout_library",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "workout_logs",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "workout_plans",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "diet_templates",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "diet_templates",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "diet_templates",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "diet_templates",
+        "name": "diet_type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "diet_templates",
+        "name": "meals",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "diet_templates",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "fee_plans",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "fee_plans",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "fee_plans",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "fee_plans",
+        "name": "months",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "fee_plans",
+        "name": "price_paise",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "fee_plans",
+        "name": "active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "fee_plans",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "member_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "on_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "slot",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "marked_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "marked_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "member_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "on_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "slot",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "calories",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "protein_g",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_counters",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_counters",
+        "name": "last_number",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "member_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "fee_plan_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "amount_paise",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "paid_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "method",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "reference",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "period_start",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "period_end",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "recorded_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "branch_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "member_no",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "gender",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "birth_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "height_cm",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "ideal_weight_kg",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "goal",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "diet_type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'veg'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "trainer_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "fee_plan_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "joined_on",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "paid_until",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "notes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "member_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "sent_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "message",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "sent_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "role",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "speciality",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "bio",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "weight_entries",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "weight_entries",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "weight_entries",
+        "name": "member_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "weight_entries",
+        "name": "on_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "weight_entries",
+        "name": "weight_grams",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "weight_entries",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "details",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "''",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "member_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "on_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "marked_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "marked_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "member_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "on_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "details",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "''",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "diet_templates",
+        "name": "diet_templates_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "fee_plans",
+        "name": "fee_plans_tenant_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "meal_log_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "member_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "on_date",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "slot",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "meal_plan_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "member_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "on_date",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "slot",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "member_payments_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "paid_on",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "members_tenant_no_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "member_no",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "members_tenant_user_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "members_trainer_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "trainer_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "reminders_member_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "member_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sent_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "staff_tenant_user_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "weight_entries",
+        "name": "weight_member_date_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "member_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "on_date",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "workout_library_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "workout_log_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "member_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "on_date",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "workout_plan_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "member_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "on_date",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "diet_templates",
+        "name": "diet_templates_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "fee_plans",
+        "name": "fee_plans_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "meal_logs_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "meal_logs_member_id_members_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "member_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "members",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "meal_logs_marked_by_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "marked_by"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "meal_plan_items_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "meal_plan_items_member_id_members_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "member_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "members",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_counters",
+        "name": "member_counters_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "member_payments_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "member_payments_member_id_members_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "member_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "members",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "member_payments_fee_plan_id_fee_plans_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "fee_plan_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "fee_plans",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "member_payments_recorded_by_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "recorded_by"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "members_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "members_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "members_branch_id_branches_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "branch_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "branches",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "members_trainer_id_staff_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "trainer_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "staff",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "members_fee_plan_id_fee_plans_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "fee_plan_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "fee_plans",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "reminders_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "reminders_member_id_members_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "member_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "members",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "reminders_sent_by_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "sent_by"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "staff_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "staff_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "weight_entries",
+        "name": "weight_entries_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "weight_entries",
+        "name": "weight_entries_member_id_members_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "member_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "members",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "workout_library_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "workout_logs_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "workout_logs_member_id_members_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "member_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "members",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "workout_logs_marked_by_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "marked_by"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "workout_plans_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "workout_plans_member_id_members_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "member_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "members",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "diet_templates",
+        "name": "diet_templates_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "fee_plans",
+        "name": "fee_plans_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_logs",
+        "name": "meal_logs_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "meal_plan_items_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_counters",
+        "name": "member_counters_pkey",
+        "columns": [
+          "tenant_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "member_payments",
+        "name": "member_payments_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "members_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "reminders_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "staff_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "weight_entries",
+        "name": "weight_entries_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "workout_library_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_logs",
+        "name": "workout_logs_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "workout_plans_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

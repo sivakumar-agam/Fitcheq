@@ -4,19 +4,20 @@ import AppDialog from '../components/AppDialog.vue'
 import EmptyState from '../components/EmptyState.vue'
 import Icon from '../components/Icon.vue'
 import PageHeader from '../components/PageHeader.vue'
+import Panel from '../components/Panel.vue'
 import PasswordField from '../components/PasswordField.vue'
 import Skeleton from '../components/Skeleton.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api, session } from '../lib/api'
 import { dateTime, label } from '../lib/format'
 import { toast } from '../lib/toast'
+import { avatar, avatarBox, buttonSm, check, chip, errorNotice, input, labelCls, primary, table, tableWrap, td, th, tr } from '../lib/ui'
 import { useAction, useLoad } from '../lib/useLoad'
 
 const { data: admins, loading, error, reload } = useLoad(() => api<any[]>('/platform/admins'))
 const { busy, error: saveError, run } = useAction()
 const editing = ref<string | null>(null)
 const form = reactive({ name: '', email: '', role: 'support', password: '', active: true })
-const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
 
 function open(admin?: any) {
   saveError.value = ''
@@ -51,34 +52,34 @@ const ROLES = [
 
 <template>
   <PageHeader title="Admin users" eyebrow="Configuration" icon="shield" description="People who can sign in to this panel.">
-    <template #actions><button class="btn primary" type="button" @click="open()"><Icon name="user-plus" :size="16" />Add admin</button></template>
+    <template #actions><button :class="primary" type="button" @click="open()"><Icon name="user-plus" :size="16" />Add admin</button></template>
   </PageHeader>
-  <p v-if="error" class="notice danger" role="alert">{{ error }}</p>
+  <p v-if="error" :class="errorNotice" role="alert">{{ error }}</p>
   <Skeleton v-else-if="loading" kind="table" :rows="3" />
-  <div v-else class="card flush">
+  <Panel v-else title="Admins">
     <EmptyState v-if="admins && !admins.length" icon="shield" title="No admin users" text="Add the people who run the platform." />
-    <div v-else class="table-wrap">
-      <table>
-        <thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Last sign-in</th><th><span class="sr-only">Actions</span></th></tr></thead>
+    <div v-else :class="tableWrap">
+      <table :class="table">
+        <thead><tr><th :class="th">Name</th><th :class="th">Role</th><th :class="th">Status</th><th :class="th">Last sign-in</th><th :class="th"><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>
-          <tr v-for="admin in admins" :key="admin.id">
-            <td><div class="cell-main"><span class="ini">{{ initials(admin.name) }}</span><div><b>{{ admin.name }}</b> <span v-if="admin.id === session.admin?.id" class="chip">You</span><div class="muted small">{{ admin.email }}</div></div></div></td>
-            <td><span class="chip"><Icon name="shield" :size="13" />{{ label(admin.role) }}</span></td>
-            <td><StatusBadge :status="admin.active ? 'active' : 'suspended'" /></td>
-            <td class="muted nowrap">{{ admin.lastLoginAt ? dateTime(admin.lastLoginAt) : 'Never' }}</td>
-            <td class="right"><button class="btn sm" type="button" @click="open(admin)"><Icon name="edit" :size="14" />Edit</button></td>
+          <tr v-for="admin in admins" :key="admin.id" :class="tr">
+            <td :class="td"><div class="flex items-center gap-3"><span :class="avatarBox">{{ avatar(admin.name) }}</span><div><b>{{ admin.name }}</b> <span v-if="admin.id === session.admin?.id" :class="chip">You</span><div class="text-xs text-muted">{{ admin.email }}</div></div></div></td>
+            <td :class="td"><span :class="chip"><Icon name="shield" :size="13" />{{ label(admin.role) }}</span></td>
+            <td :class="td"><StatusBadge :status="admin.active ? 'active' : 'suspended'" /></td>
+            <td :class="`${td} whitespace-nowrap text-muted`">{{ admin.lastLoginAt ? dateTime(admin.lastLoginAt) : 'Never' }}</td>
+            <td :class="`${td} text-right`"><button :class="buttonSm" type="button" @click="open(admin)"><Icon name="edit" :size="14" />Edit</button></td>
           </tr>
         </tbody>
       </table>
     </div>
-  </div>
+  </Panel>
 
   <AppDialog v-if="editing" open :title="editing === 'new' ? 'Add admin' : 'Edit admin'" confirm-label="Save" :busy="busy" :error="saveError" @close="editing = null" @confirm="save">
-    <label class="field"><span>Name</span><input v-model="form.name" class="input" required maxlength="120" /></label>
-    <label class="field"><span>Email</span><input v-model="form.email" class="input" type="email" required :disabled="editing !== 'new'" /></label>
-    <div class="field">
-      <span>Role</span>
-      <label v-for="[value, name, help] in ROLES" :key="value" class="check"><input v-model="form.role" type="radio" :value="value" /><span><b>{{ name }}</b><br /><span class="muted small">{{ help }}</span></span></label>
+    <label class="block"><span :class="labelCls">Name</span><input v-model="form.name" :class="`${input} mt-1.5`" required maxlength="120" /></label>
+    <label class="block"><span :class="labelCls">Email</span><input v-model="form.email" :class="`${input} mt-1.5`" type="email" required :disabled="editing !== 'new'" /></label>
+    <div class="space-y-2">
+      <span :class="labelCls">Role</span>
+      <label v-for="[value, name, help] in ROLES" :key="value" :class="check"><input v-model="form.role" type="radio" :value="value" class="mt-1" /><span><b>{{ name }}</b><br /><span class="text-xs text-muted">{{ help }}</span></span></label>
     </div>
     <PasswordField
       v-model="form.password"
@@ -88,6 +89,6 @@ const ROLES = [
       :required="editing === 'new'"
       :hint="editing === 'new' ? 'At least 10 characters. Share it with them privately; they can change it later.' : 'Leave empty to keep the current password. The current one is stored hashed and cannot be shown.'"
     />
-    <label v-if="editing !== 'new'" class="check"><input v-model="form.active" type="checkbox" /><span><b>Can sign in</b><br /><span class="muted small">Turn off to remove access at once.</span></span></label>
+    <label v-if="editing !== 'new'" :class="check"><input v-model="form.active" type="checkbox" class="mt-1" /><span><b>Can sign in</b><br /><span class="text-xs text-muted">Turn off to remove access at once.</span></span></label>
   </AppDialog>
 </template>

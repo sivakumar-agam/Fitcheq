@@ -1,0 +1,866 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d7549c4c-d0f1-471f-888c-f88c71a32bb2",
+  "prevIds": [
+    "de4907c2-14d3-4153-a693-3e8c69ad7048"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_week_templates"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.workout_week_templates",
+        "n|tbl|fitcheq.workout_week_templates",
+        "e|tbl|fitcheq.workout_week_templates",
+        "n|rel|fitcheq.workout_week_templates",
+        "n|type|fitcheq.workout_week_templates",
+        "n|rel|fitcheq.workout_week_templates_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "diet_templates",
+        "weeks"
+      ],
+      "writes": [
+        "s|col|fitcheq.diet_templates.weeks",
+        "n|col|fitcheq.diet_templates.weeks",
+        "e|col|fitcheq.diet_templates.weeks"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.diet_templates",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "facilities",
+        "category"
+      ],
+      "writes": [
+        "s|col|fitcheq.facilities.category",
+        "n|col|fitcheq.facilities.category",
+        "e|col|fitcheq.facilities.category"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.facilities",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "facilities",
+        "quantity"
+      ],
+      "writes": [
+        "s|col|fitcheq.facilities.quantity",
+        "n|col|fitcheq.facilities.quantity",
+        "e|col|fitcheq.facilities.quantity"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.facilities",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "facilities",
+        "state"
+      ],
+      "writes": [
+        "s|col|fitcheq.facilities.state",
+        "n|col|fitcheq.facilities.state",
+        "e|col|fitcheq.facilities.state"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.facilities",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "meal_plan_items",
+        "planned_at"
+      ],
+      "writes": [
+        "s|col|fitcheq.meal_plan_items.planned_at",
+        "n|col|fitcheq.meal_plan_items.planned_at",
+        "e|col|fitcheq.meal_plan_items.planned_at"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.meal_plan_items",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "members",
+        "start_weight_kg"
+      ],
+      "writes": [
+        "s|col|fitcheq.members.start_weight_kg",
+        "n|col|fitcheq.members.start_weight_kg",
+        "e|col|fitcheq.members.start_weight_kg"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "members",
+        "custom_fee_paise"
+      ],
+      "writes": [
+        "s|col|fitcheq.members.custom_fee_paise",
+        "n|col|fitcheq.members.custom_fee_paise",
+        "e|col|fitcheq.members.custom_fee_paise"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "reminders",
+        "topic"
+      ],
+      "writes": [
+        "s|col|fitcheq.reminders.topic",
+        "n|col|fitcheq.reminders.topic",
+        "e|col|fitcheq.reminders.topic"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.reminders",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "staff",
+        "experience_years"
+      ],
+      "writes": [
+        "s|col|fitcheq.staff.experience_years",
+        "n|col|fitcheq.staff.experience_years",
+        "e|col|fitcheq.staff.experience_years"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.staff",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "staff",
+        "certification"
+      ],
+      "writes": [
+        "s|col|fitcheq.staff.certification",
+        "n|col|fitcheq.staff.certification",
+        "e|col|fitcheq.staff.certification"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.staff",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "staff",
+        "floor_hours"
+      ],
+      "writes": [
+        "s|col|fitcheq.staff.floor_hours",
+        "n|col|fitcheq.staff.floor_hours",
+        "e|col|fitcheq.staff.floor_hours"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.staff",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "users",
+        "job_title"
+      ],
+      "writes": [
+        "s|col|fitcheq.users.job_title",
+        "n|col|fitcheq.users.job_title",
+        "e|col|fitcheq.users.job_title"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.users",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "workout_library",
+        "goal"
+      ],
+      "writes": [
+        "s|col|fitcheq.workout_library.goal",
+        "n|col|fitcheq.workout_library.goal",
+        "e|col|fitcheq.workout_library.goal"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_library",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "workout_library",
+        "minutes"
+      ],
+      "writes": [
+        "s|col|fitcheq.workout_library.minutes",
+        "n|col|fitcheq.workout_library.minutes",
+        "e|col|fitcheq.workout_library.minutes"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_library",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "workout_library",
+        "exercises"
+      ],
+      "writes": [
+        "s|col|fitcheq.workout_library.exercises",
+        "n|col|fitcheq.workout_library.exercises",
+        "e|col|fitcheq.workout_library.exercises"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_library",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "workout_plans",
+        "note"
+      ],
+      "writes": [
+        "s|col|fitcheq.workout_plans.note",
+        "n|col|fitcheq.workout_plans.note",
+        "e|col|fitcheq.workout_plans.note"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_plans",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "workout_plans",
+        "planned_at"
+      ],
+      "writes": [
+        "s|col|fitcheq.workout_plans.planned_at",
+        "n|col|fitcheq.workout_plans.planned_at",
+        "e|col|fitcheq.workout_plans.planned_at"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_plans",
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "meal_plan_items",
+        "protein_g"
+      ],
+      "writes": [
+        "s|colprop|fitcheq.meal_plan_items.protein_g.type",
+        "s|colprop|fitcheq.meal_plan_items.protein_g.default"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.meal_plan_items",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.meal_plan_items.protein_g"
+      ],
+      "sqlHash": "2e5e171660dd8217"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "fitcheq",
+        "members",
+        "ideal_weight_kg"
+      ],
+      "writes": [
+        "s|colprop|fitcheq.members.ideal_weight_kg.type",
+        "s|colprop|fitcheq.members.ideal_weight_kg.default"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.members",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.members.ideal_weight_kg"
+      ],
+      "sqlHash": "6f4b47fa1887cb0d"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "workout_week_templates",
+        "workout_week_templates_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.workout_week_templates_idx",
+        "n|idx|fitcheq.workout_week_templates_idx",
+        "e|idx|fitcheq.workout_week_templates_idx",
+        "n|rel|fitcheq.workout_week_templates_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_week_templates",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_week_templates.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "workout_week_templates"
+      ],
+      "writes": [
+        "s|fk|fitcheq.workout_week_templates.workout_week_templates_tenant_id_tenants_id_fkey",
+        "n|fk|fitcheq.workout_week_templates.workout_week_templates_tenant_id_tenants_id_fkey",
+        "e|fk|fitcheq.workout_week_templates.workout_week_templates_tenant_id_tenants_id_fkey",
+        "n|con|fitcheq.workout_week_templates.workout_week_templates_tenant_id_tenants_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.workout_week_templates",
+        "n|sch|fitcheq",
+        "n|tbl|fitcheq.tenants",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.workout_week_templates.tenant_id",
+        "n|col|fitcheq.tenants.id",
+        "e|uniqueness|fitcheq.tenants.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "workout_week_templates",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "diet_templates",
+        "name": "weeks",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "category",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'Amenities'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "quantity",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "facilities",
+        "name": "state",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'in_service'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "meal_plan_items",
+        "name": "planned_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "start_weight_kg",
+        "type": "real",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "members",
+        "name": "custom_fee_paise",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "reminders",
+        "name": "topic",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "experience_years",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "certification",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "staff",
+        "name": "floor_hours",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "users",
+        "name": "job_title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "goal",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "minutes",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_library",
+        "name": "exercises",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "note",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_plans",
+        "name": "planned_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_week_templates",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_week_templates",
+        "name": "tenant_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_week_templates",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_week_templates",
+        "name": "days",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_week_templates",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_week_templates",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_week_templates",
+        "name": "workout_week_templates_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_week_templates",
+        "name": "workout_week_templates_tenant_id_tenants_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "fitcheq",
+        "tableTo": "tenants",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "workout_week_templates",
+        "name": "workout_week_templates_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"fitcheq\",\"meal_plan_items\",\"protein_g\"]",
+      "set": {
+        "type": "real"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"fitcheq\",\"members\",\"ideal_weight_kg\"]",
+      "set": {
+        "type": "real"
+      }
+    }
+  ]
+}

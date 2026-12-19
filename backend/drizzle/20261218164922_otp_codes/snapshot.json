@@ -1,0 +1,217 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "60eb2d3f-701b-40e5-89c2-125538995567",
+  "prevIds": [
+    "62ea13ad-2953-4c7a-8b92-fbe1e0143867"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "fitcheq",
+        "otp_codes"
+      ],
+      "writes": [
+        "s|tbl|fitcheq.otp_codes",
+        "n|tbl|fitcheq.otp_codes",
+        "e|tbl|fitcheq.otp_codes",
+        "n|rel|fitcheq.otp_codes",
+        "n|type|fitcheq.otp_codes",
+        "n|rel|fitcheq.otp_codes_pkey"
+      ],
+      "reads": [
+        "n|sch|fitcheq"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "fitcheq",
+        "otp_codes",
+        "otp_codes_phone_idx"
+      ],
+      "writes": [
+        "s|idx|fitcheq.otp_codes_phone_idx",
+        "n|idx|fitcheq.otp_codes_phone_idx",
+        "e|idx|fitcheq.otp_codes_phone_idx",
+        "n|rel|fitcheq.otp_codes_phone_idx"
+      ],
+      "reads": [
+        "n|tbl|fitcheq.otp_codes",
+        "n|sch|fitcheq",
+        "n|col|fitcheq.otp_codes.phone",
+        "n|col|fitcheq.otp_codes.created_at"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "name": "otp_codes",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "otp_codes",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "otp_codes",
+        "name": "phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "otp_codes",
+        "name": "code_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "otp_codes",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "otp_codes",
+        "name": "attempts",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "otp_codes",
+        "name": "consumed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "otp_codes",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "otp_codes",
+        "name": "otp_codes_phone_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "phone",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "fitcheq",
+        "table": "otp_codes",
+        "name": "otp_codes_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

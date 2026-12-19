@@ -6,11 +6,13 @@ import EmptyState from '../components/EmptyState.vue'
 import Icon from '../components/Icon.vue'
 import InviteLink from '../components/InviteLink.vue'
 import PageHeader from '../components/PageHeader.vue'
+import Panel from '../components/Panel.vue'
 import Skeleton from '../components/Skeleton.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api, can } from '../lib/api'
 import { CYCLES, date, dateTime, label, money } from '../lib/format'
 import { toast } from '../lib/toast'
+import { button, buttonSm, errorNotice, ghostDanger, ghostDangerSm, ghostSm, hint, input, kvRow, labelCls, primary, primarySm, table, tableWrap, td, textarea, th, tr, chip, warnNotice } from '../lib/ui'
 import { useAction, useLoad } from '../lib/useLoad'
 
 const id = useRoute().params.id as string
@@ -110,130 +112,119 @@ async function confirm() {
 </script>
 
 <template>
-  <p v-if="error" class="notice danger" role="alert">{{ error }}</p>
+  <p v-if="error" :class="errorNotice" role="alert">{{ error }}</p>
   <Skeleton v-else-if="loading" kind="detail" />
-  <div v-else-if="gym" class="stack">
-    <PageHeader :title="gym.name" icon="building" :back="{ to: '/gyms', label: 'Gyms' }" style="margin-bottom: 0">
+  <div v-else-if="gym" class="space-y-5">
+    <PageHeader :title="gym.name" icon="building" :back="{ to: '/gyms', label: 'Gyms' }">
       <template #badges><StatusBadge :status="gym.status" /></template>
       {{ [gym.city, gym.state].filter(Boolean).join(', ') || 'No location' }} · Joined {{ date(gym.createdAt) }} · {{ gym.source === 'self_signup' ? 'Signed up online' : 'Onboarded by staff' }}
       <template v-if="can.manageGyms()" #actions>
-        <button v-if="can.managePlatform() && ['active', 'suspended'].includes(gym.status)" class="btn ghost danger-text" type="button" @click="open('close')"><Icon name="ban" :size="16" />Close gym</button>
-        <button class="btn" type="button" @click="open('edit')"><Icon name="edit" :size="16" />Edit details</button>
-        <button v-if="gym.status === 'active'" class="btn" type="button" @click="open('suspend')"><Icon name="lock" :size="16" />Suspend</button>
-        <button v-if="gym.status === 'suspended'" class="btn primary" type="button" @click="open('reactivate')"><Icon name="power" :size="16" />Reactivate</button>
+        <button v-if="can.managePlatform() && ['active', 'suspended'].includes(gym.status)" :class="ghostDanger" type="button" @click="open('close')"><Icon name="ban" :size="16" />Close gym</button>
+        <button :class="button" type="button" @click="open('edit')"><Icon name="edit" :size="16" />Edit details</button>
+        <button v-if="gym.status === 'active'" :class="button" type="button" @click="open('suspend')"><Icon name="lock" :size="16" />Suspend</button>
+        <button v-if="gym.status === 'suspended'" :class="primary" type="button" @click="open('reactivate')"><Icon name="power" :size="16" />Reactivate</button>
         <template v-if="gym.status === 'pending_approval'">
-          <button class="btn" type="button" @click="open('reject')"><Icon name="x" :size="16" />Reject</button>
-          <button class="btn primary" type="button" @click="open('approve')"><Icon name="check" :size="16" />Approve</button>
+          <button :class="button" type="button" @click="open('reject')"><Icon name="x" :size="16" />Reject</button>
+          <button :class="primary" type="button" @click="open('approve')"><Icon name="check" :size="16" />Approve</button>
         </template>
       </template>
     </PageHeader>
 
-    <p v-if="gym.statusReason && gym.status !== 'active'" class="notice warning with-icon"><Icon name="info" :size="16" /><span>{{ label(gym.status) }}: {{ gym.statusReason }}</span></p>
-    <div v-if="inviteToken" class="card stack">
-      <h2 class="card-title"><Icon name="link" />Owner invite link</h2>
-      <InviteLink :token="inviteToken" />
-    </div>
+    <p v-if="gym.statusReason && gym.status !== 'active'" :class="`${warnNotice} flex items-center gap-2`"><Icon name="info" :size="16" /><span>{{ label(gym.status) }}: {{ gym.statusReason }}</span></p>
+    <Panel v-if="inviteToken" title="Owner invite link"><div class="p-4 sm:p-5"><InviteLink :token="inviteToken" /></div></Panel>
 
-    <div class="grid c2" style="align-items: start">
-      <div class="card stack">
-        <div class="row between">
-          <h2 class="card-title"><Icon name="layers" />Subscription</h2>
-          <StatusBadge v-if="sub" :status="sub.state" />
-        </div>
+    <div class="grid items-start gap-4 lg:grid-cols-2">
+      <Panel title="Subscription">
+        <template #action><StatusBadge v-if="sub" :status="sub.state" /></template>
         <EmptyState v-if="!sub" compact icon="layers" title="No subscription" />
         <template v-else>
-          <dl class="kv">
-            <dt>Plan</dt><dd><b>{{ sub.plan.name }}</b> · {{ label(sub.cycle) }}</dd>
-            <dt>Price</dt><dd class="num">{{ money(sub.cyclePricePaise) }} per cycle, before tax</dd>
-            <dt>Trial</dt><dd>{{ sub.trialEndsOn ? `Ends ${date(sub.trialEndsOn)}` : 'Starts when the gym is approved' }}</dd>
-            <dt>Paid period</dt><dd>{{ sub.currentPeriodEnd ? `${date(sub.currentPeriodStart)} to ${date(sub.currentPeriodEnd)}` : 'Has not paid yet' }}</dd>
-            <template v-if="sub.graceEndsOn"><dt>Grace ends</dt><dd>{{ date(sub.graceEndsOn) }}</dd></template>
-            <dt>Access</dt><dd><StatusBadge :status="gym.access" /><div class="muted small">{{ ACCESS[gym.access] }}</div></dd>
+          <dl>
+            <div :class="kvRow"><dt class="text-sm text-muted">Plan</dt><dd class="text-sm"><b>{{ sub.plan.name }}</b> · {{ label(sub.cycle) }}</dd></div>
+            <div :class="kvRow"><dt class="text-sm text-muted">Price</dt><dd class="text-sm tabular-nums">{{ money(sub.cyclePricePaise) }} per cycle, before tax</dd></div>
+            <div :class="kvRow"><dt class="text-sm text-muted">Trial</dt><dd class="text-sm">{{ sub.trialEndsOn ? `Ends ${date(sub.trialEndsOn)}` : 'Starts when the gym is approved' }}</dd></div>
+            <div :class="kvRow"><dt class="text-sm text-muted">Paid period</dt><dd class="text-sm">{{ sub.currentPeriodEnd ? `${date(sub.currentPeriodStart)} to ${date(sub.currentPeriodEnd)}` : 'Has not paid yet' }}</dd></div>
+            <div v-if="sub.graceEndsOn" :class="kvRow"><dt class="text-sm text-muted">Grace ends</dt><dd class="text-sm">{{ date(sub.graceEndsOn) }}</dd></div>
+            <div :class="kvRow"><dt class="text-sm text-muted">Access</dt><dd class="text-sm"><StatusBadge :status="gym.access" /><div class="mt-1 text-xs text-muted">{{ ACCESS[gym.access] }}</div></dd></div>
           </dl>
-          <div v-if="can.manageBilling() && sub.state !== 'cancelled'" class="row" style="gap: 8px">
-            <button class="btn sm" type="button" @click="open('invoice')"><Icon name="receipt" :size="14" />Issue invoice</button>
-            <button class="btn sm" type="button" @click="open('plan')"><Icon name="layers" :size="14" />Change plan</button>
-            <button v-if="['trialing', 'trial_expired'].includes(sub.state)" class="btn sm" type="button" @click="open('trial')"><Icon name="clock" :size="14" />Extend trial</button>
-            <button v-if="sub.state === 'cancel_scheduled'" class="btn sm" type="button" @click="open('resume')">Keep subscription</button>
-            <button v-else class="btn sm ghost danger-text" type="button" @click="open('cancel')">Cancel</button>
+          <div v-if="can.manageBilling() && sub.state !== 'cancelled'" class="flex flex-wrap gap-2 border-t border-edge p-4 sm:px-5">
+            <button :class="buttonSm" type="button" @click="open('invoice')"><Icon name="receipt" :size="14" />Issue invoice</button>
+            <button :class="buttonSm" type="button" @click="open('plan')"><Icon name="layers" :size="14" />Change plan</button>
+            <button v-if="['trialing', 'trial_expired'].includes(sub.state)" :class="buttonSm" type="button" @click="open('trial')"><Icon name="clock" :size="14" />Extend trial</button>
+            <button v-if="sub.state === 'cancel_scheduled'" :class="buttonSm" type="button" @click="open('resume')">Keep subscription</button>
+            <button v-else :class="ghostDangerSm" type="button" @click="open('cancel')">Cancel</button>
           </div>
         </template>
-      </div>
+      </Panel>
 
-      <div class="card stack">
-        <h2 class="card-title"><Icon name="user" />Owner and details</h2>
-        <dl class="kv">
-          <dt>Owner</dt><dd><b>{{ owner?.name ?? '–' }}</b></dd>
-          <dt>Owner mobile</dt><dd class="num">{{ owner?.phone ?? '–' }}</dd>
-          <dt>Account</dt>
-          <dd>
-            <span v-if="owner?.acceptedAt">Set up {{ date(owner.acceptedAt) }}</span>
-            <span v-else-if="owner?.inviteExpiresAt">Invite sent, not accepted (expires {{ date(owner.inviteExpiresAt) }})</span>
-            <span v-else>Not invited yet</span>
-            <button v-if="owner && !owner.acceptedAt && gym.status === 'active' && can.manageGyms()" class="btn sm" type="button" style="margin-left: 8px" @click="open('invite')"><Icon name="link" :size="14" />New invite link</button>
-          </dd>
-          <dt>Gym phone</dt><dd class="num">{{ gym.phone ?? '–' }}</dd>
-          <dt>Gym email</dt><dd>{{ gym.email ?? '–' }}</dd>
-          <dt>Legal name</dt><dd>{{ gym.legalName ?? '–' }}</dd>
-          <dt>GSTIN</dt><dd>{{ gym.gstin ?? '–' }}</dd>
-          <dt>Address</dt><dd>{{ gym.address ?? '–' }}</dd>
-          <dt>Branches</dt><dd>{{ gym.branches.map((b: any) => b.name).join(', ') }}</dd>
-          <dt>People</dt><dd>{{ gym.people.member ?? 0 }} members · {{ gym.people.trainer ?? 0 }} trainers</dd>
-          <template v-if="gym.notes"><dt>Notes</dt><dd style="white-space: pre-wrap">{{ gym.notes }}</dd></template>
+      <Panel title="Owner and details">
+        <dl>
+          <div :class="kvRow"><dt class="text-sm text-muted">Owner</dt><dd class="text-sm"><b>{{ owner?.name ?? '–' }}</b></dd></div>
+          <div :class="kvRow"><dt class="text-sm text-muted">Owner mobile</dt><dd class="text-sm tabular-nums">{{ owner?.phone ?? '–' }}</dd></div>
+          <div :class="kvRow">
+            <dt class="text-sm text-muted">Account</dt>
+            <dd class="text-sm">
+              <span v-if="owner?.acceptedAt">Set up {{ date(owner.acceptedAt) }}</span>
+              <span v-else-if="owner?.inviteExpiresAt">Invite sent, not accepted (expires {{ date(owner.inviteExpiresAt) }})</span>
+              <span v-else>Not invited yet</span>
+              <button v-if="owner && !owner.acceptedAt && gym.status === 'active' && can.manageGyms()" :class="`${buttonSm} ml-2`" type="button" @click="open('invite')"><Icon name="link" :size="14" />New invite link</button>
+            </dd>
+          </div>
+          <div :class="kvRow"><dt class="text-sm text-muted">Gym phone</dt><dd class="text-sm tabular-nums">{{ gym.phone ?? '–' }}</dd></div>
+          <div :class="kvRow"><dt class="text-sm text-muted">Gym email</dt><dd class="text-sm break-all">{{ gym.email ?? '–' }}</dd></div>
+          <div :class="kvRow"><dt class="text-sm text-muted">Legal name</dt><dd class="text-sm">{{ gym.legalName ?? '–' }}</dd></div>
+          <div :class="kvRow"><dt class="text-sm text-muted">GSTIN</dt><dd class="text-sm">{{ gym.gstin ?? '–' }}</dd></div>
+          <div :class="kvRow"><dt class="text-sm text-muted">Address</dt><dd class="text-sm">{{ gym.address ?? '–' }}</dd></div>
+          <div :class="kvRow"><dt class="text-sm text-muted">Branches</dt><dd class="text-sm">{{ gym.branches.map((b: any) => b.name).join(', ') }}</dd></div>
+          <div :class="kvRow"><dt class="text-sm text-muted">People</dt><dd class="text-sm">{{ gym.people.member ?? 0 }} members · {{ gym.people.trainer ?? 0 }} trainers</dd></div>
+          <div v-if="gym.notes" :class="kvRow"><dt class="text-sm text-muted">Notes</dt><dd class="text-sm whitespace-pre-wrap">{{ gym.notes }}</dd></div>
         </dl>
-      </div>
+      </Panel>
     </div>
 
-    <div class="card flush">
-      <div class="card-head"><h2><Icon name="receipt" />Invoices</h2><span v-if="gym.invoices.length" class="chip">{{ gym.invoices.length }}</span></div>
+    <Panel title="Invoices">
+      <template #action><span v-if="gym.invoices.length" :class="chip">{{ gym.invoices.length }}</span></template>
       <EmptyState v-if="!gym.invoices.length" compact icon="receipt" title="No invoices yet" text="The first is issued when the trial ends." />
-      <div v-else class="table-wrap">
-        <table>
-          <thead><tr><th>Number</th><th>Period</th><th>Due</th><th class="right">Total</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+      <div v-else :class="tableWrap">
+        <table :class="table">
+          <thead><tr><th :class="th">Number</th><th :class="th">Period</th><th :class="th">Due</th><th :class="`${th} text-right`">Total</th><th :class="th">Status</th><th :class="th"><span class="sr-only">Actions</span></th></tr></thead>
           <tbody>
-            <tr v-for="inv in gym.invoices" :key="inv.id">
-              <td><b class="num">{{ inv.number }}</b><div class="muted small">{{ inv.planName }}</div></td>
-              <td class="nowrap">{{ date(inv.periodStart) }} to {{ date(inv.periodEnd) }}</td>
-              <td class="nowrap">{{ date(inv.dueOn) }}</td>
-              <td class="right num">{{ money(inv.totalPaise) }}<div class="muted small">incl. {{ inv.taxPercent }}% GST</div></td>
-              <td><StatusBadge :status="inv.status" /><div v-if="inv.paidAt" class="muted small">{{ label(inv.paymentMethod) }} · {{ date(inv.paidAt) }}</div></td>
-              <td class="right nowrap">
-                <span v-if="inv.status === 'open' && can.manageBilling()" class="row-actions">
-                  <button class="btn sm primary" type="button" @click="open('pay', inv)"><Icon name="check" :size="14" />Mark paid</button>
-                  <button class="btn sm ghost" type="button" @click="open('void', inv)">Void</button>
+            <tr v-for="inv in gym.invoices" :key="inv.id" :class="tr">
+              <td :class="td"><b class="tabular-nums">{{ inv.number }}</b><div class="text-xs text-muted">{{ inv.planName }}</div></td>
+              <td :class="`${td} whitespace-nowrap`">{{ date(inv.periodStart) }} to {{ date(inv.periodEnd) }}</td>
+              <td :class="`${td} whitespace-nowrap`">{{ date(inv.dueOn) }}</td>
+              <td :class="`${td} text-right tabular-nums`">{{ money(inv.totalPaise) }}<div class="text-xs text-muted">incl. {{ inv.taxPercent }}% GST</div></td>
+              <td :class="td"><StatusBadge :status="inv.status" /><div v-if="inv.paidAt" class="mt-1 text-xs text-muted">{{ label(inv.paymentMethod) }} · {{ date(inv.paidAt) }}</div></td>
+              <td :class="`${td} text-right whitespace-nowrap`">
+                <span v-if="inv.status === 'open' && can.manageBilling()" class="inline-flex gap-2">
+                  <button :class="primarySm" type="button" @click="open('pay', inv)"><Icon name="check" :size="14" />Mark paid</button>
+                  <button :class="ghostSm" type="button" @click="open('void', inv)">Void</button>
                 </span>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-    </div>
+    </Panel>
 
-    <div class="grid c2" style="align-items: start">
-      <div class="card flush">
-        <div class="card-head"><h2><Icon name="clock" />Subscription history</h2></div>
+    <div class="grid items-start gap-4 lg:grid-cols-2">
+      <Panel title="Subscription history">
         <EmptyState v-if="!gym.events.length" compact icon="clock" title="Nothing yet" />
-        <div v-else class="table-wrap narrow"><table>
-          <tbody>
-            <tr v-for="e in gym.events" :key="e.id">
-              <td><StatusBadge :status="e.toState" /><div class="small" style="margin-top: 4px">{{ e.reason }}</div></td>
-              <td class="right muted small nowrap">{{ dateTime(e.createdAt) }}<div>{{ e.actor }}</div></td>
-            </tr>
-          </tbody>
-        </table></div>
-      </div>
-      <div class="card flush">
-        <div class="card-head"><h2><Icon name="activity" />Activity</h2></div>
+        <ul v-else class="divide-y divide-edge">
+          <li v-for="e in gym.events" :key="e.id" class="flex items-start justify-between gap-3 px-4 py-3 sm:px-5">
+            <div class="min-w-0"><StatusBadge :status="e.toState" /><div class="mt-1 text-sm">{{ e.reason }}</div></div>
+            <div class="shrink-0 text-right text-xs text-muted">{{ dateTime(e.createdAt) }}<div>{{ e.actor }}</div></div>
+          </li>
+        </ul>
+      </Panel>
+      <Panel title="Activity">
         <EmptyState v-if="!activity?.items.length" compact icon="activity" title="Nothing yet" />
-        <div v-else class="table-wrap narrow"><table>
-          <tbody>
-            <tr v-for="e in activity.items" :key="e.id">
-              <td>{{ e.summary }}</td>
-              <td class="right muted small nowrap">{{ dateTime(e.createdAt) }}<div>{{ e.actorName }}</div></td>
-            </tr>
-          </tbody>
-        </table></div>
-      </div>
+        <ul v-else class="divide-y divide-edge">
+          <li v-for="e in activity.items" :key="e.id" class="flex items-start justify-between gap-3 px-4 py-3 sm:px-5">
+            <div class="min-w-0 text-sm">{{ e.summary }}</div>
+            <div class="shrink-0 text-right text-xs text-muted">{{ dateTime(e.createdAt) }}<div>{{ e.actorName }}</div></div>
+          </li>
+        </ul>
+      </Panel>
     </div>
 
     <AppDialog
@@ -248,60 +239,60 @@ async function confirm() {
       @close="dialog = null"
       @confirm="confirm"
     >
-      <p v-if="DIALOGS[dialog].text" class="muted">{{ DIALOGS[dialog].text }}</p>
-      <label v-if="DIALOGS[dialog].reason" class="field">
-        <span>{{ DIALOGS[dialog].reason }}</span>
-        <textarea v-model="form.reason" class="input" required maxlength="500"></textarea>
+      <p v-if="DIALOGS[dialog].text" class="text-muted">{{ DIALOGS[dialog].text }}</p>
+      <label v-if="DIALOGS[dialog].reason" class="block">
+        <span :class="labelCls">{{ DIALOGS[dialog].reason }}</span>
+        <textarea v-model="form.reason" :class="`${textarea} mt-1.5`" required maxlength="500"></textarea>
       </label>
 
       <template v-if="dialog === 'cancel'">
-        <p class="muted">{{ sub?.state === 'active' ? `The gym keeps access until ${date(sub.currentPeriodEnd)}, then the subscription ends.` : 'The subscription ends now and open invoices are voided.' }}</p>
+        <p class="text-sm text-muted">{{ sub?.state === 'active' ? `The gym keeps access until ${date(sub.currentPeriodEnd)}, then the subscription ends.` : 'The subscription ends now and open invoices are voided.' }}</p>
       </template>
 
       <template v-if="dialog === 'invoice'">
-        <p class="muted">Bills the period after {{ date(sub?.currentPeriodEnd ?? sub?.trialEndsOn) }} at {{ money(sub?.cyclePricePaise) }} plus GST. Invoices are also issued automatically by the daily billing run.</p>
+        <p class="text-sm text-muted">Bills the period after {{ date(sub?.currentPeriodEnd ?? sub?.trialEndsOn) }} at {{ money(sub?.cyclePricePaise) }} plus GST. Invoices are also issued automatically by the daily billing run.</p>
       </template>
 
       <template v-if="dialog === 'plan'">
-        <label class="field"><span>Plan</span>
-          <select v-model="form.planId" class="input" required>
+        <label class="block"><span :class="labelCls">Plan</span>
+          <select v-model="form.planId" :class="`${input} mt-1.5`" required>
             <option v-for="p in plans ?? []" :key="p.id" :value="p.id">{{ p.name }} · {{ money(p.monthlyPricePaise) }}/month</option>
           </select>
         </label>
-        <label class="field"><span>Billing cycle</span>
-          <select v-model="form.cycle" class="input"><option v-for="c in CYCLES" :key="c.value" :value="c.value">{{ c.label }}</option></select>
+        <label class="block"><span :class="labelCls">Billing cycle</span>
+          <select v-model="form.cycle" :class="`${input} mt-1.5`"><option v-for="c in CYCLES" :key="c.value" :value="c.value">{{ c.label }}</option></select>
         </label>
-        <p class="muted small">The new price applies from the next invoice. The period already paid for is not re-priced.</p>
+        <p class="text-xs text-muted">The new price applies from the next invoice. The period already paid for is not re-priced.</p>
       </template>
 
       <template v-if="dialog === 'trial'">
-        <label class="field"><span>Extra days</span><input v-model.number="form.days" class="input" type="number" min="1" max="365" required /></label>
-        <p class="muted small">Counted from the current trial end, or from today if the trial has already ended. An open invoice for the old date is voided.</p>
+        <label class="block"><span :class="labelCls">Extra days</span><input v-model.number="form.days" :class="`${input} mt-1.5`" type="number" min="1" max="365" required /></label>
+        <p class="text-xs text-muted">Counted from the current trial end, or from today if the trial has already ended. An open invoice for the old date is voided.</p>
       </template>
 
       <template v-if="dialog === 'pay'">
-        <p>Invoice <b>{{ form.invoice.number }}</b> for <b>{{ money(form.invoice.totalPaise) }}</b></p>
-        <label class="field"><span>How was it paid?</span>
-          <select v-model="form.method" class="input">
+        <p class="text-sm">Invoice <b>{{ form.invoice.number }}</b> for <b>{{ money(form.invoice.totalPaise) }}</b></p>
+        <label class="block"><span :class="labelCls">How was it paid?</span>
+          <select v-model="form.method" :class="`${input} mt-1.5`">
             <option value="upi">UPI</option><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option>
             <option value="cheque">Cheque</option><option value="card">Card</option><option value="other">Other</option>
           </select>
         </label>
-        <label class="field"><span>Reference</span><input v-model="form.reference" class="input" maxlength="120" placeholder="UTR, cheque number…" /><small>Optional, but it makes reconciliation easier.</small></label>
-        <p class="muted small">This cannot be undone here. The gym's paid period moves to {{ date(form.invoice.periodEnd) }}.</p>
+        <label class="block"><span :class="labelCls">Reference</span><input v-model="form.reference" :class="`${input} mt-1.5`" maxlength="120" placeholder="UTR, cheque number…" /><small :class="hint">Optional, but it makes reconciliation easier.</small></label>
+        <p class="text-xs text-muted">This cannot be undone here. The gym's paid period moves to {{ date(form.invoice.periodEnd) }}.</p>
       </template>
 
       <template v-if="dialog === 'edit'">
-        <div class="form-grid">
-          <label class="field"><span>Gym name</span><input v-model="form.name" class="input" required maxlength="120" /></label>
-          <label class="field"><span>City</span><input v-model="form.city" class="input" /></label>
-          <label class="field"><span>State</span><input v-model="form.state" class="input" /></label>
-          <label class="field"><span>Phone</span><input v-model="form.phone" class="input" inputmode="tel" /></label>
-          <label class="field"><span>Email</span><input v-model="form.email" class="input" type="email" /></label>
-          <label class="field"><span>Legal name</span><input v-model="form.legalName" class="input" /></label>
-          <label class="field"><span>GSTIN</span><input v-model="form.gstin" class="input" maxlength="15" /></label>
-          <label class="field wide"><span>Address</span><textarea v-model="form.address" class="input"></textarea></label>
-          <label class="field wide"><span>Internal notes</span><textarea v-model="form.notes" class="input"></textarea></label>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block"><span :class="labelCls">Gym name</span><input v-model="form.name" :class="`${input} mt-1.5`" required maxlength="120" /></label>
+          <label class="block"><span :class="labelCls">City</span><input v-model="form.city" :class="`${input} mt-1.5`" /></label>
+          <label class="block"><span :class="labelCls">State</span><input v-model="form.state" :class="`${input} mt-1.5`" /></label>
+          <label class="block"><span :class="labelCls">Phone</span><input v-model="form.phone" :class="`${input} mt-1.5`" inputmode="tel" /></label>
+          <label class="block"><span :class="labelCls">Email</span><input v-model="form.email" :class="`${input} mt-1.5`" type="email" /></label>
+          <label class="block"><span :class="labelCls">Legal name</span><input v-model="form.legalName" :class="`${input} mt-1.5`" /></label>
+          <label class="block"><span :class="labelCls">GSTIN</span><input v-model="form.gstin" :class="`${input} mt-1.5`" maxlength="15" /></label>
+          <label class="block sm:col-span-2"><span :class="labelCls">Address</span><textarea v-model="form.address" :class="`${textarea} mt-1.5`"></textarea></label>
+          <label class="block sm:col-span-2"><span :class="labelCls">Internal notes</span><textarea v-model="form.notes" :class="`${textarea} mt-1.5`"></textarea></label>
         </div>
       </template>
     </AppDialog>

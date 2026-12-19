@@ -6,10 +6,10 @@ withDefaults(defineProps<{ title: string; text?: string; icon?: IconName; compac
 </script>
 
 <template>
-  <div class="empty-state" :class="{ compact }">
-    <span class="empty-art"><Icon :name="icon" :size="compact ? 20 : 26" /></span>
-    <p class="empty-title">{{ title }}</p>
-    <p v-if="text" class="muted small empty-text">{{ text }}</p>
-    <div v-if="$slots.default" class="empty-action"><slot /></div>
+  <div :class="`flex flex-col items-center text-center ${compact ? 'px-4 py-6' : 'px-4 py-12'}`">
+    <span class="mb-3 grid size-12 place-items-center rounded-xl border border-[#534522] bg-[#302819] text-gold"><Icon :name="icon" :size="compact ? 20 : 24" /></span>
+    <p class="font-bold">{{ title }}</p>
+    <p v-if="text" class="mt-1 max-w-sm text-sm leading-6 text-muted">{{ text }}</p>
+    <div v-if="$slots.default" class="mt-4 flex flex-wrap justify-center gap-2"><slot /></div>
   </div>
 </template>

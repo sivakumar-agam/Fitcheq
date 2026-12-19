@@ -48,8 +48,11 @@ class LegalScreen extends StatelessWidget {
           builder: (context, docs, reload) => ListView(padding: pagePadding(context, top: 4, bottom: 32), children: [
             FadeSlideIn(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-                child: Text('The rules for using Fitcheq and how your data is handled.', style: TextStyle(color: hint)),
+                padding: const EdgeInsets.only(bottom: 12),
+                child: const PhotoCard(
+                  padding: EdgeInsets.fromLTRB(18, 34, 18, 18),
+                  child: SizedBox(width: double.infinity, child: Text('The rules for using Fitcheq and how your data is handled.', style: TextStyle(color: FQ.muted))),
+                ),
               ),
             ),
             if (docs.isEmpty)
