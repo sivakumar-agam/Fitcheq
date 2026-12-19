@@ -27,6 +27,13 @@ const TTL_MS = 5 * 60_000;
 const RESEND_AFTER_MS = 30_000;
 const MAX_PER_HOUR = 5;
 const MAX_ATTEMPTS = 5;
+/**
+ * Demo accounts: these four numbers always sign in with this one code, so the apps can be shown without an SMS provider.
+ * Set OTP_FIXED_CODE=off to turn it off (do that once real SMS is live).
+ */
+const FIXED_CODE = process.env.OTP_FIXED_CODE ?? '242629';
+const FIXED_PHONES = new Set(['+919000000211', '+919000000012', '+919000000311', '+919000000101']);
+const isFixed = (phone: string) => FIXED_CODE !== 'off' && FIXED_PHONES.has(phone);
 /** Only these roles sign in with a code. */
 export const OTP_ROLES = ['member', 'trainer'] as const;
 
@@ -75,6 +82,11 @@ export class OtpService {
    * keep = true leaves it usable, for a person with several gyms who must pick one and send the code again.
    */
   async verify(phone: string, code: string, keep = false): Promise<boolean> {
+    if (isFixed(phone)) {
+      const a = Buffer.from(code);
+      const b = Buffer.from(FIXED_CODE);
+      return a.length === b.length && timingSafeEqual(a, b);
+    }
     const [row] = await this.db
       .select()
       .from(otpCodes)
