@@ -2,17 +2,32 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'motion.dart';
+
 /// Fitcheq "Graphite & Gold" tokens plus a glass layer, matching the web apps.
 /// Glass is >= 64% opaque so text keeps contrast. When the OS asks for higher
 /// contrast, every glass surface becomes solid.
 class FQ {
-  static const gold = Color(0xFFE0B43F);
+  static const gold = Color(0xFFE9C447);
   static const onGold = Color(0xFF171717);
-  static const graphite = Color(0xFF171717);
-  static const surfaceDark = Color(0xFF242428);
+  static const graphite = Color(0xFF0D0D0F);
+  static const surfaceDark = Color(0xFF202023);
   static const surfaceLight = Color(0xFFFFFFFF);
   static const bgLight = Color(0xFFF7F7FA);
+
+  static const good = Color(0xFF2E9E50);
+  static const warn = Color(0xFFD08A12);
+  static const bad = Color(0xFFC7382F);
+  static const info = Color(0xFF6B7BB5);
+
+  /// A status colour adjusted so it reads as text on the current theme.
+  static Color statusInk(BuildContext context, Color c) => Theme.of(context).brightness == Brightness.dark ? Color.lerp(c, Colors.white, 0.45)! : Color.lerp(c, Colors.black, 0.25)!;
+
+  /// Gold for small text and icons: the brand gold on dark, a deeper one on light so it stays readable.
+  static Color goldInk(BuildContext context) => Theme.of(context).brightness == Brightness.dark ? gold : _goldInkLight;
 }
+
+const _goldInkLight = Color(0xFF7A5A06);
 
 ThemeData fitcheqTheme(Brightness b) {
   final dark = b == Brightness.dark;
@@ -26,6 +41,26 @@ ThemeData fitcheqTheme(Brightness b) {
     colorScheme: scheme,
     scaffoldBackgroundColor: Colors.transparent,
     fontFamily: 'Inter',
+    // Bright gold is unreadable as text on the light theme, so text-style buttons use a deeper gold there.
+    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: dark ? null : _goldInkLight, minimumSize: const Size(48, 48))),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: scheme.onSurface,
+        minimumSize: const Size(48, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        side: BorderSide(color: dark ? const Color(0x40FFFFFF) : const Color(0x40171717)),
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+    dividerTheme: DividerThemeData(color: dark ? const Color(0x1FFFFFFF) : const Color(0x1F171717)),
+    dialogTheme: DialogThemeData(
+      backgroundColor: dark ? FQ.surfaceDark : FQ.surfaceLight,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: dark ? const Color(0x26FFFFFF) : const Color(0x14171717))),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: dark ? FQ.surfaceDark : FQ.surfaceLight,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(18))),
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: (dark ? FQ.surfaceDark : FQ.surfaceLight).withValues(alpha: 0.55),
@@ -115,45 +150,98 @@ class GlassCard extends StatelessWidget {
   }
 }
 
-/// Gold glass button: gloss highlight on top, dark text for contrast.
-class GoldButton extends StatelessWidget {
-  const GoldButton({super.key, required this.label, required this.onPressed, this.busy = false});
+/// Gold glass button: gloss highlight on top, dark text for contrast. It dips
+/// slightly while pressed, and shows a tick for a moment each time
+/// [successTick] goes up (use it to confirm a save).
+class GoldButton extends StatefulWidget {
+  const GoldButton({super.key, required this.label, required this.onPressed, this.busy = false, this.successTick = 0, this.icon});
   final String label;
+  final IconData? icon;
   final VoidCallback? onPressed;
   final bool busy;
+  final int successTick;
+
+  @override
+  State<GoldButton> createState() => _GoldButtonState();
+}
+
+class _GoldButtonState extends State<GoldButton> with SingleTickerProviderStateMixin {
+  // A controller, not a timer, holds the tick on screen, so nothing is left pending on dispose.
+  late final AnimationController _ok = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500))
+    ..addStatusListener((_) {
+      if (mounted) setState(() {});
+    });
+  bool _down = false;
+
+  @override
+  void didUpdateWidget(GoldButton old) {
+    super.didUpdateWidget(old);
+    if (widget.successTick > old.successTick) _ok.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _ok.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final enabled = onPressed != null && !busy;
-    return Opacity(
-      opacity: enabled ? 1 : 0.55,
-      child: Material(
-        color: Colors.transparent,
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            // The gradient replaces the colour, so the gold is blended into each stop.
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color.alphaBlend(Colors.white.withValues(alpha: 0.45), FQ.gold),
-                Color.alphaBlend(Colors.white.withValues(alpha: 0.06), FQ.gold),
-                Color.alphaBlend(Colors.black.withValues(alpha: 0.06), FQ.gold),
-              ],
-              stops: const [0, 0.52, 1],
+    final enabled = widget.onPressed != null && !widget.busy;
+    final showOk = _ok.isAnimating && !widget.busy;
+    const text = TextStyle(color: FQ.onGold, fontWeight: FontWeight.w700, fontSize: 16);
+    return AnimatedScale(
+      scale: _down && enabled && !reduceMotion(context) ? 0.97 : 1,
+      duration: motionDuration(context, const Duration(milliseconds: 120)),
+      curve: Curves.easeOut,
+      child: AnimatedOpacity(
+        opacity: enabled ? 1 : 0.55,
+        duration: motionDuration(context, const Duration(milliseconds: 160)),
+        child: Material(
+          color: Colors.transparent,
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              // The gradient replaces the colour, so the gold is blended into each stop.
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color.alphaBlend(Colors.white.withValues(alpha: 0.45), FQ.gold),
+                  Color.alphaBlend(Colors.white.withValues(alpha: 0.06), FQ.gold),
+                  Color.alphaBlend(Colors.black.withValues(alpha: 0.06), FQ.gold),
+                ],
+                stops: const [0, 0.52, 1],
+              ),
+              boxShadow: [BoxShadow(color: FQ.gold.withValues(alpha: 0.35), blurRadius: 14, offset: const Offset(0, 4))],
             ),
-            boxShadow: [BoxShadow(color: FQ.gold.withValues(alpha: 0.35), blurRadius: 14, offset: const Offset(0, 4))],
-          ),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(12),
-            onTap: enabled ? onPressed : null,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-              child: Center(
-                child: busy
-                    ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: FQ.onGold))
-                    : Text(label, style: const TextStyle(color: FQ.onGold, fontWeight: FontWeight.w700, fontSize: 16)),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: enabled ? widget.onPressed : null,
+              onHighlightChanged: (v) => setState(() => _down = v),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                child: Center(
+                  child: AnimatedSwitcher(
+                    duration: motionDuration(context, const Duration(milliseconds: 180)),
+                    child: widget.busy
+                        ? const SizedBox(key: ValueKey('busy'), width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: FQ.onGold))
+                        : showOk
+                            ? const Row(key: ValueKey('ok'), mainAxisSize: MainAxisSize.min, children: [
+                                Icon(Icons.check_circle, color: FQ.onGold, size: 20),
+                                SizedBox(width: 8),
+                                Text('Saved', style: text),
+                              ])
+                            : Padding(
+                                key: ValueKey(widget.label),
+                                padding: const EdgeInsets.symmetric(horizontal: 14),
+                                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                                  if (widget.icon != null) ...[Icon(widget.icon, color: FQ.onGold, size: 20), const SizedBox(width: 8)],
+                                  Flexible(child: Text(widget.label, style: text, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                                ]),
+                              ),
+                  ),
+                ),
               ),
             ),
           ),

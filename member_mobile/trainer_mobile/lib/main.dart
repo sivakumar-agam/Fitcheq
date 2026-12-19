@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'api.dart';
 import 'auth.dart';
 import 'glass.dart';
-import 'home.dart';
+import 'consent.dart';
+import 'widgets.dart';
 
 void main() {
   runApp(const FitcheqApp());
@@ -25,8 +26,8 @@ class FitcheqApp extends StatelessWidget {
       home: ListenableBuilder(
         listenable: api,
         builder: (context, _) {
-          if (!api.ready) return const Scaffold(body: Center(child: CircularProgressIndicator(color: FQ.gold)));
-          return api.signedIn ? HomeShell(key: ValueKey(api.me?['id'])) : const SignInScreen();
+          if (!api.ready) return const SplashView();
+          return api.signedIn ? ConsentGate(key: ValueKey(api.me?['id'])) : const SignInScreen();
         },
       ),
     );

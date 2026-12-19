@@ -1,23 +1,29 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import EmptyState from '../components/EmptyState.vue'
+import Icon from '../components/Icon.vue'
+import PageHeader from '../components/PageHeader.vue'
+import Skeleton from '../components/Skeleton.vue'
 import { api, errorText } from '../lib/api'
 import { dateTime } from '../lib/format'
 import { useLoad } from '../lib/useLoad'
 
-const items = ref<any[]>([])
-const next = ref<string | null>(null)
+const fetchPage = (before?: string) => api('/platform/audit', { query: { limit: 50, before } })
+// The first page is the screen's data; older pages are appended as they are asked for.
+const { data: first, loading, error } = useLoad(() => fetchPage(), { fresh: true })
+const older = ref<any[]>([])
+const olderNext = ref<string | null | undefined>(undefined)
 const more = ref(false)
-const { loading, error } = useLoad(load)
+const items = computed<any[]>(() => [...(first.value?.items ?? []), ...older.value])
+const next = computed<string | null>(() => (olderNext.value === undefined ? (first.value?.nextBefore ?? null) : olderNext.value))
 
-async function load() {
-  const page = await api('/platform/audit', { query: { limit: 50, before: next.value ?? undefined } })
-  items.value.push(...page.items)
-  next.value = page.nextBefore
-}
 async function loadMore() {
+  if (!next.value) return
   more.value = true
   try {
-    await load()
+    const page = await fetchPage(next.value)
+    older.value.push(...page.items)
+    olderNext.value = page.nextBefore
   } catch (e) {
     error.value = errorText(e)
   } finally {
@@ -27,16 +33,11 @@ async function loadMore() {
 </script>
 
 <template>
-  <div class="page-head">
-    <div>
-      <h1>Activity log</h1>
-      <p class="muted">Every change made on the platform, who made it and when. Entries cannot be edited or removed.</p>
-    </div>
-  </div>
-  <p v-if="error" class="notice danger">{{ error }}</p>
-  <div class="card flush">
-    <p v-if="loading" class="empty">Loading…</p>
-    <p v-else-if="!items.length" class="empty">Nothing has happened yet.</p>
+  <PageHeader title="Activity log" eyebrow="Configuration" icon="activity" description="Every change made on the platform, who made it and when. Entries cannot be edited or removed." />
+  <p v-if="error" class="notice danger" role="alert">{{ error }}</p>
+  <Skeleton v-if="loading" kind="table" :rows="8" />
+  <div v-else class="card flush">
+    <EmptyState v-if="!items.length" icon="activity" title="Nothing has happened yet" text="Onboarding a gym, changing a plan or recording a payment all leave an entry here." />
     <div v-else class="table-wrap">
       <table>
         <thead><tr><th>When</th><th>Who</th><th>What</th><th>Type</th></tr></thead>
@@ -45,11 +46,11 @@ async function loadMore() {
             <td class="muted nowrap">{{ dateTime(e.createdAt) }}</td>
             <td class="nowrap">{{ e.actorName }}</td>
             <td><RouterLink v-if="e.tenantId" :to="`/gyms/${e.tenantId}`" style="color: inherit">{{ e.summary }}</RouterLink><span v-else>{{ e.summary }}</span></td>
-            <td class="muted small nowrap">{{ e.action }}</td>
+            <td class="nowrap"><span class="chip">{{ e.action }}</span></td>
           </tr>
         </tbody>
       </table>
     </div>
+    <div v-if="next" class="card-foot"><button class="btn" type="button" :disabled="more" @click="loadMore"><Icon name="clock" :size="16" />{{ more ? 'Loading…' : 'Show older' }}</button></div>
   </div>
-  <div v-if="next" style="margin-top: 16px"><button class="btn" :disabled="more" @click="loadMore">{{ more ? 'Loading…' : 'Show older' }}</button></div>
 </template>

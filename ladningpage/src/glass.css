@@ -49,10 +49,10 @@ body {
 }
 .section.sunken { background: color-mix(in srgb, var(--sunken) 45%, transparent); }
 
-.step, .feature, .plan, .form-card, .thanks-card, .pricing-state, .billing-toggle, .selected-plan, .closed-note, .faq details, .site-footer {
+.step, .feature, .plan, .role-card, .form-card, .thanks-card, .pricing-state, .billing-toggle, .selected-plan, .closed-note, .faq details, .site-footer {
   --_fill: color-mix(in srgb, var(--surface) var(--glass-a), transparent);
 }
-.step, .feature, .plan, .form-card, .thanks-card, .pricing-state {
+.step, .feature, .plan, .role-card, .form-card, .thanks-card, .pricing-state {
   background: linear-gradient(155deg, var(--sheen), transparent 42%), var(--_fill);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
@@ -67,7 +67,8 @@ body {
   box-shadow: inset 0 1px 0 var(--glass-hi);
 }
 .selected-plan, .closed-note { background: var(--_fill); border-color: var(--ctl-edge); }
-.faq details { background: var(--_fill); border-bottom-color: var(--glass-edge); padding-inline: 8px; }
+.faq details { background: var(--_fill); border-color: var(--ctl-edge); }
+.faq details[open] { box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow), 0 0 0 1px rgb(224 180 63 / 35%); }
 .input { background: color-mix(in srgb, var(--surface) 55%, transparent); border-color: var(--ctl-edge); box-shadow: inset 0 1px 2px rgb(0 0 0 / 7%); }
 
 /* Header and footer: frosted bars over the page glow. */
@@ -78,6 +79,7 @@ body {
   border-bottom-color: var(--glass-edge);
   box-shadow: 0 1px 0 var(--glass-hi) inset;
 }
+.site-header.scrolled { box-shadow: inset 0 1px 0 var(--glass-hi), 0 16px 36px -22px rgb(15 15 20 / 42%); }
 .site-footer { background: var(--_fill); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); }
 
 /* Buttons: neutral glass, gold gloss for the primary. */
@@ -95,7 +97,8 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .step, .feature, .plan, .btn { transition: transform 0.2s, box-shadow 0.2s; }
-  .feature:hover, .plan:hover { transform: translateY(-3px); }
+  .feature:hover, .plan:hover { transform: translateY(-4px); }
+  .plan.featured:hover { box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow), 0 0 0 1px rgb(224 180 63 / 40%), 0 30px 56px -24px rgb(224 180 63 / 65%); }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

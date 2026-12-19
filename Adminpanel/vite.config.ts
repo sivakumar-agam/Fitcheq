@@ -4,4 +4,7 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [vue()],
+  // Dev tunnels give a changing host name, so allow that whole domain.
+  server: { allowedHosts: ['.devtunnels.ms'] },
+  preview: { allowedHosts: ['.devtunnels.ms'] },
 })

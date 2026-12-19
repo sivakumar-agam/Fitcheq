@@ -1,4 +1,5 @@
 import { reactive } from 'vue'
+import { clearLoadCache } from './loadCache'
 
 const BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:3000/v1'
 const TOKEN_KEY = 'fitcheq.admin.token'
@@ -36,6 +37,8 @@ export async function api<T = any>(path: string, options: { method?: string; bod
   } catch {
     throw new ApiError(0, 'Cannot reach the server. Check that the API is running.')
   }
+  // A change was made: whatever screens remembered may now be out of date, so they must load afresh.
+  if (response.ok && (options.method ?? (options.body === undefined ? 'GET' : 'POST')) !== 'GET') clearLoadCache()
   if (response.status === 204) return undefined as T
   const data = await response.json().catch(() => null)
   if (!response.ok) {
@@ -51,11 +54,13 @@ export async function api<T = any>(path: string, options: { method?: string; bod
 
 export async function signIn(email: string, password: string) {
   const result = await api<{ accessToken: string; admin: Admin }>('/platform/auth/sign-in', { body: { email, password } })
+  clearLoadCache()
   sessionStorage.setItem(TOKEN_KEY, result.accessToken)
   session.admin = result.admin
 }
 
 export function signOut() {
+  clearLoadCache()
   sessionStorage.removeItem(TOKEN_KEY)
   session.admin = null
 }

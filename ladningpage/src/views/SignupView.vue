@@ -12,6 +12,7 @@ const form = reactive({
   ownerName: '',
   phone: '',
   email: '',
+  agree: false,
 })
 
 const fieldErrors = ref<Record<string, string>>({})
@@ -44,6 +45,8 @@ function validate(): boolean {
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errors.email = 'Enter a valid email address, or leave this blank.'
   }
+
+  if (!form.agree) errors.agree = 'Please agree to the Terms and the Privacy Policy to continue.'
 
   fieldErrors.value = errors
   return Object.keys(errors).length === 0
@@ -210,6 +213,28 @@ async function submit(): Promise<void> {
             <p v-if="fieldErrors.email" id="email-error" class="hint error">{{ fieldErrors.email }}</p>
             <p v-else id="email-hint" class="hint">We will send the invite link to your phone number. Add an email if you want a copy.</p>
           </div>
+        </div>
+
+        <div class="consent">
+          <label class="check" for="agree">
+            <input
+              id="agree"
+              v-model="form.agree"
+              type="checkbox"
+              name="agree"
+              required
+              :aria-invalid="Boolean(fieldErrors.agree)"
+              :aria-describedby="fieldErrors.agree ? 'agree-error' : undefined"
+            />
+            <span>
+              I agree to the
+              <RouterLink to="/terms" target="_blank" rel="noopener">Terms</RouterLink>
+              and the
+              <RouterLink to="/privacy" target="_blank" rel="noopener">Privacy Policy</RouterLink>
+            </span>
+          </label>
+          <p v-if="fieldErrors.agree" id="agree-error" class="hint error">{{ fieldErrors.agree }}</p>
+          <p v-else class="hint">We use these details only to set up your gym. See the <RouterLink to="/data-policy" target="_blank" rel="noopener">data policy</RouterLink>.</p>
         </div>
 
         <div class="form-actions">

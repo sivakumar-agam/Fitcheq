@@ -91,3 +91,33 @@ export function readErrorMessage(body: unknown, fallback: string): string[] {
   }
   return [fallback]
 }
+
+export interface LegalSummary {
+  slug: string
+  title: string
+  version: string
+  updatedOn: string
+}
+
+export interface LegalDocument extends LegalSummary {
+  note?: string | null
+  sections: { heading: string; body: string }[]
+}
+
+/** The legal documents the site links to, in footer order. Titles are fallbacks for when the API cannot be reached. */
+export const legalPages: { slug: string; path: string; title: string; short: string }[] = [
+  { slug: 'terms', path: '/terms', title: 'Terms and Conditions', short: 'Terms' },
+  { slug: 'privacy', path: '/privacy', title: 'Privacy Policy', short: 'Privacy' },
+  { slug: 'data-policy', path: '/data-policy', title: 'Data Retention and Protection Policy', short: 'Data policy' },
+]
+
+export async function fetchLegal(slug: string, signal?: AbortSignal): Promise<LegalDocument> {
+  const response = await fetch(`${API_URL}/public/legal/${encodeURIComponent(slug)}`, {
+    headers: { Accept: 'application/json' },
+    signal,
+  })
+  if (!response.ok) {
+    throw new Error(`Legal document request failed with status ${response.status}`)
+  }
+  return (await response.json()) as LegalDocument
+}

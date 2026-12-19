@@ -4,7 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
+import 'art.dart';
 import 'glass.dart';
+import 'legal.dart';
+import 'motion.dart';
+import 'widgets.dart';
 
 /// Sign in with a one-time code texted to the member's mobile number. No password.
 class SignInScreen extends StatefulWidget {
@@ -89,73 +93,133 @@ class _SignInScreenState extends State<SignInScreen> {
   Widget build(BuildContext context) {
     final choices = _choices;
     final hint = Theme.of(context).hintColor;
+    final stepKey = choices != null ? 'gym' : (_codeSent ? 'code' : 'phone');
+    final duration = motionDuration(context, const Duration(milliseconds: 280));
+
+    final List<Widget> step;
+    if (choices != null) {
+      step = [
+        Text('Which gym are you signing in to?', style: FQText.body.copyWith(color: hint)),
+        const SizedBox(height: Gap.m),
+        for (final c in choices)
+          NavRow(
+            icon: Icons.storefront_outlined,
+            title: c['gymName'] as String? ?? 'Gym',
+            onTap: _busy ? null : () => _verify(tenantId: c['tenantId'] as String),
+          ),
+        if (_busy) const Padding(padding: EdgeInsets.only(top: Gap.s), child: RefreshLine()),
+        if (_error != null) ErrorText(_error!),
+        const SizedBox(height: Gap.s),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: _busy ? null : () => setState(() => _choices = null),
+            icon: const Icon(Icons.arrow_back_rounded, size: 18),
+            label: const Text('Back'),
+          ),
+        ),
+      ];
+    } else if (!_codeSent) {
+      step = [
+        Text('Sign in with your mobile number', style: FQText.body.copyWith(color: hint)),
+        const SizedBox(height: Gap.xs),
+        Text('Use the number your gym has for you. We text you a code, no password needed.', style: FQText.label.copyWith(color: hint, fontWeight: FontWeight.w400, height: 1.35)),
+        const SizedBox(height: Gap.l),
+        TextField(
+          controller: _phone,
+          keyboardType: TextInputType.phone,
+          textInputAction: TextInputAction.send,
+          autofillHints: const [AutofillHints.telephoneNumber],
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9+ ]')), LengthLimitingTextInputFormatter(16)],
+          onSubmitted: (_) => _send(),
+          decoration: const InputDecoration(labelText: 'Mobile number', prefixText: '+91  ', prefixIcon: Icon(Icons.phone_iphone_rounded)),
+        ),
+        if (_error != null) ErrorText(_error!),
+        const SizedBox(height: Gap.l),
+        GoldButton(label: 'Send code', busy: _busy, onPressed: _send),
+        const SizedBox(height: Gap.xs),
+        const LegalLine(),
+      ];
+    } else {
+      step = [
+        Text('Enter the code we texted to ${_phone.text.trim()}', style: FQText.body.copyWith(color: hint)),
+        const SizedBox(height: Gap.l),
+        TextField(
+          controller: _code,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          autofillHints: const [AutofillHints.oneTimeCode],
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 26, letterSpacing: 8, fontWeight: FontWeight.w700),
+          onChanged: (v) {
+            if (v.length == 6 && !_busy) _verify();
+          },
+          decoration: const InputDecoration(labelText: '6-digit code'),
+        ),
+        if (_error != null) ErrorText(_error!),
+        const SizedBox(height: Gap.l),
+        GoldButton(label: 'Sign in', busy: _busy, onPressed: _verify),
+        const SizedBox(height: Gap.xs),
+        Wrap(alignment: WrapAlignment.spaceBetween, children: [
+          TextButton(onPressed: _busy || _wait > 0 ? null : _send, child: Text(_wait > 0 ? 'Send a new code in $_wait s' : 'Send a new code')),
+          TextButton(
+            onPressed: _busy
+                ? null
+                : () => setState(() {
+                      _codeSent = false;
+                      _error = null;
+                    }),
+            child: const Text('Use a different number'),
+          ),
+        ]),
+        const LegalLine(),
+      ];
+    }
+
     return Scaffold(
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.xl),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
-              child: GlassCard(
-                padding: const EdgeInsets.all(26),
-                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  const Text('Fitcheq', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 4),
-                  Text(choices != null ? 'Which gym?' : _codeSent ? 'Enter the code we texted to ${_phone.text.trim()}' : 'Sign in with your mobile number', style: TextStyle(color: hint)),
-                  const SizedBox(height: 22),
-                  if (choices != null) ...[
-                    for (final c in choices)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: OutlinedButton(
-                          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                          onPressed: _busy ? null : () => _verify(tenantId: c['tenantId'] as String),
-                          child: Text(c['gymName'] as String),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                const FadeSlideIn(child: HeroArt(size: 148, pulse: true)),
+                const SizedBox(height: 18),
+                FadeSlideIn(
+                  index: 2,
+                  child: GlassCard(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      Semantics(header: true, child: const Text('Fitcheq', style: FQText.display)),
+                      const SizedBox(height: 4),
+                      // Phone, code and gym steps slide over one another; the card resizes with them.
+                      AnimatedSize(
+                        duration: duration,
+                        curve: Curves.easeOutCubic,
+                        alignment: Alignment.topCenter,
+                        child: AnimatedSwitcher(
+                          duration: duration,
+                          switchInCurve: Curves.easeOutCubic,
+                          switchOutCurve: Curves.easeIn,
+                          layoutBuilder: (current, previous) => Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
+                          transitionBuilder: (child, animation) => FadeTransition(
+                            opacity: animation,
+                            child: SlideTransition(position: Tween<Offset>(begin: const Offset(0.06, 0), end: Offset.zero).animate(animation), child: child),
+                          ),
+                          child: Column(
+                            key: ValueKey(stepKey),
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: step,
+                          ),
                         ),
                       ),
-                  ] else if (!_codeSent) ...[
-                    TextField(
-                      controller: _phone,
-                      keyboardType: TextInputType.phone,
-                      autofillHints: const [AutofillHints.telephoneNumber],
-                      onSubmitted: (_) => _send(),
-                      decoration: const InputDecoration(labelText: 'Mobile number', prefixText: '+91  '),
-                    ),
-                    if (_error != null) _ErrorText(_error!),
-                    const SizedBox(height: 20),
-                    GoldButton(label: 'Send code', busy: _busy, onPressed: _send),
-                    const SizedBox(height: 10),
-                    Text('Your gym must have added this number. We will text you a code, no password needed.', style: TextStyle(color: hint, fontSize: 13)),
-                  ] else ...[
-                    TextField(
-                      controller: _code,
-                      autofocus: true,
-                      keyboardType: TextInputType.number,
-                      autofillHints: const [AutofillHints.oneTimeCode],
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 26, letterSpacing: 8, fontWeight: FontWeight.w700),
-                      onChanged: (v) {
-                        if (v.length == 6 && !_busy) _verify();
-                      },
-                      decoration: const InputDecoration(labelText: '6-digit code'),
-                    ),
-                    if (_error != null) _ErrorText(_error!),
-                    const SizedBox(height: 20),
-                    GoldButton(label: 'Sign in', busy: _busy, onPressed: _verify),
-                    const SizedBox(height: 6),
-                    TextButton(onPressed: _busy || _wait > 0 ? null : _send, child: Text(_wait > 0 ? 'Send a new code in $_wait s' : 'Send a new code')),
-                    TextButton(
-                      onPressed: _busy ? null : () => setState(() {
-                        _codeSent = false;
-                        _error = null;
-                      }),
-                      child: const Text('Use a different number'),
-                    ),
-                  ],
-                  if (choices != null) TextButton(onPressed: () => setState(() => _choices = null), child: const Text('Back')),
-                ]),
-              ),
+                    ]),
+                  ),
+                ),
+              ]),
             ),
           ),
         ),
@@ -164,12 +228,3 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 }
 
-class _ErrorText extends StatelessWidget {
-  const _ErrorText(this.message);
-  final String message;
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: Text(message, style: const TextStyle(color: Color(0xFFC7382F)), semanticsLabel: 'Error: $message'),
-      );
-}

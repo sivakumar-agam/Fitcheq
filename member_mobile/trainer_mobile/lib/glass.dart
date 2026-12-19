@@ -2,42 +2,152 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'motion.dart';
+
 /// Fitcheq "Graphite & Gold" tokens plus a glass layer, matching the web apps.
 /// Glass is >= 64% opaque so text keeps contrast. When the OS asks for higher
 /// contrast, every glass surface becomes solid.
 class FQ {
-  static const gold = Color(0xFFE0B43F);
+  static const gold = Color(0xFFE9C447);
   static const onGold = Color(0xFF171717);
-  static const graphite = Color(0xFF171717);
-  static const surfaceDark = Color(0xFF242428);
+
+  /// Canvas: the app background on dark.
+  static const graphite = Color(0xFF0D0D0F);
+
+  /// Panel: cards, dialogs and bars on dark.
+  static const surfaceDark = Color(0xFF202023);
+  static const edge = Color(0xFF323237);
+  static const ink = Color(0xFFF7F7F8);
+  static const muted = Color(0xFFA6A8B2);
+
   static const surfaceLight = Color(0xFFFFFFFF);
   static const bgLight = Color(0xFFF7F7FA);
+  static const inkLight = Color(0xFF171717);
+  static const mutedLight = Color(0xFF5F616B);
+  static const edgeLight = Color(0xFFDCDCE3);
+
+  static bool _dark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
+
+  /// Gold for small text and icons: the brand gold on dark, a deeper one on light so it stays readable.
+  static Color goldInk(BuildContext context) => _dark(context) ? gold : const Color(0xFF7A5A06);
+
+  /// Status colours. Always pair them with a label and an icon.
+  static Color good(BuildContext context) => _dark(context) ? const Color(0xFF3FB56A) : const Color(0xFF1F7A3F);
+  static Color warn(BuildContext context) => _dark(context) ? const Color(0xFFE0A030) : const Color(0xFF8A5A00);
+  static Color bad(BuildContext context) => _dark(context) ? const Color(0xFFE5645A) : const Color(0xFFB3261E);
+  static Color mutedOf(BuildContext context) => _dark(context) ? muted : mutedLight;
+}
+
+/// Spacing steps. Screen gutter is [l], the gap between cards is [m].
+class Gap {
+  static const xs = 4.0, s = 8.0, m = 12.0, l = 16.0, xl = 24.0;
+
+  /// Content never grows wider than this, so tablets keep readable lines.
+  static const maxContent = 560.0;
+}
+
+/// The type scale. Colours come from the theme, so these work in light and dark.
+class FQText {
+  static const display = TextStyle(fontSize: 26, fontWeight: FontWeight.w800, height: 1.15);
+  static const title = TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.2);
+  static const heading = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
+  static const body = TextStyle(fontSize: 15, height: 1.35);
+  static const label = TextStyle(fontSize: 13, fontWeight: FontWeight.w600);
+  static const caption = TextStyle(fontSize: 12);
 }
 
 ThemeData fitcheqTheme(Brightness b) {
   final dark = b == Brightness.dark;
+  final ink = dark ? FQ.ink : FQ.inkLight;
+  final muted = dark ? FQ.muted : FQ.mutedLight;
+  final edge = dark ? FQ.edge : FQ.edgeLight;
+  final panel = dark ? FQ.surfaceDark : FQ.surfaceLight;
+  final goldInk = dark ? FQ.gold : const Color(0xFF7A5A06);
   final scheme = ColorScheme.fromSeed(seedColor: FQ.gold, brightness: b).copyWith(
     primary: FQ.gold,
     onPrimary: FQ.onGold,
-    surface: dark ? FQ.surfaceDark : FQ.surfaceLight,
+    surface: panel,
+    onSurface: ink,
+    onSurfaceVariant: muted,
+    outline: edge,
+    outlineVariant: edge,
+    error: dark ? const Color(0xFFE5645A) : const Color(0xFFB3261E),
   );
+  final field = OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: edge));
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: Colors.transparent,
     fontFamily: 'Inter',
+    hintColor: muted,
+    dividerColor: edge,
+    appBarTheme: AppBarTheme(
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      foregroundColor: ink,
+      titleTextStyle: FQText.heading.copyWith(color: ink, fontFamily: 'Inter'),
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: (dark ? FQ.surfaceDark : FQ.surfaceLight).withValues(alpha: 0.55),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: dark ? const Color(0x26FFFFFF) : const Color(0x29171717)),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: FQ.gold, width: 2),
+      fillColor: panel.withValues(alpha: 0.55),
+      border: field,
+      enabledBorder: field,
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: goldInk, width: 2)),
+      floatingLabelStyle: TextStyle(color: goldInk),
+      errorMaxLines: 3,
+      helperMaxLines: 3,
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: goldInk,
+        minimumSize: const Size(48, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, fontFamily: 'Inter'),
       ),
     ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: FQ.gold,
+        foregroundColor: FQ.onGold,
+        minimumSize: const Size(48, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, fontFamily: 'Inter'),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: ink,
+        minimumSize: const Size(48, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        side: BorderSide(color: dark ? const Color(0x40FFFFFF) : const Color(0x40171717)),
+        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, fontFamily: 'Inter'),
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: Colors.transparent,
+      selectedColor: FQ.gold.withValues(alpha: dark ? 0.22 : 0.35),
+      checkmarkColor: ink,
+      labelStyle: TextStyle(color: ink, fontWeight: FontWeight.w600, fontFamily: 'Inter'),
+      side: BorderSide(color: edge),
+      shape: const StadiumBorder(),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: panel,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: edge)),
+      titleTextStyle: FQText.heading.copyWith(color: ink, fontSize: 18, fontFamily: 'Inter'),
+      contentTextStyle: FQText.body.copyWith(color: ink, fontFamily: 'Inter'),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: FQ.gold, linearTrackColor: ink.withValues(alpha: 0.10)),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: dark ? const Color(0xFF2B2B30) : FQ.inkLight,
+      contentTextStyle: const TextStyle(color: FQ.ink, fontFamily: 'Inter', fontSize: 14),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+    dividerTheme: DividerThemeData(color: edge.withValues(alpha: dark ? 0.9 : 1), thickness: 1),
   );
 }
 
@@ -77,7 +187,7 @@ class GlassBackground extends StatelessWidget {
 
 /// A frosted, glossy card. Blur only here, on top-level surfaces.
 class GlassCard extends StatelessWidget {
-  const GlassCard({super.key, required this.child, this.padding = const EdgeInsets.all(18), this.radius = 18});
+  const GlassCard({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.radius = 18});
   final Widget child;
   final EdgeInsetsGeometry padding;
   final double radius;
@@ -125,35 +235,39 @@ class GoldButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null && !busy;
-    return Opacity(
+    return AnimatedOpacity(
       opacity: enabled ? 1 : 0.55,
-      child: Material(
-        color: Colors.transparent,
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            // The gradient replaces the colour, so the gold is blended into each stop.
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color.alphaBlend(Colors.white.withValues(alpha: 0.45), FQ.gold),
-                Color.alphaBlend(Colors.white.withValues(alpha: 0.06), FQ.gold),
-                Color.alphaBlend(Colors.black.withValues(alpha: 0.06), FQ.gold),
-              ],
-              stops: const [0, 0.52, 1],
+      duration: motionDuration(context, const Duration(milliseconds: 180)),
+      child: Pressable(
+        enabled: enabled,
+        child: Material(
+          color: Colors.transparent,
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              // The gradient replaces the colour, so the gold is blended into each stop.
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color.alphaBlend(Colors.white.withValues(alpha: 0.45), FQ.gold),
+                  Color.alphaBlend(Colors.white.withValues(alpha: 0.06), FQ.gold),
+                  Color.alphaBlend(Colors.black.withValues(alpha: 0.06), FQ.gold),
+                ],
+                stops: const [0, 0.52, 1],
+              ),
+              boxShadow: [BoxShadow(color: FQ.gold.withValues(alpha: 0.35), blurRadius: 14, offset: const Offset(0, 4))],
             ),
-            boxShadow: [BoxShadow(color: FQ.gold.withValues(alpha: 0.35), blurRadius: 14, offset: const Offset(0, 4))],
-          ),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(12),
-            onTap: enabled ? onPressed : null,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-              child: Center(
-                child: busy
-                    ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: FQ.onGold))
-                    : Text(label, style: const TextStyle(color: FQ.onGold, fontWeight: FontWeight.w700, fontSize: 16)),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: enabled ? onPressed : null,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                child: Center(
+                  child: busy
+                      ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: FQ.onGold))
+                      : Text(label, style: const TextStyle(color: FQ.onGold, fontWeight: FontWeight.w700, fontSize: 16)),
+                ),
               ),
             ),
           ),

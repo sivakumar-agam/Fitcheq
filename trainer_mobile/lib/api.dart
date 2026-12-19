@@ -28,6 +28,28 @@ class Api extends ChangeNotifier {
 
   bool get signedIn => _token != null && me != null;
 
+  // Stale-while-revalidate memory for GET answers. Screens show the remembered
+  // answer at once and refresh behind it. Nothing is written to disk.
+  final Map<String, dynamic> _cache = {};
+  final Map<String, Future<dynamic>> _inflight = {};
+  int _epoch = 0;
+
+  static String _cacheKey(String path, Map<String, String>? query) {
+    if (query == null || query.isEmpty) return 'GET $path';
+    final keys = query.keys.toList()..sort();
+    return 'GET $path?${keys.map((k) => '$k=${query[k]}').join('&')}';
+  }
+
+  /// The last good answer to this GET, or null when there is none yet.
+  dynamic cached(String path, [Map<String, String>? query]) => _cache[_cacheKey(path, query)];
+
+  /// Forgets every remembered answer. Runs on sign-out and after any change.
+  void clearCache() {
+    _epoch++;
+    _cache.clear();
+    _inflight.clear();
+  }
+
   Future<void> restore() async {
     try {
       _token = await _store.read(key: _tokenKey);
@@ -45,7 +67,28 @@ class Api extends ChangeNotifier {
   }
 
   /// nullBody: send a JSON null (used to clear a day's workout).
-  Future<dynamic> request(String method, String path, {Object? body, Map<String, String>? query, bool nullBody = false}) async {
+  ///
+  /// GETs are remembered (see [cached]) and identical GETs that overlap share
+  /// one network call. Any other method clears the memory when it finishes.
+  Future<dynamic> request(String method, String path, {Object? body, Map<String, String>? query, bool nullBody = false}) {
+    if (method != 'GET') return _send(method, path, body: body, query: query, nullBody: nullBody).whenComplete(clearCache);
+    final key = _cacheKey(path, query);
+    final running = _inflight[key];
+    if (running != null) return running;
+    final epoch = _epoch;
+    late final Future<dynamic> f;
+    f = _send('GET', path, query: query).then((data) {
+      // An answer that started before a change may already be out of date.
+      if (epoch == _epoch) _cache[key] = data;
+      return data;
+    }).whenComplete(() {
+      if (identical(_inflight[key], f)) _inflight.remove(key);
+    });
+    _inflight[key] = f;
+    return f;
+  }
+
+  Future<dynamic> _send(String method, String path, {Object? body, Map<String, String>? query, bool nullBody = false}) async {
     final uri = Uri.parse('$base$path').replace(queryParameters: query);
     final headers = {'content-type': 'application/json', if (_token != null) 'authorization': 'Bearer $_token'};
     late http.Response r;
@@ -54,6 +97,8 @@ class Api extends ChangeNotifier {
         'GET' => http.get(uri, headers: headers),
         'POST' => http.post(uri, headers: headers, body: jsonEncode(body ?? (nullBody ? null : {}))),
         'PUT' => http.put(uri, headers: headers, body: jsonEncode(body ?? (nullBody ? null : {}))),
+        'PATCH' => http.patch(uri, headers: headers, body: jsonEncode(body ?? {})),
+        'DELETE' => http.delete(uri, headers: headers),
         _ => throw ArgumentError(method),
       };
       r = await send.timeout(const Duration(seconds: 20));
@@ -95,6 +140,7 @@ class Api extends ChangeNotifier {
     gymName = (r['gym'] as Map)['name'] as String;
     await _store.write(key: _tokenKey, value: _token);
     await _store.write(key: _gymKey, value: gymName);
+    clearCache();
     me = Map<String, dynamic>.from(await request('GET', '/auth/me') as Map);
     notifyListeners();
     return null;
@@ -103,6 +149,7 @@ class Api extends ChangeNotifier {
   Future<void> signOut() async {
     _token = null;
     me = null;
+    clearCache();
     await _store.delete(key: _tokenKey);
     notifyListeners();
   }

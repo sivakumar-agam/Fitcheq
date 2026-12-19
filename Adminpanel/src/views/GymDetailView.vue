@@ -2,10 +2,15 @@
 import { computed, inject, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import AppDialog from '../components/AppDialog.vue'
+import EmptyState from '../components/EmptyState.vue'
+import Icon from '../components/Icon.vue'
 import InviteLink from '../components/InviteLink.vue'
+import PageHeader from '../components/PageHeader.vue'
+import Skeleton from '../components/Skeleton.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api, can } from '../lib/api'
 import { CYCLES, date, dateTime, label, money } from '../lib/format'
+import { toast } from '../lib/toast'
 import { useAction, useLoad } from '../lib/useLoad'
 
 const id = useRoute().params.id as string
@@ -17,7 +22,6 @@ const { data: activity, reload: reloadActivity } = useLoad(() => api(`/platform/
 const sub = computed(() => gym.value?.subscription)
 const owner = computed(() => gym.value?.owners[0])
 const inviteToken = ref('')
-const notice = ref('')
 
 const ACCESS: Record<string, string> = {
   full: 'Staff and members can use everything.',
@@ -42,6 +46,11 @@ const DIALOGS: Record<Kind, { title: string; confirm: string; danger?: boolean; 
   pay: { title: 'Record a payment', confirm: 'Mark as paid' },
   void: { title: 'Void this invoice?', confirm: 'Void invoice', danger: true, reason: 'Reason for voiding' },
   edit: { title: 'Edit gym details', confirm: 'Save' },
+}
+const DONE: Record<Kind, string> = {
+  approve: 'Gym approved', reject: 'Sign-up rejected', suspend: 'Gym suspended', reactivate: 'Gym reactivated', close: 'Gym closed',
+  invite: 'New invite link created', plan: 'Plan changed', trial: 'Trial extended', cancel: 'Subscription cancelled', resume: 'Subscription kept',
+  invoice: 'Invoice issued', pay: 'Invoice marked paid', void: 'Invoice voided', edit: 'Gym details updated',
 }
 const dialog = ref<Kind | null>(null)
 const form = reactive({
@@ -94,52 +103,44 @@ async function confirm() {
   if (!ok) return
   dialog.value = null
   if (result?.inviteToken) inviteToken.value = result.inviteToken
-  notice.value = 'Done.'
-  setTimeout(() => (notice.value = ''), 2500)
+  toast(DONE[kind])
   await Promise.all([reload(), reloadActivity()])
   refreshPending()
 }
 </script>
 
 <template>
-  <p v-if="error" class="notice danger">{{ error }}</p>
-  <p v-else-if="loading" class="muted">Loading…</p>
+  <p v-if="error" class="notice danger" role="alert">{{ error }}</p>
+  <Skeleton v-else-if="loading" kind="detail" />
   <div v-else-if="gym" class="stack">
-    <div class="page-head" style="margin-bottom: 0">
-      <div>
-        <RouterLink to="/gyms" class="small">← Gyms</RouterLink>
-        <div class="row" style="margin-top: 2px">
-          <h1>{{ gym.name }}</h1>
-          <StatusBadge :status="gym.status" />
-        </div>
-        <p class="muted">{{ [gym.city, gym.state].filter(Boolean).join(', ') || 'No location' }} · Joined {{ date(gym.createdAt) }} · {{ gym.source === 'self_signup' ? 'Signed up online' : 'Onboarded by staff' }}</p>
-      </div>
-      <div v-if="can.manageGyms()" class="row">
+    <PageHeader :title="gym.name" icon="building" :back="{ to: '/gyms', label: 'Gyms' }" style="margin-bottom: 0">
+      <template #badges><StatusBadge :status="gym.status" /></template>
+      {{ [gym.city, gym.state].filter(Boolean).join(', ') || 'No location' }} · Joined {{ date(gym.createdAt) }} · {{ gym.source === 'self_signup' ? 'Signed up online' : 'Onboarded by staff' }}
+      <template v-if="can.manageGyms()" #actions>
+        <button v-if="can.managePlatform() && ['active', 'suspended'].includes(gym.status)" class="btn ghost danger-text" type="button" @click="open('close')"><Icon name="ban" :size="16" />Close gym</button>
+        <button class="btn" type="button" @click="open('edit')"><Icon name="edit" :size="16" />Edit details</button>
+        <button v-if="gym.status === 'active'" class="btn" type="button" @click="open('suspend')"><Icon name="lock" :size="16" />Suspend</button>
+        <button v-if="gym.status === 'suspended'" class="btn primary" type="button" @click="open('reactivate')"><Icon name="power" :size="16" />Reactivate</button>
         <template v-if="gym.status === 'pending_approval'">
-          <button class="btn primary" @click="open('approve')">Approve</button>
-          <button class="btn" @click="open('reject')">Reject</button>
+          <button class="btn" type="button" @click="open('reject')"><Icon name="x" :size="16" />Reject</button>
+          <button class="btn primary" type="button" @click="open('approve')"><Icon name="check" :size="16" />Approve</button>
         </template>
-        <button v-if="gym.status === 'active'" class="btn" @click="open('suspend')">Suspend</button>
-        <button v-if="gym.status === 'suspended'" class="btn primary" @click="open('reactivate')">Reactivate</button>
-        <button class="btn" @click="open('edit')">Edit details</button>
-        <button v-if="can.managePlatform() && ['active', 'suspended'].includes(gym.status)" class="btn ghost" @click="open('close')">Close gym</button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
-    <p v-if="notice" class="notice success" role="status">{{ notice }}</p>
-    <p v-if="gym.statusReason && gym.status !== 'active'" class="notice warning">{{ label(gym.status) }}: {{ gym.statusReason }}</p>
+    <p v-if="gym.statusReason && gym.status !== 'active'" class="notice warning with-icon"><Icon name="info" :size="16" /><span>{{ label(gym.status) }}: {{ gym.statusReason }}</span></p>
     <div v-if="inviteToken" class="card stack">
-      <h2>Owner invite link</h2>
+      <h2 class="card-title"><Icon name="link" />Owner invite link</h2>
       <InviteLink :token="inviteToken" />
     </div>
 
-    <div class="grid c2">
+    <div class="grid c2" style="align-items: start">
       <div class="card stack">
         <div class="row between">
-          <h2>Subscription</h2>
+          <h2 class="card-title"><Icon name="layers" />Subscription</h2>
           <StatusBadge v-if="sub" :status="sub.state" />
         </div>
-        <p v-if="!sub" class="muted">No subscription.</p>
+        <EmptyState v-if="!sub" compact icon="layers" title="No subscription" />
         <template v-else>
           <dl class="kv">
             <dt>Plan</dt><dd><b>{{ sub.plan.name }}</b> · {{ label(sub.cycle) }}</dd>
@@ -149,18 +150,18 @@ async function confirm() {
             <template v-if="sub.graceEndsOn"><dt>Grace ends</dt><dd>{{ date(sub.graceEndsOn) }}</dd></template>
             <dt>Access</dt><dd><StatusBadge :status="gym.access" /><div class="muted small">{{ ACCESS[gym.access] }}</div></dd>
           </dl>
-          <div v-if="can.manageBilling() && sub.state !== 'cancelled'" class="row">
-            <button class="btn sm" @click="open('invoice')">Issue invoice</button>
-            <button class="btn sm" @click="open('plan')">Change plan</button>
-            <button v-if="['trialing', 'trial_expired'].includes(sub.state)" class="btn sm" @click="open('trial')">Extend trial</button>
-            <button v-if="sub.state === 'cancel_scheduled'" class="btn sm" @click="open('resume')">Keep subscription</button>
-            <button v-else class="btn sm ghost" @click="open('cancel')">Cancel</button>
+          <div v-if="can.manageBilling() && sub.state !== 'cancelled'" class="row" style="gap: 8px">
+            <button class="btn sm" type="button" @click="open('invoice')"><Icon name="receipt" :size="14" />Issue invoice</button>
+            <button class="btn sm" type="button" @click="open('plan')"><Icon name="layers" :size="14" />Change plan</button>
+            <button v-if="['trialing', 'trial_expired'].includes(sub.state)" class="btn sm" type="button" @click="open('trial')"><Icon name="clock" :size="14" />Extend trial</button>
+            <button v-if="sub.state === 'cancel_scheduled'" class="btn sm" type="button" @click="open('resume')">Keep subscription</button>
+            <button v-else class="btn sm ghost danger-text" type="button" @click="open('cancel')">Cancel</button>
           </div>
         </template>
       </div>
 
       <div class="card stack">
-        <h2>Owner and details</h2>
+        <h2 class="card-title"><Icon name="user" />Owner and details</h2>
         <dl class="kv">
           <dt>Owner</dt><dd><b>{{ owner?.name ?? '–' }}</b></dd>
           <dt>Owner mobile</dt><dd class="num">{{ owner?.phone ?? '–' }}</dd>
@@ -169,7 +170,7 @@ async function confirm() {
             <span v-if="owner?.acceptedAt">Set up {{ date(owner.acceptedAt) }}</span>
             <span v-else-if="owner?.inviteExpiresAt">Invite sent, not accepted (expires {{ date(owner.inviteExpiresAt) }})</span>
             <span v-else>Not invited yet</span>
-            <button v-if="owner && !owner.acceptedAt && gym.status === 'active' && can.manageGyms()" class="btn sm" style="margin-left: 8px" @click="open('invite')">New invite link</button>
+            <button v-if="owner && !owner.acceptedAt && gym.status === 'active' && can.manageGyms()" class="btn sm" type="button" style="margin-left: 8px" @click="open('invite')"><Icon name="link" :size="14" />New invite link</button>
           </dd>
           <dt>Gym phone</dt><dd class="num">{{ gym.phone ?? '–' }}</dd>
           <dt>Gym email</dt><dd>{{ gym.email ?? '–' }}</dd>
@@ -184,11 +185,11 @@ async function confirm() {
     </div>
 
     <div class="card flush">
-      <div class="card-head"><h2>Invoices</h2></div>
-      <p v-if="!gym.invoices.length" class="empty">No invoices yet. The first is issued when the trial ends.</p>
+      <div class="card-head"><h2><Icon name="receipt" />Invoices</h2><span v-if="gym.invoices.length" class="chip">{{ gym.invoices.length }}</span></div>
+      <EmptyState v-if="!gym.invoices.length" compact icon="receipt" title="No invoices yet" text="The first is issued when the trial ends." />
       <div v-else class="table-wrap">
         <table>
-          <thead><tr><th>Number</th><th>Period</th><th>Due</th><th class="right">Total</th><th>Status</th><th></th></tr></thead>
+          <thead><tr><th>Number</th><th>Period</th><th>Due</th><th class="right">Total</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
           <tbody>
             <tr v-for="inv in gym.invoices" :key="inv.id">
               <td><b class="num">{{ inv.number }}</b><div class="muted small">{{ inv.planName }}</div></td>
@@ -197,10 +198,10 @@ async function confirm() {
               <td class="right num">{{ money(inv.totalPaise) }}<div class="muted small">incl. {{ inv.taxPercent }}% GST</div></td>
               <td><StatusBadge :status="inv.status" /><div v-if="inv.paidAt" class="muted small">{{ label(inv.paymentMethod) }} · {{ date(inv.paidAt) }}</div></td>
               <td class="right nowrap">
-                <template v-if="inv.status === 'open' && can.manageBilling()">
-                  <button class="btn sm primary" @click="open('pay', inv)">Mark paid</button>
-                  <button class="btn sm ghost" @click="open('void', inv)">Void</button>
-                </template>
+                <span v-if="inv.status === 'open' && can.manageBilling()" class="row-actions">
+                  <button class="btn sm primary" type="button" @click="open('pay', inv)"><Icon name="check" :size="14" />Mark paid</button>
+                  <button class="btn sm ghost" type="button" @click="open('void', inv)">Void</button>
+                </span>
               </td>
             </tr>
           </tbody>
@@ -208,30 +209,30 @@ async function confirm() {
       </div>
     </div>
 
-    <div class="grid c2">
+    <div class="grid c2" style="align-items: start">
       <div class="card flush">
-        <div class="card-head"><h2>Subscription history</h2></div>
-        <p v-if="!gym.events.length" class="empty">Nothing yet.</p>
-        <table v-else>
+        <div class="card-head"><h2><Icon name="clock" />Subscription history</h2></div>
+        <EmptyState v-if="!gym.events.length" compact icon="clock" title="Nothing yet" />
+        <div v-else class="table-wrap narrow"><table>
           <tbody>
             <tr v-for="e in gym.events" :key="e.id">
               <td><StatusBadge :status="e.toState" /><div class="small" style="margin-top: 4px">{{ e.reason }}</div></td>
               <td class="right muted small nowrap">{{ dateTime(e.createdAt) }}<div>{{ e.actor }}</div></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <div class="card flush">
-        <div class="card-head"><h2>Activity</h2></div>
-        <p v-if="!activity?.items.length" class="empty">Nothing yet.</p>
-        <table v-else>
+        <div class="card-head"><h2><Icon name="activity" />Activity</h2></div>
+        <EmptyState v-if="!activity?.items.length" compact icon="activity" title="Nothing yet" />
+        <div v-else class="table-wrap narrow"><table>
           <tbody>
             <tr v-for="e in activity.items" :key="e.id">
               <td>{{ e.summary }}</td>
               <td class="right muted small nowrap">{{ dateTime(e.createdAt) }}<div>{{ e.actorName }}</div></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
 
@@ -243,6 +244,7 @@ async function confirm() {
       :danger="DIALOGS[dialog].danger"
       :busy="busy"
       :error="actionError"
+      :wide="dialog === 'edit'"
       @close="dialog = null"
       @confirm="confirm"
     >

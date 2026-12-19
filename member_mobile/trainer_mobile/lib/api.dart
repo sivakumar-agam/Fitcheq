@@ -44,7 +44,74 @@ class Api extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<dynamic> request(String method, String path, {Object? body, Map<String, String>? query}) async {
+  // --- Remembered answers (stale-while-revalidate) -------------------------
+  // GET answers are kept in memory so a screen can show what it knew last time
+  // straight away and refresh behind it. Nothing is written to disk.
+  final Map<String, dynamic> _cache = {};
+  final Map<String, DateTime> _cachedAt = {};
+
+  /// A remembered answer younger than this is used as it is by [get], with no
+  /// request at all. Pull-to-refresh calls [expire] first, so it always asks.
+  static const freshFor = Duration(seconds: 20);
+  final Map<String, Future<dynamic>> _inflight = {};
+
+  /// Goes up every time something is saved (any non-GET request) and on
+  /// sign-out. Screens compare it to know their data may be out of date.
+  int get changes => _changes;
+  int _changes = 0;
+
+  static String _key(String path, Map<String, String>? query) {
+    if (query == null || query.isEmpty) return 'GET $path';
+    final keys = query.keys.toList()..sort();
+    return 'GET $path?${keys.map((k) => '$k=${query[k]}').join('&')}';
+  }
+
+  /// The last good answer to this GET, or null if it has not been fetched
+  /// since the last change. Never touches the network.
+  dynamic cached(String path, {Map<String, String>? query}) => _cache[_key(path, query)];
+
+  /// What screens use to read: the remembered answer if it is fresh, otherwise a request.
+  Future<dynamic> get(String path, {Map<String, String>? query}) {
+    final key = _key(path, query);
+    final at = _cachedAt[key];
+    if (at != null && _cache[key] != null && DateTime.now().difference(at) < freshFor) return Future.value(_cache[key]);
+    return request('GET', path, query: query);
+  }
+
+  /// Keeps remembered answers (so they can still be shown) but makes the next [get] ask the server.
+  void expire() => _cachedAt.clear();
+
+  void clearCache() {
+    _cache.clear();
+    _cachedAt.clear();
+    _inflight.clear();
+    _changes++;
+  }
+
+  /// Every request goes through here. GETs are remembered and identical GETs
+  /// that are already on their way are shared; anything else clears the memory.
+  Future<dynamic> request(String method, String path, {Object? body, Map<String, String>? query}) {
+    if (method != 'GET') return _send(method, path, body: body, query: query).whenComplete(clearCache);
+    final key = _key(path, query);
+    final running = _inflight[key];
+    if (running != null) return running;
+    final started = _changes;
+    late final Future<dynamic> f;
+    f = _send('GET', path, query: query).then((data) {
+      // An answer that was already on its way when something changed may be old: do not remember it.
+      if (started == _changes) {
+        _cache[key] = data;
+        _cachedAt[key] = DateTime.now();
+      }
+      return data;
+    }).whenComplete(() {
+      if (identical(_inflight[key], f)) _inflight.remove(key);
+    });
+    _inflight[key] = f;
+    return f;
+  }
+
+  Future<dynamic> _send(String method, String path, {Object? body, Map<String, String>? query}) async {
     final uri = Uri.parse('$base$path').replace(queryParameters: query);
     final headers = {'content-type': 'application/json', if (_token != null) 'authorization': 'Bearer $_token'};
     late http.Response r;
@@ -53,6 +120,7 @@ class Api extends ChangeNotifier {
         'GET' => http.get(uri, headers: headers),
         'POST' => http.post(uri, headers: headers, body: jsonEncode(body ?? {})),
         'PUT' => http.put(uri, headers: headers, body: jsonEncode(body ?? {})),
+        'PATCH' => http.patch(uri, headers: headers, body: jsonEncode(body ?? {})),
         _ => throw ArgumentError(method),
       };
       r = await send.timeout(const Duration(seconds: 20));
@@ -102,7 +170,12 @@ class Api extends ChangeNotifier {
   Future<void> signOut() async {
     _token = null;
     me = null;
-    await _store.delete(key: _tokenKey);
+    clearCache();
+    try {
+      await _store.delete(key: _tokenKey);
+    } catch (_) {
+      // Storage can fail (no keystore); the session is gone from memory either way.
+    }
     notifyListeners();
   }
 }
@@ -133,3 +206,12 @@ String rupees(num paise) {
 }
 
 const mealSlots = ['Breakfast', 'Mid-morning', 'Lunch', 'Evening snack', 'Dinner'];
+
+/// Reads a JSON object, using the remembered answer when it is fresh.
+Future<Map<String, dynamic>> getMap(String path) async => Map<String, dynamic>.from(await api.get(path) as Map);
+
+/// The remembered JSON object for [path], or null. Never touches the network.
+Map<String, dynamic>? rememberedMap(String path) {
+  final c = api.cached(path);
+  return c is Map ? Map<String, dynamic>.from(c) : null;
+}

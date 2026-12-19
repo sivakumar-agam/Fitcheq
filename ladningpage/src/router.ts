@@ -7,6 +7,9 @@ const router = createRouter({
     { path: '/', name: 'home', component: HomeView },
     { path: '/signup', name: 'signup', component: () => import('./views/SignupView.vue') },
     { path: '/thanks', name: 'thanks', component: () => import('./views/ThanksView.vue') },
+    { path: '/terms', name: 'terms', component: () => import('./views/LegalView.vue'), props: { slug: 'terms' } },
+    { path: '/privacy', name: 'privacy', component: () => import('./views/LegalView.vue'), props: { slug: 'privacy' } },
+    { path: '/data-policy', name: 'data-policy', component: () => import('./views/LegalView.vue'), props: { slug: 'data-policy' } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior(to, _from, savedPosition) {

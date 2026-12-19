@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
+import Icon from '../components/Icon.vue'
 import InviteLink from '../components/InviteLink.vue'
+import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
 import { CYCLES, cyclePrice, money } from '../lib/format'
+import { toast } from '../lib/toast'
 import { useAction, useLoad } from '../lib/useLoad'
 
 const { data: plans, error: plansError } = useLoad(async () => {
@@ -27,49 +30,46 @@ const { busy, error, run } = useAction()
 const created = ref<{ tenant: any; inviteToken: string | null } | null>(null)
 const blank = (v: string) => v.trim() || undefined
 
-function submit() {
-  return run(async () => {
-    created.value = await api('/platform/gyms', {
-      body: {
-        gym: {
-          name: form.name, legalName: blank(form.legalName), gstin: blank(form.gstin), phone: blank(form.phone),
-          email: blank(form.email), address: blank(form.address), city: blank(form.city), state: blank(form.state), notes: blank(form.notes),
-        },
-        owner: { name: form.ownerName, phone: form.ownerPhone, email: blank(form.ownerEmail) },
-        planId: form.planId,
-        cycle: form.cycle,
-        trialDays: form.customTrial ? form.trialDays : undefined,
+async function submit() {
+  if (await run(createGym)) toast('Gym onboarded 🎉')
+}
+async function createGym() {
+  created.value = await api('/platform/gyms', {
+    body: {
+      gym: {
+        name: form.name, legalName: blank(form.legalName), gstin: blank(form.gstin), phone: blank(form.phone),
+        email: blank(form.email), address: blank(form.address), city: blank(form.city), state: blank(form.state), notes: blank(form.notes),
       },
-    })
+      owner: { name: form.ownerName, phone: form.ownerPhone, email: blank(form.ownerEmail) },
+      planId: form.planId,
+      cycle: form.cycle,
+      trialDays: form.customTrial ? form.trialDays : undefined,
+    },
   })
 }
 </script>
 
 <template>
   <div v-if="created" class="stack" style="max-width: 640px">
-    <h1>{{ created.tenant.name }} is on board</h1>
-    <p class="notice success">The gym is active and its trial has started.</p>
+    <PageHeader :title="`${created.tenant.name} is on board`" icon="check" style="margin-bottom: 0" />
+    <p class="notice success with-icon"><Icon name="check" :size="16" /><span>The gym is active and its trial has started.</span></p>
     <div v-if="created.inviteToken" class="card stack">
-      <h2>Owner invite link</h2>
+      <h2 class="card-title"><Icon name="link" />Owner invite link</h2>
       <InviteLink :token="created.inviteToken" />
     </div>
     <div class="row">
-      <RouterLink class="btn primary" :to="`/gyms/${created.tenant.id}`">Open the gym</RouterLink>
+      <RouterLink class="btn primary" :to="`/gyms/${created.tenant.id}`">Open the gym<Icon name="chevron-right" :size="16" /></RouterLink>
       <RouterLink class="btn" to="/gyms">Back to gyms</RouterLink>
     </div>
   </div>
 
   <form v-else class="stack" style="max-width: 860px" @submit.prevent="submit">
-    <div>
-      <RouterLink to="/gyms" class="small">← Gyms</RouterLink>
-      <h1>Onboard a gym</h1>
-      <p class="muted">Creates the gym, its first branch, the owner's account and a trial subscription in one step.</p>
-    </div>
+    <PageHeader title="Onboard a gym" icon="building" :back="{ to: '/gyms', label: 'Gyms' }" description="Creates the gym, its first branch, the owner's account and a trial subscription in one step." style="margin-bottom: 0" />
 
     <section class="card stack">
-      <h2>1. Gym</h2>
+      <h2 class="card-title"><span class="step-no">1</span>Gym</h2>
       <div class="form-grid">
-        <label class="field"><span>Gym name</span><input v-model="form.name" class="input" required maxlength="120" /></label>
+        <label class="field"><span>Gym name</span><input v-model="form.name" class="input" required maxlength="120" autofocus /></label>
         <label class="field"><span>City</span><input v-model="form.city" class="input" maxlength="80" /></label>
         <label class="field"><span>State</span><input v-model="form.state" class="input" maxlength="80" /></label>
         <label class="field"><span>Gym phone</span><input v-model="form.phone" class="input" inputmode="tel" placeholder="10-digit mobile" /></label>
@@ -81,7 +81,7 @@ function submit() {
     </section>
 
     <section class="card stack">
-      <h2>2. Owner</h2>
+      <h2 class="card-title"><span class="step-no">2</span>Owner</h2>
       <div class="form-grid">
         <label class="field"><span>Owner name</span><input v-model="form.ownerName" class="input" required maxlength="120" /></label>
         <label class="field"><span>Owner mobile</span><input v-model="form.ownerPhone" class="input" required inputmode="tel" placeholder="10-digit mobile" /><small>The owner signs in with this number.</small></label>
@@ -90,8 +90,8 @@ function submit() {
     </section>
 
     <section class="card stack">
-      <h2>3. Plan</h2>
-      <p v-if="plansError" class="notice danger">{{ plansError }}</p>
+      <h2 class="card-title"><span class="step-no">3</span>Plan</h2>
+      <p v-if="plansError" class="notice danger" role="alert">{{ plansError }}</p>
       <p v-else-if="plans && !plans.length" class="notice warning">There are no live plans. <RouterLink to="/plans">Create or publish a plan</RouterLink> first.</p>
       <div class="form-grid">
         <label class="field">
@@ -114,16 +114,19 @@ function submit() {
           <input v-if="form.customTrial" v-model.number="form.trialDays" class="input" type="number" min="0" max="365" aria-label="Trial days" />
         </div>
       </div>
-      <div v-if="plan" class="notice">
-        {{ trialDays ? `${trialDays}-day free trial, then` : 'No trial:' }}
-        <b>{{ money(price) }}</b> + {{ gst }}% GST = <b>{{ money(Math.round(price * (100 + gst) / 100)) }}</b> per {{ form.cycle.replace('_', ' ') }} cycle<span v-if="plan.setupFeePaise">, plus a one-time setup fee of {{ money(plan.setupFeePaise) }} on the first invoice</span>.
+      <div v-if="plan" class="notice with-icon">
+        <Icon name="rupee" :size="16" />
+        <span>
+          {{ trialDays ? `${trialDays}-day free trial, then` : 'No trial:' }}
+          <b>{{ money(price) }}</b> + {{ gst }}% GST = <b>{{ money(Math.round(price * (100 + gst) / 100)) }}</b> per {{ form.cycle.replace('_', ' ') }} cycle<span v-if="plan.setupFeePaise">, plus a one-time setup fee of {{ money(plan.setupFeePaise) }} on the first invoice</span>.
+        </span>
       </div>
       <label class="field"><span>Internal notes</span><textarea v-model="form.notes" class="input" maxlength="2000"></textarea><small>Seen only by platform staff.</small></label>
     </section>
 
     <p v-if="error" class="notice danger" role="alert">{{ error }}</p>
-    <div class="row">
-      <button class="btn primary" :disabled="busy || !form.planId">{{ busy ? 'Creating…' : 'Onboard gym' }}</button>
+    <div class="savebar">
+      <button class="btn primary" :disabled="busy || !form.planId"><Icon name="check" :size="16" />{{ busy ? 'Creating…' : 'Onboard gym' }}</button>
       <RouterLink class="btn" to="/gyms">Cancel</RouterLink>
     </div>
   </form>

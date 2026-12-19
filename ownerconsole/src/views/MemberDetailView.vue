@@ -2,11 +2,16 @@
 import { computed, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppDialog from '../components/AppDialog.vue'
+import EmptyState from '../components/EmptyState.vue'
+import Icon from '../components/Icon.vue'
 import InviteLink from '../components/InviteLink.vue'
+import PageHeader from '../components/PageHeader.vue'
 import PlanEditor from '../components/PlanEditor.vue'
+import Skeleton from '../components/Skeleton.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api, can } from '../lib/api'
 import { date, isoToday, label, money } from '../lib/format'
+import { toast } from '../lib/toast'
 import { useAction, useLoad } from '../lib/useLoad'
 
 const route = useRoute()
@@ -20,7 +25,6 @@ const { data: feePlans } = useLoad(async () => (can.viewFees() ? (await api<any[
 const editable = computed(() => can.manageMembers() && can.writable())
 const dialog = ref<'edit' | 'pay' | 'weight' | 'archive' | null>(null)
 const inviteToken = ref('')
-const notice = ref('')
 const { busy, error: actionError, run } = useAction()
 
 const form = reactive({ name: '', email: '', goal: '', heightCm: '' as number | '', idealWeightKg: '' as number | '', dietType: 'veg', trainerId: '', feePlanId: '', status: 'active', notes: '' })
@@ -56,14 +60,17 @@ async function confirm() {
   })
   if (!ok) return
   dialog.value = null
-  if (kind === 'archive') return router.replace('/members')
-  notice.value = 'Saved.'
-  setTimeout(() => (notice.value = ''), 2500)
+  if (kind === 'archive') {
+    toast('Member archived')
+    return router.replace('/members')
+  }
+  toast(kind === 'pay' ? 'Payment recorded 🎉' : kind === 'weight' ? 'Weight logged' : 'Member details saved')
   await reload()
 }
 
 async function toggleLogin() {
-  await run(() => api(`/members/${id}/login`, { method: 'PUT', body: { enabled: !m.value.login.enabled } }))
+  const enabling = !m.value.login.enabled
+  if (await run(() => api(`/members/${id}/login`, { method: 'PUT', body: { enabled: enabling } }))) toast(enabling ? 'App login switched on' : 'App login switched off')
   await reload()
 }
 async function newInvite() {
@@ -72,37 +79,32 @@ async function newInvite() {
 </script>
 
 <template>
-  <p v-if="error" class="notice danger">{{ error }}</p>
-  <p v-else-if="loading" class="muted">Loading…</p>
+  <p v-if="error" class="notice danger" role="alert">{{ error }}</p>
+  <Skeleton v-else-if="loading" kind="detail" />
   <div v-else-if="m" class="stack">
-    <div class="page-head" style="margin-bottom: 0">
-      <div>
-        <RouterLink to="/members" class="small">← Members</RouterLink>
-        <div class="row" style="margin-top: 2px"><h1>{{ m.name }}</h1><span class="chip">#{{ m.memberNo }}</span><StatusBadge v-if="can.viewFees()" :status="m.fee" /><span v-if="m.status !== 'active'" class="chip">{{ label(m.status) }}</span></div>
-        <p class="muted num">{{ m.phone }}{{ m.email ? ` · ${m.email}` : '' }}</p>
-      </div>
-      <div v-if="editable" class="row">
-        <button v-if="can.manageFees()" class="btn primary" @click="open('pay')">Record payment</button>
-        <button class="btn" @click="open('weight')">Log weight</button>
-        <button class="btn" @click="open('edit')">Edit</button>
-      </div>
-      <div v-else-if="can.coach() && can.writable()" class="row"><button class="btn" @click="open('weight')">Log weight</button></div>
-    </div>
-    <p v-if="notice" class="notice success" role="status">{{ notice }}</p>
+    <PageHeader :title="m.name" icon="user" :back="{ to: '/members', label: 'Members' }" style="margin-bottom: 0">
+      <template #badges><span class="chip">#{{ m.memberNo }}</span><StatusBadge v-if="can.viewFees()" :status="m.fee" /><span v-if="m.status !== 'active'" class="chip">{{ label(m.status) }}</span></template>
+      <span class="num">{{ m.phone }}{{ m.email ? ` · ${m.email}` : '' }}</span>
+      <template v-if="editable || (can.coach() && can.writable())" #actions>
+        <button class="btn" type="button" @click="open('weight')"><Icon name="scale" :size="16" />Log weight</button>
+        <button v-if="editable" class="btn" type="button" @click="open('edit')"><Icon name="edit" :size="16" />Edit</button>
+        <button v-if="editable && can.manageFees()" class="btn primary" type="button" @click="open('pay')"><Icon name="rupee" :size="16" />Record payment</button>
+      </template>
+    </PageHeader>
     <p v-if="actionError && !dialog" class="notice danger" role="alert">{{ actionError }}</p>
-    <div v-if="inviteToken" class="card stack"><h2>New invite link</h2><InviteLink :token="inviteToken" /></div>
+    <div v-if="inviteToken" class="card stack"><h2 class="card-title"><Icon name="link" />New invite link</h2><InviteLink :token="inviteToken" /></div>
 
-    <div class="tabs">
-      <button class="tab" :aria-pressed="tab === 'profile'" @click="tab = 'profile'">Profile</button>
-      <button v-if="can.coach() || can.viewStaff()" class="tab" :aria-pressed="tab === 'plan'" @click="tab = 'plan'">Diet and workout plan</button>
-      <button v-if="can.viewFees()" class="tab" :aria-pressed="tab === 'payments'" @click="tab = 'payments'">Payments</button>
+    <div class="tabs" role="group" aria-label="Sections">
+      <button class="tab" type="button" :aria-pressed="tab === 'profile'" @click="tab = 'profile'"><Icon name="user" :size="14" />Profile</button>
+      <button v-if="can.coach() || can.viewStaff()" class="tab" type="button" :aria-pressed="tab === 'plan'" @click="tab = 'plan'"><Icon name="utensils" :size="14" />Diet and workout plan</button>
+      <button v-if="can.viewFees()" class="tab" type="button" :aria-pressed="tab === 'payments'" @click="tab = 'payments'"><Icon name="receipt" :size="14" />Payments<span v-if="m.payments.length" class="count">{{ m.payments.length }}</span></button>
     </div>
 
     <PlanEditor v-if="tab === 'plan'" :member-id="id" />
 
-    <div v-if="tab === 'profile'" class="grid c2">
+    <div v-if="tab === 'profile'" class="grid c2" style="align-items: start">
       <div class="card stack">
-        <h2>Details</h2>
+        <h2 class="card-title"><Icon name="file" />Details</h2>
         <dl class="kv">
           <dt>Trainer</dt><dd>{{ m.trainer?.name ?? 'Unassigned' }}</dd>
           <dt>Diet</dt><dd>{{ m.dietType === 'veg' ? 'Vegetarian' : 'Non-vegetarian' }}</dd>
@@ -112,31 +114,34 @@ async function newInvite() {
           <template v-if="m.notes"><dt>Notes</dt><dd style="white-space: pre-wrap">{{ m.notes }}</dd></template>
         </dl>
         <div v-if="editable" class="stack-sm">
-          <h2 style="margin-top: 8px">App access</h2>
-          <p class="small muted">{{ m.login.accepted ? 'Has set a password.' : 'Has not set a password yet.' }} Login is <b>{{ m.login.enabled ? 'on' : 'off' }}</b>.</p>
-          <div class="row">
-            <button class="btn sm" :disabled="busy" @click="toggleLogin">{{ m.login.enabled ? 'Switch login off' : 'Switch login on' }}</button>
-            <button v-if="!m.login.accepted" class="btn sm" :disabled="busy" @click="newInvite">New invite link</button>
-            <button class="btn sm ghost" @click="open('archive')">Archive member</button>
+          <h2 class="card-title" style="margin-top: 8px"><Icon name="device" />App access</h2>
+          <p class="small muted"><span class="dot" :class="m.login.enabled ? 'success' : ''"></span> {{ m.login.accepted ? 'Has set a password.' : 'Has not set a password yet.' }} Login is <b>{{ m.login.enabled ? 'on' : 'off' }}</b>.</p>
+          <div class="row" style="gap: 8px">
+            <button class="btn sm" type="button" :disabled="busy" @click="toggleLogin"><Icon name="power" :size="14" />{{ m.login.enabled ? 'Switch login off' : 'Switch login on' }}</button>
+            <button v-if="!m.login.accepted" class="btn sm" type="button" :disabled="busy" @click="newInvite"><Icon name="link" :size="14" />New invite link</button>
+            <button class="btn sm ghost danger-text" type="button" @click="open('archive')"><Icon name="archive" :size="14" />Archive member</button>
           </div>
         </div>
       </div>
       <div class="card stack">
-        <h2>Body</h2>
-        <dl class="kv">
-          <dt>Height</dt><dd>{{ m.heightCm ? `${m.heightCm} cm` : '–' }}</dd>
-          <dt>Weight now</dt><dd>{{ m.currentWeightKg ? `${m.currentWeightKg} kg` : '–' }}</dd>
-          <dt>BMI</dt><dd>{{ m.bmi ?? '–' }}</dd>
-          <dt>Ideal weight</dt><dd>{{ m.idealWeightKg ? `${m.idealWeightKg} kg` : '–' }}<span v-if="m.healthyRangeKg" class="muted small"> · healthy range {{ m.healthyRangeKg[0] }} to {{ m.healthyRangeKg[1] }} kg</span></dd>
-        </dl>
-        <h2 style="margin-top: 8px">Weight history</h2>
-        <p v-if="!m.weights.length" class="muted">No weights logged.</p>
+        <h2 class="card-title"><Icon name="scale" />Body</h2>
+        <div class="mini">
+          <div><div class="k">Height</div><div class="v">{{ m.heightCm ? `${m.heightCm} cm` : '–' }}</div></div>
+          <div><div class="k">Weight now</div><div class="v">{{ m.currentWeightKg ? `${m.currentWeightKg} kg` : '–' }}</div></div>
+          <div><div class="k">BMI</div><div class="v">{{ m.bmi ?? '–' }}</div></div>
+          <div><div class="k">Ideal weight</div><div class="v">{{ m.idealWeightKg ? `${m.idealWeightKg} kg` : '–' }}</div></div>
+        </div>
+        <p v-if="m.healthyRangeKg" class="muted small">Healthy range for this height: {{ m.healthyRangeKg[0] }} to {{ m.healthyRangeKg[1] }} kg.</p>
+        <h2 class="card-title" style="margin-top: 8px"><Icon name="activity" />Weight history</h2>
+        <EmptyState v-if="!m.weights.length" compact icon="scale" title="No weights logged" text="Log a weight to start the history and work out the BMI." />
         <table v-else><tbody><tr v-for="w in m.weights.slice(0, 8)" :key="w.onDate"><td class="muted">{{ date(w.onDate) }}</td><td class="right num">{{ w.weightKg }} kg</td></tr></tbody></table>
       </div>
     </div>
 
     <div v-if="tab === 'payments'" class="card flush">
-      <p v-if="!m.payments.length" class="empty">No payments recorded.</p>
+      <EmptyState v-if="!m.payments.length" icon="receipt" title="No payments recorded" text="Record a payment to move this member's paid-until date forward.">
+        <button v-if="editable && can.manageFees()" class="btn primary" type="button" @click="open('pay')"><Icon name="rupee" :size="16" />Record payment</button>
+      </EmptyState>
       <div v-else class="table-wrap"><table>
         <thead><tr><th>Paid on</th><th>Covers</th><th>Method</th><th class="right">Amount</th></tr></thead>
         <tbody><tr v-for="p in m.payments" :key="p.id"><td>{{ date(p.paidOn) }}</td><td class="nowrap">{{ date(p.periodStart) }} to {{ date(p.periodEnd) }}</td><td>{{ label(p.method) }}<div v-if="p.reference" class="muted small">{{ p.reference }}</div></td><td class="right num">{{ money(p.amountPaise) }}</td></tr></tbody>
